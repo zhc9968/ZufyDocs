@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API 文档生成工具 - mdapi2html</title>
+    <title>mdapi2html - Markdown转HTML工具 API文档</title>
     <style>
         :root {
             --primary-color: #3498db;
@@ -41,7 +40,33 @@
             margin: 0 auto;
             padding: 20px;
         }
-        
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin: 15px 0;
+            display: block;
+        }
+
+        img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .image-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
         .code-header {
             display: flex;
             justify-content: space-between;
@@ -387,78 +412,201 @@
     </style>
 </head>
 <body>
-    <h1>API 文档生成工具 - mdapi2html</h1>
+    <h1>mdapi2html - Markdown转HTML工具 API文档</h1>
 <h2>概述</h2>
-<p>mdapi2html 是一个将自定义 Markdown 格式转换为美观 HTML 文档的工具，特别适合生成 API 文档。</p>
+<p>mdapi2html 是一个专业的Markdown转换工具，专为API文档设计。它支持自定义区块语法、代码高亮和响应式布局，可将技术文档转换为美观的HTML页面。</p>
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">python</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-f38368c3', this)">复制</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-781d55bb', this)">复制</button>
     </div>
-    <div class="highlight"><pre><span></span><span class="c1"># 核心功能代码示例</span>
+    <div class="highlight"><pre><span></span><span class="c1"># 核心转换函数</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">convert_markdown_to_html</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">output_file</span><span class="p">):</span>
-    <span class="c1"># 读取Markdown文件</span>
+    <span class="c1"># 读取Markdown内容</span>
     <span class="c1"># 处理自定义区块</span>
-    <span class="c1"># 生成HTML文档</span>
+    <span class="c1"># 生成HTML文件</span>
 </pre></div>
 
-    <pre id="code-f38368c3" style="display: none;"># 核心功能代码示例
+    <pre id="code-781d55bb" style="display: none;"># 核心转换函数
 def convert_markdown_to_html(input_file, output_file):
-    # 读取Markdown文件
+    # 读取Markdown内容
     # 处理自定义区块
-    # 生成HTML文档</pre>
+    # 生成HTML文件</pre>
+</div>
+
+<h2>安装指南</h2>
+<div class="green">
+<p><strong>环境要求</strong><br>
+Python 3.6+ 及以下依赖库：</p>
+</div>
+
+<div class="feature-list">
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><code>markdown</code><br>
+Markdown解析引擎<br>
+<code>pip install markdown</code></p>
+</div>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><code>Pygments</code><br>
+代码高亮支持<br>
+<code>pip install pygments</code></p>
+</div>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><code>beautifulsoup4</code><br>
+HTML处理工具<br>
+<code>pip install beautifulsoup4</code></p>
+</div>
+</div>
+
+<div class="orange">
+<p><strong>一键安装命令</strong>  </p>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">bash</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-8bc91c20', this)">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
+</pre></div>
+
+    <pre id="code-8bc91c20" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+</div>
 </div>
 
 <h2>功能特性</h2>
 <div class="feature-list">
 <div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)">
-<p><strong>代码高亮</strong><br />
-支持多种编程语言的语法高亮显示</p>
+<p><strong>自定义区块系统</strong><br>
+支持6种预定义区块类型</p>
+</div>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>多语言代码高亮</strong><br>
+自动识别50+编程语言</p>
+</div>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>响应式设计</strong><br>
+完美适配桌面/平板/手机</p>
 </div>
 <div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)">
-<p><strong>自定义区块</strong><br />
-提供多种预定义区块类型（绿色/橙色/红色）</p>
+<p><strong>智能暗色模式</strong><br>
+根据系统设置自动切换</p>
 </div>
-<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)">
-<p><strong>响应式设计</strong><br />
-自动适配桌面和移动设备</p>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>交互式元素</strong><br>
+悬停动画 + 点击反馈</p>
 </div>
-<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)">
-<p><strong>复制功能</strong><br />
-一键复制代码块内容</p>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>一键复制代码</strong><br>
+便捷的代码复制功能</p>
 </div>
 </div>
 
-<h2>自定义区块语法</h2>
-<h3>基础区块</h3>
+<h2>使用方式</h2>
+<h3>命令行模式</h3>
 <div class="code-container">
     <div class="code-header">
-        <span class="code-language">markdown</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-ee91e0e0', this)">复制</button>
+        <span class="code-language">bash</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-893bae2d', this)">复制</button>
     </div>
-    <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
-这是绿色信息区块（提示信息）
-<span class="gu">###block_green_end</span>
+    <div class="highlight"><pre><span></span><span class="c1"># 基本用法</span>
+python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 
-<span class="gu">###block_orange_start</span>
-这是橙色警告区块（注意事项）
-<span class="gu">###block_orange_end</span>
-
-<span class="gu">###block_red_start</span>
-这是红色错误区块（重要警告）
-<span class="gu">###block_red_end</span>
+<span class="c1"># 帮助信息</span>
+python<span class="w"> </span>mdapi2html.py<span class="w"> </span>-h
 </pre></div>
 
-    <pre id="code-ee91e0e0" style="display: none;"><div class="green">
-<p>这是绿色信息区块（提示信息）</p>
+    <pre id="code-893bae2d" style="display: none;"># 基本用法
+python mdapi2html.py input.md output.html
+
+# 帮助信息
+python mdapi2html.py -h</pre>
 </div>
 
 <div class="orange">
-<p>这是橙色警告区块（注意事项）</p>
+<p><strong>参数说明</strong>  </p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>必填</th>
+<th>说明</th>
+<th>示例值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input</code></td>
+<td>是</td>
+<td>输入Markdown文件路径</td>
+<td><code>api_docs.md</code></td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>是</td>
+<td>输出HTML文件路径</td>
+<td><code>index.html</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>交互式模式</h3>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">bash</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-e7ee8056', this)">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span><span class="c1"># 启动交互式会话</span>
+python<span class="w"> </span>mdapi2html.py
+
+<span class="c1"># 系统将提示输入路径</span>
+请输入输入文件路径<span class="o">(</span>如:<span class="w"> </span>input.md<span class="o">)</span>:<span class="w"> </span>api.md
+请输入输出文件路径<span class="o">(</span>如:<span class="w"> </span>output.html<span class="o">)</span>:<span class="w"> </span>documentation.html
+</pre></div>
+
+    <pre id="code-e7ee8056" style="display: none;"># 启动交互式会话
+python mdapi2html.py
+
+# 系统将提示输入路径
+请输入输入文件路径(如: input.md): api.md
+请输入输出文件路径(如: output.html): documentation.html</pre>
+</div>
+
+<div class="green">
+<p><strong>使用场景建议</strong><br>
+- 命令行模式：适合自动化脚本和持续集成<br>
+- 交互式模式：适合临时转换和快速测试</p>
+</div>
+
+<h2>自定义区块语法</h2>
+<h3>基础区块类型</h3>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">markdown</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-9221051a', this)">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
+绿色区块 - 用于提示/成功信息
+<span class="gu">###block_green_end</span>
+
+<span class="gu">###block_orange_start</span>
+橙色区块 - 用于警告/注意事项
+<span class="gu">###block_orange_end</span>
+
+<span class="gu">###block_red_start</span>
+红色区块 - 用于错误/重要警告
+<span class="gu">###block_red_end</span>
+</pre></div>
+
+    <pre id="code-9221051a" style="display: none;"><div class="green">
+<p>绿色区块 - 用于提示/成功信息</p>
+</div>
+
+<div class="orange">
+<p>橙色区块 - 用于警告/注意事项</p>
 </div>
 
 <div class="red">
-<p>这是红色错误区块（重要警告）</p>
+<p>红色区块 - 用于错误/重要警告</p>
 </div></pre>
 </div>
 
@@ -466,33 +614,33 @@ def convert_markdown_to_html(input_file, output_file):
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">markdown</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-0eaf524c', this)">复制</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-3cd3c30d', this)">复制</button>
     </div>
     <div class="highlight"><pre><span></span><span class="gu">###block_list_start</span>
 <span class="gu">###block_item_start</span>
-列表项 1
+特性项 1 - 卡片式布局
 <span class="gu">###block_item_end</span>
 <span class="gu">###block_item_start</span>
-列表项 2
+特性项 2 - 悬停动画效果
 <span class="gu">###block_item_end</span>
 <span class="gu">###block_list_end</span>
 </pre></div>
 
-    <pre id="code-0eaf524c" style="display: none;"><div class="feature-list">
+    <pre id="code-3cd3c30d" style="display: none;"><div class="feature-list">
 <div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)">
-<p>列表项 1</p>
+<p>特性项 1 - 卡片式布局</p>
 </div>
 <div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)">
-<p>列表项 2</p>
+<p>特性项 2 - 悬停动画效果</p>
 </div>
 </div></pre>
 </div>
 
-<h3>无序列表</h3>
+<h3>无序列表区块</h3>
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">markdown</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-8069d046', this)">复制</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-cea0287a', this)">复制</button>
     </div>
     <div class="highlight"><pre><span></span><span class="gu">###block_ul_start</span>
 <span class="k">-</span><span class="w"> </span>项目 1
@@ -501,100 +649,206 @@ def convert_markdown_to_html(input_file, output_file):
 <span class="gu">###block_ul_end</span>
 </pre></div>
 
-    <pre id="code-8069d046" style="display: none;"><ul>
+    <pre id="code-cea0287a" style="display: none;"><ul>
 <li>项目 1</li><li>项目 2</li><li>项目 3</li>
 </ul></pre>
 </div>
 
-<h2>使用示例</h2>
-<div class="orange">
-<p><strong>重要提示</strong><br />
-确保输入文件使用 UTF-8 编码</p>
-</div>
-
+<h2>核心API</h2>
+<h3><code>process_custom_blocks(md_content)</code></h3>
+<p>处理所有自定义区块的入口函数</p>
+<p><strong>参数</strong><br>
+- <code>md_content</code>: 原始Markdown文本</p>
+<p><strong>返回</strong><br>
+处理后的HTML内容</p>
 <div class="code-container">
     <div class="code-header">
-        <span class="code-language">bash</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-794ce898', this)">复制</button>
+        <span class="code-language">python</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-09017cc3', this)">复制</button>
     </div>
-    <div class="highlight"><pre><span></span><span class="c1"># 运行命令示例</span>
-python<span class="w"> </span>mdapi2html.py
-输入文件:<span class="w"> </span>example.md
-输出文件:<span class="w"> </span>api_documentation.html
+    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">process_custom_blocks</span><span class="p">(</span><span class="n">md_content</span><span class="p">):</span>
+    <span class="c1"># 递归处理所有区块类型</span>
+    <span class="c1"># 提取并保留代码块</span>
+    <span class="c1"># 转换Markdown内容</span>
 </pre></div>
 
-    <pre id="code-794ce898" style="display: none;"># 运行命令示例
-python mdapi2html.py
-输入文件: example.md
-输出文件: api_documentation.html</pre>
+    <pre id="code-09017cc3" style="display: none;">def process_custom_blocks(md_content):
+    # 递归处理所有区块类型
+    # 提取并保留代码块
+    # 转换Markdown内容</pre>
 </div>
 
-<div class="green">
-<p><strong>成功提示</strong><br />
-转换完成后会显示成功消息</p>
+<h3><code>generate_code_html(lang, highlighted_code, raw_code)</code></h3>
+<p>生成带复制功能的代码块HTML</p>
+<p><strong>参数</strong><br>
+- <code>lang</code>: 编程语言名称
+- <code>highlighted_code</code>: Pygments高亮后的代码
+- <code>raw_code</code>: 原始代码文本</p>
+<p><strong>返回</strong><br>
+(代码块HTML, 元素ID)</p>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">python</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-7068669e', this)" style="transform: translateY(-3px); box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 8px;">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_code_html</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="n">highlighted_code</span><span class="p">,</span> <span class="n">raw_code</span><span class="p">):</span>
+    <span class="n">code_id</span> <span class="o">=</span> <span class="s2">"code-"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())[:</span><span class="mi">8</span><span class="p">]</span>
+    <span class="c1"># 构建包含复制按钮的HTML结构</span>
+</pre></div>
+
+    <pre id="code-7068669e" style="display: none;">def generate_code_html(lang, highlighted_code, raw_code):
+    code_id = "code-" + str(uuid.uuid4())[:8]
+    # 构建包含复制按钮的HTML结构</pre>
 </div>
 
-<h2>输出效果</h2>
+<h3><code>generate_html_template(content, title)</code></h3>
+<p>生成完整的HTML文档框架</p>
+<p><strong>参数</strong><br>
+- <code>content</code>: 主体内容HTML
+- <code>title</code>: 页面标题</p>
+<p><strong>返回</strong><br>
+完整的HTML文档字符串</p>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">python</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-c9fa18cb', this)">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_html_template</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"API文档"</span><span class="p">):</span>
+    <span class="c1"># 包含CSS样式和JavaScript</span>
+    <span class="c1"># 支持亮色/暗色模式</span>
+    <span class="c1"># 添加返回顶部按钮</span>
+</pre></div>
+
+    <pre id="code-c9fa18cb" style="display: none;">def generate_html_template(content, title="API文档"):
+    # 包含CSS样式和JavaScript
+    # 支持亮色/暗色模式
+    # 添加返回顶部按钮</pre>
+</div>
+
+<h2>输出特性</h2>
+<div class="feature-list">
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>代码块效果</strong><br>
+- 语言标识 + 复制按钮<br>
+- 悬停上浮效果<br>
+- 左侧高亮边框</p>
+</div>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>响应式布局</strong><br>
+- 桌面端：多列展示<br>
+- 移动端：单列优化</p>
+</div>
+<div class="feature-item" onmouseover="animateFeature(this)" onmouseout="resetFeature(this)" style="">
+<p><strong>交互元素</strong><br>
+- 平滑滚动返回顶部<br>
+- 表格行悬停高亮<br>
+- 标题悬停微移</p>
+</div>
+</div>
+
+<h2>示例输出</h2>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">html</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-af469b57', this)">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span><span class="cm">&lt;!-- 生成的代码块结构 --&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"code-container"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"code-header"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"code-language"</span><span class="p">&gt;</span>python<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"copy-btn"</span><span class="p">&gt;</span>复制<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"highlight"</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">pre</span> <span class="na">id</span><span class="o">=</span><span class="s">"code-123abc"</span> <span class="na">style</span><span class="o">=</span><span class="s">"display: none;"</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">pre</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+
+    <pre id="code-af469b57" style="display: none;">&lt;!-- 生成的代码块结构 --&gt;
+&lt;div class="code-container"&gt;
+    &lt;div class="code-header"&gt;
+        &lt;span class="code-language"&gt;python&lt;/span&gt;
+        &lt;button class="copy-btn"&gt;复制&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="highlight"&gt;...&lt;/div&gt;
+    &lt;pre id="code-123abc" style="display: none;"&gt;...&lt;/pre&gt;
+&lt;/div&gt;</pre>
+</div>
+
+<div class="orange">
+<p><strong>样式特点</strong><br>
+所有视觉元素都包含平滑过渡效果，包括：
+- 按钮悬停动画
+- 卡片悬停缩放
+- 颜色模式切换</p>
+</div>
+
+<h2>注意事项</h2>
+<div class="red">
+<p><strong>重要限制</strong>  </p>
+<ul>
+<li>自定义区块标记必须独占一行</li><li>嵌套区块不支持错位</li><li>代码块内不能包含区块标记</li><li>markdown表格前后需要有空行</li><li>输入文件必须使用UTF-8编码</li><li>输出文件会覆盖同名文件</li><li>转换大文件可能需要一定时间</li>
+</ul>
+</div>
+<h2>故障排除</h2>
 <table>
 <thead>
 <tr>
-<th>元素类型</th>
-<th>样式特征</th>
+<th>问题现象</th>
+<th>解决方案</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>代码块</td>
-<td>悬浮效果 + 复制按钮</td>
+<td>缺少依赖库</td>
+<td>运行 <code>pip install -r requirements.txt</code></td>
 </tr>
 <tr>
-<td>标题</td>
-<td>悬停平移效果</td>
+<td>区块未正确转换</td>
+<td>检查区块标记是否独占一行</td>
 </tr>
 <tr>
-<td>表格行</td>
-<td>悬停高亮</td>
+<td>代码高亮失效</td>
+<td>确认语言名称是否正确</td>
 </tr>
 <tr>
-<td>特性项</td>
-<td>卡片式设计 + 悬停动画</td>
-</tr>
-<tr>
-<td>返回顶部按钮</td>
-<td>右下角固定 + 呼吸动画</td>
+<td>输出文件无样式</td>
+<td>检查浏览器控制台错误</td>
 </tr>
 </tbody>
 </table>
-<h2>注意事项</h2>
-<div class="red">
-<p><strong>错误处理</strong><br />
-如果输入文件不存在，程序会报错退出</p>
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">bash</span>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-75fbd932', this)">复制</button>
+    </div>
+    <div class="highlight"><pre><span></span><span class="c1"># 验证安装的命令</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import markdown, pygments, bs4; print('所有依赖已安装')"</span>
+</pre></div>
+
+    <pre id="code-75fbd932" style="display: none;"># 验证安装的命令
+python -c "import markdown, pygments, bs4; print('所有依赖已安装')"</pre>
 </div>
 
-<ul>
-<li>支持亮色/暗色模式自动切换</li><li>所有动画效果均可通过CSS调整</li><li>代码块语言自动检测（默认text）</li>
-</ul>
-
 <h2>总结</h2>
-<p>mdapi2html 简化了 API 文档创建流程，通过自定义区块语法和精美样式，帮助开发者快速生成专业文档。</p>
+<p>mdapi2html 提供了一套完整的Markdown转HTML解决方案，特别适合技术文档和API参考手册的生成。通过自定义区块语法和精心设计的UI组件，用户可以轻松创建专业的文档网站。</p>
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">python</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-d0f931c1', this)">复制</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onclick="copyCode('code-89ef755b', this)">复制</button>
     </div>
-    <div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="c1"># 程序入口</span>
-    <span class="c1"># 获取用户输入</span>
-    <span class="c1"># 执行转换</span>
+    <div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="c1"># 双模式入口</span>
+    <span class="c1"># 支持命令行参数和交互式输入</span>
+    <span class="c1"># 执行核心转换流程</span>
 </pre></div>
 
-    <pre id="code-d0f931c1" style="display: none;">if __name__ == "__main__":
-    # 程序入口
-    # 获取用户输入
-    # 执行转换</pre>
+    <pre id="code-89ef755b" style="display: none;">if __name__ == "__main__":
+    # 双模式入口
+    # 支持命令行参数和交互式输入
+    # 执行核心转换流程</pre>
 </div>
     
-    <div class="back-to-top" id="backToTop" onmouseover="animateBackToTop(this)" onmouseout="resetBackToTop(this)">↑</div>
+    <div class="back-to-top show" id="backToTop" onmouseover="animateBackToTop(this)" onmouseout="resetBackToTop(this)" style="">↑</div>
     
     <script>
         const backToTopBtn = document.getElementById('backToTop');
@@ -670,5 +924,6 @@ python mdapi2html.py
             btn.style.backgroundColor = '';
         }
     </script>
-</body>
-</html>
+
+
+</body></html>
