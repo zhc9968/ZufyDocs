@@ -2,6 +2,7 @@ import re
 import uuid
 import sys
 import os
+import argparse
 from markdown import Markdown
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
@@ -193,7 +194,33 @@ def generate_html_template(content, title="API文档"):
             margin: 0 auto;
             padding: 20px;
         }}
-        
+
+        img {{
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin: 15px 0;
+            display: block;
+        }}
+
+        img:hover {{
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }}
+
+        .image-container {{
+            text-align: center;
+            margin: 20px 0;
+        }}
+
+        .image-caption {{
+            font-style: italic;
+            color: #666;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }}
         .code-header {{
             display: flex;
             justify-content: space-between;
@@ -644,13 +671,37 @@ def convert_markdown_to_html(input_file, output_file):
         sys.exit(1)
 
 if __name__ == "__main__":
-    print("请输入输入文件路径(如: input.md):")
-    input_file = input().strip()
-    print("请输入输出文件路径(如: output.html):")
-    output_file = input().strip()
+    # 创建命令行解析器
+    parser = argparse.ArgumentParser(
+        description='Markdown转HTML工具 - 支持代码高亮和自定义区块',
+        epilog='示例: python mdapi2html.py input.md output.html'
+    )
     
+    # 添加命令行参数（使用位置参数）
+    parser.add_argument('input', nargs='?', 
+                        help='输入Markdown文件路径')
+    parser.add_argument('output', nargs='?',
+                        help='输出HTML文件路径')
+    
+    # 解析命令行参数
+    args = parser.parse_args()
+    
+    # 如果提供了命令行参数
+    if args.input and args.output:
+        input_file = args.input
+        output_file = args.output
+    else:
+        # 否则使用交互式输入
+        print("请提供输入和输出文件路径")
+        print("用法: python mdapi2html.py [输入文件] [输出文件]")
+        print("或直接输入路径:")
+        input_file = input("输入文件路径(如: input.md): ").strip()
+        output_file = input("输出文件路径(如: output.html): ").strip()
+    
+    # 检查输入文件是否存在
     if not os.path.exists(input_file):
         print(f"错误: 输入文件 {input_file} 不存在")
         sys.exit(1)
     
+    # 执行转换
     convert_markdown_to_html(input_file, output_file)
