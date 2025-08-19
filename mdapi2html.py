@@ -158,6 +158,9 @@ def generate_html_template(content, title="API文档"):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
     <style>
+        /* 添加中文字体优化 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
         :root {{
             --primary-color: #3498db;
             --secondary-color: #2980b9;
@@ -186,15 +189,23 @@ def generate_html_template(content, title="API文档"):
         }}
         
         body {{
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            font-family: 'Noto Sans SC', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
             color: var(--text-color);
             background-color: var(--bg-color);
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }}
-
+        /* 添加中文段落优化 */
+        p {{
+            margin: 1.2em 0;
+            text-align: justify;
+            letter-spacing: 0.02em;
+        }}
         img {{
             max-width: 100%;
             height: auto;
@@ -261,7 +272,7 @@ def generate_html_template(content, title="API文档"):
 
         /* 优化代码字体 */
         pre, code, .highlight {{
-            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Andale Mono', monospace;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Andale Mono', 'Noto Sans SC', monospace;
             font-size: 0.95em;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
@@ -620,6 +631,12 @@ def generate_html_template(content, title="API文档"):
         function animateButton(btn) {{
             btn.style.transform = 'translateY(-3px)';
             btn.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+        }}
+        
+        // 添加按钮重置函数
+        function resetButton(btn) {{
+            btn.style.transform = '';
+            btn.style.boxShadow = '';
         }}
         
         function animateFeature(item) {{
