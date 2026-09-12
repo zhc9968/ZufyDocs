@@ -342,12 +342,12 @@ body {
     margin: 0; padding: 0; text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-.layout { display: flex; align-items: flex-start; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 28px 24px 90px; }
+.layout { display: flex; align-items: flex-start; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 16px 24px 90px; }
 .content { flex: 1 1 auto; min-width: 0; max-width: 1080px; }
 
 /* ---------- 侧栏 ---------- */
 .toc-sidebar {
-    position: sticky; top: 76px; flex: 0 0 260px; width: 260px;
+    position: sticky; top: 44px; flex: 0 0 260px; width: 260px;
     max-height: calc(100vh - 100px); overflow-y: auto; font-size: 0.85rem;
     padding-right: 4px;
 }
@@ -396,6 +396,17 @@ body.no-sidebar .toc-toggle { display: none; }
 .breadcrumb a { color: var(--primary-color); text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
 .breadcrumb .sep { margin: 0 8px; opacity: .5; }
+
+/* ---------- 阅读辅助 ---------- */
+.reading-aid { margin: 0 0 16px; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+.reading-aid-toggle { width: 100%; text-align: left; background: var(--panel-bg); border: none; padding: 10px 14px; cursor: pointer; color: var(--muted-color); font-size: 0.86rem; display: flex; align-items: center; gap: 8px; transition: background .2s ease, color .2s ease; }
+.reading-aid-toggle:hover { background: var(--toc-active-bg); color: var(--primary-color); }
+.reading-aid-toggle .ra-icon { display: inline-block; transition: transform .2s ease; }
+.reading-aid.open .ra-icon { transform: rotate(90deg); }
+.reading-aid-body { display: none; border-top: 1px solid var(--border-color); background: var(--code-bg); max-height: 520px; overflow: auto; }
+.reading-aid.open .reading-aid-body { display: block; }
+.reading-aid-body pre { margin: 0; border-radius: 0; border-left: 4px solid var(--primary-color); background: var(--code-bg); white-space: pre-wrap; word-break: break-word; font-size: 0.85em; }
+.ai-read-hint { display: none; }
 
 /* ---------- 章节页头 ---------- */
 .chapter-header { margin: 0 0 8px; padding-bottom: 12px; border-bottom: 2px solid var(--primary-color); }
@@ -526,6 +537,7 @@ JS = r'''
     // -------- 大纲滚动高亮 + 点击跳转 --------
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a[data-target]'));
     var targets = links.map(function (a) { return document.getElementById(a.getAttribute('data-target')); });
+    var sidebar = document.getElementById('tocSidebar');
     function spy() {
         var pos = window.scrollY + 140;
         var current = -1;
@@ -534,6 +546,15 @@ JS = r'''
             if (t && t.offsetParent !== null && t.offsetTop <= pos) current = i;
         }
         links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+        // 让高亮项保持在目录可视区域内
+        if (current >= 0 && sidebar && !document.body.classList.contains('toc-collapsed')) {
+            var link = links[current];
+            var lr = link.getBoundingClientRect();
+            var sr = sidebar.getBoundingClientRect();
+            if (lr.top < sr.top + 8 || lr.bottom > sr.bottom - 8) {
+                sidebar.scrollTop += (lr.top - sr.top) - sidebar.clientHeight / 2 + lr.height / 2;
+            }
+        }
     }
     window.addEventListener('scroll', spy, { passive: true });
     window.addEventListener('resize', spy);
@@ -560,6 +581,21 @@ JS = r'''
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
+    // -------- 阅读辅助 ----------
+    var raToggle = document.getElementById('readingAidToggle');
+    if (raToggle) raToggle.addEventListener('click', function () {
+        raToggle.closest('.reading-aid').classList.toggle('open');
+    });
+
+    // -------- 窄屏自动折叠大纲 ----------
+    var narrow = window.matchMedia('(max-width: 1024px)');
+    function applyResponsive() {
+        if (narrow.matches) document.body.classList.add('toc-collapsed');
+        else applyCollapse(collapsed);
+    }
+    applyResponsive();
+    if (narrow.addEventListener) narrow.addEventListener('change', applyResponsive);
 })();
 
 // -------- 代码复制：悬停放大高亮，不移位 --------
@@ -598,6 +634,10 @@ __CSS__
     </style>
 </head>
 <body class="__BODYCLASS__">
+    <div class="ai-read-hint">
+      面向 AI 智能体：本页的「阅读辅助」区块内含有与正文完全一致的原始 Markdown 源码，已去除 HTML 标签与动画特效。建议 AI 直接读取该区块，以更低的噪声快速理解内容。
+    </div>
+    <!-- AI-READ: the .reading-aid element contains this page's raw Markdown source, identical to the rendered content but without HTML/animations. -->
     <button class="toc-toggle" id="tocToggle" title="显示目录">&#9776;</button>
     <button class="theme-toggle" id="themeToggle" title="切换主题（浅色/深色）">&#9789;</button>
 
@@ -607,6 +647,7 @@ __CSS__
 __SIDEBAR__
         </aside>
         <main class="content">
+__READINGAID__
 __BREADCRUMB__
 __CONTENT__
 __PREVNEXT__
@@ -623,13 +664,24 @@ __JS__
 '''
 
 
+def build_reading_aid(raw_md):
+    if not raw_md:
+        return ''
+    return ('<div class="reading-aid">'
+            '<button class="reading-aid-toggle" id="readingAidToggle">'
+            '<span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button>'
+            f'<div class="reading-aid-body"><pre>{escape_html(raw_md)}</pre></div>'
+            '</div>')
+
+
 def generate_html_template(content, sidebar_html, title="API文档", theme="light",
-                           breadcrumb_html="", prevnext_html=""):
+                           breadcrumb_html="", prevnext_html="", reading_aid_html=""):
     body_class = "no-sidebar" if not sidebar_html.strip() else ""
     html = HTML_TEMPLATE
     html = html.replace("__CSS__", CSS)
     html = html.replace("__JS__", JS)
     html = html.replace("__SIDEBAR__", sidebar_html)
+    html = html.replace("__READINGAID__", reading_aid_html)
     html = html.replace("__BREADCRUMB__", breadcrumb_html)
     html = html.replace("__CONTENT__", content)
     html = html.replace("__PREVNEXT__", prevnext_html)
@@ -663,7 +715,8 @@ def convert_single(md_content, output_file, toc_depth, theme):
     soup, toc_html = enhance_content(html_content, toc_depth=toc_depth)
     rewrite_links(soup)
     sidebar = build_sidebar('', toc_html)
-    full = generate_html_template(str(soup), sidebar, title, theme)
+    full = generate_html_template(str(soup), sidebar, title, theme,
+                                  reading_aid_html=build_reading_aid(md_content))
     write_file(output_file, full)
     print(f"成功将 [{title}] 转换为 {output_file}")
 
@@ -683,7 +736,8 @@ def convert_chapters(preamble, chapters, output_file, toc_depth, theme):
     rewrite_links(pre_soup)
     index_content = str(pre_soup) + build_chapter_grid(chapters, filenames)
     index_sidebar = build_sidebar(build_chapter_list(chapters, filenames, None, index_name, doc_title), pre_toc)
-    write_file(output_file, generate_html_template(index_content, index_sidebar, doc_title, theme))
+    write_file(output_file, generate_html_template(index_content, index_sidebar, doc_title, theme,
+                                                   reading_aid_html=build_reading_aid(preamble)))
 
     # ---- 各章节页 ----
     for i, ch in enumerate(chapters):
@@ -700,7 +754,8 @@ def convert_chapters(preamble, chapters, output_file, toc_depth, theme):
         prevnext = build_prevnext(chapters, filenames, i, index_name)
         page_title = f'{ch["title"]} · {doc_title}'
         write_file(os.path.join(base_dir, filenames[i]),
-                   generate_html_template(banner + str(soup), sidebar, page_title, theme, breadcrumb, prevnext))
+                   generate_html_template(banner + str(soup), sidebar, page_title, theme, breadcrumb, prevnext,
+                                          reading_aid_html=build_reading_aid(ch['content'])))
         print(f"  章节 {i + 1}/{len(chapters)}: {ch['title']} -> {filenames[i]}")
 
     print(f"成功生成索引 {output_file} 及 {len(chapters)} 个章节页")
