@@ -2,7 +2,7 @@
 
 > 一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。
 
-把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，并且**文档之间的链接会自动从 `.md` 改写为 `.html`**。
+把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
 
 - 仓库地址：<https://gitee.com/zhc9968/md2html>
 - 许可证：GPL-2.0
@@ -10,7 +10,11 @@
 ## 特性一览
 
 ###block_green_start
-**自动大纲（本页总览）**：自动提取 `h1`–`h3` 标题生成侧边栏目录，随页面滚动**高亮当前章节**，点击平滑跳转。侧边栏可**折叠**，折叠状态会被记住。
+**自动大纲（本页总览）**：自动提取 `h1`–`h3` 标题生成侧边目录，**按标题层级缩进**，随页面滚动**高亮当前章节**，点击平滑跳转；每一级都**可单独折叠**，折叠状态会被记住。
+###block_green_end
+
+###block_green_start
+**章节化（多页文档）**：用一个指令 `###chapter:` 就能把一篇长文拆成多个章节页，自动生成索引页、章节预览卡片、侧边章节列表，以及**上一章 / 下一章跳转框**。
 ###block_green_end
 
 ###block_green_start
@@ -22,7 +26,7 @@
 ###block_green_end
 
 ###block_orange_start
-**代码高亮 + 复制**：基于 Pygments，支持语言自动识别；每个代码块右上角有「复制」按钮。
+**代码高亮 + 复制**：基于 Pygments；每个代码块右上角有「复制」按钮，悬停时**放大高亮**（不再上下跳动），点击后提示「已复制」。
 ###block_orange_end
 
 ## 安装依赖
@@ -39,7 +43,51 @@ pip install markdown pygments beautifulsoup4
 python mdapi2html.py input.md output.html
 ```
 
-输出的 `output.html` 已经包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
+输出的 `output.html` 已包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
+
+## 章节化文档
+
+在一篇 Markdown 里用下面的指令划分章节（一行一个，忽略代码块内的同名内容）：
+
+```markdown
+# 我的文档
+
+这里是前言，会显示在索引页顶部。
+
+###chapter: 第一章名称 | 一句话简介
+## 小节 A
+正文……
+
+###chapter: 第二章名称 | 另一句简介
+## 小节 B
+正文……
+```
+
+执行：
+
+```bash
+python mdapi2html.py guide.md guide.html
+```
+
+会生成：
+
+```text
+guide.html       # 索引页：前言 + 章节预览卡片
+guide.1.html     # 第 1 章
+guide.2.html     # 第 2 章
+...
+```
+
+每个章节页都带：
+
+- **面包屑**：`文档名 / 第 N 章 · 章节名`
+- **页头**：章节序号、名称、简介
+- **左侧章节列表**：可在章节间直接跳转，当前位置高亮
+- **本页总览**：该章节内部的标题大纲（缩进 + 可折叠）
+- **底部跳转框**：左「上一章」、右「下一章」，显示章节名称与简介；首章指向目录，末章指向目录
+- 索引页则是所有章节的**预览卡片**，点击进入对应章节
+
+> `###chapter:` 指令的标题用于页面标题、章节列表和跳转框；章节正文建议从 `##` 开始（页头已经展示章节名，不必再写 `#`）。
 
 ## 命令行参数
 
@@ -54,21 +102,15 @@ python mdapi2html.py input.md output.html
 
 ## 批量转换：生成可互相跳转的文档站点
 
-假设目录结构如下：
-
 ```text
 docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md
 ```
 
-执行：
-
 ```bash
 python mdapi2html.py --all docs/ --outdir site/
 ```
-
-结果：
 
 ```text
 site/
@@ -76,11 +118,11 @@ site/
 └── api.html
 ```
 
-`README.html` 里所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。于是两个页面之间可以正常互相跳转。
+所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。
 
 ## 自定义区块
 
-除了标准 Markdown，工具还支持几种语义化区块，用来写提示、警告、特性卡片：
+除了标准 Markdown，工具还支持几种语义化区块：
 
 ```markdown
 ###block_green_start
@@ -94,18 +136,11 @@ site/
 ###block_red_start
 红色危险：禁止 / 错误示范。
 ###block_red_end
-
-###block_list_start
-###block_item_start
-###block_item_end
-###block_list_end
 ```
-
-其中：
 
 - `green` / `orange` / `red`：带左侧色条的提示区块；
 - `list` + `item`：自动排成响应式网格的**特性卡片**；
-- `ul`：把内容渲染成简洁的无序列表。
+- `ul`：渲染成简洁的无序列表。
 
 ###block_list_start
 ###block_item_start
@@ -114,21 +149,22 @@ site/
 ###block_item_end
 ###block_item_start
 **一键复制**
-右上角按钮，点击后反馈「已复制」。
+悬停放大高亮，点击后反馈「已复制」。
 ###block_item_end
 ###block_item_start
 **响应式**
-窄屏自动隐藏/重排大纲与卡片。
+窄屏自动重排大纲、卡片与跳转框。
 ###block_item_end
 ###block_list_end
 
 ## 工作原理
 
-1. 先扫描并高亮 ```` ``` ```` 围栏代码块，替换为占位符；
-2. 处理自定义区块（可嵌套），内部内容递归转换；
-3. 用 Python-Markdown 转换剩余 Markdown；
-4. 用 BeautifulSoup 给标题加锚点、生成大纲树、改写 `.md` 链接；
-5. 套用内置 HTML 模板（内联 CSS/JS）输出。
+1. 先按 `###chapter:` 指令把文档切分为前言与各章节（忽略代码块内的同名行）；
+2. 每个片段内：先高亮围栏代码块并替换为占位符；
+3. 处理自定义区块（可嵌套），内部内容递归转换；
+4. 用 Python-Markdown 转换剩余 Markdown；
+5. 用 BeautifulSoup 给标题加锚点、生成大纲树、改写 `.md` 链接；
+6. 套用内置 HTML 模板（内联 CSS/JS），章节模式下额外生成索引页与章节页。
 
 ## 项目结构
 
