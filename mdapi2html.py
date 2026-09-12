@@ -346,7 +346,7 @@ def build_chapter_grid(chapters, filenames):
         desc = f'<p>{escape_html(ch["desc"])}</p>' if ch['desc'] else ''
         cards.append(
             f'<a class="chapter-card" href="{filenames[i]}">'
-            f'<span class="card-no">第 {i + 1} 章</span>'
+            f'<span class="card-no">{t("chapter_n", n=i + 1)}</span>'
             f'<h3>{escape_html(ch["title"])}</h3>{desc}</a>'
         )
     return '<div class="chapter-grid">' + ''.join(cards) + '</div>'
