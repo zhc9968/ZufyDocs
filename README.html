@@ -52,7 +52,7 @@ body {
     padding-right: 4px;
 }
 .sidebar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted-color); text-transform: uppercase; padding: 0 0 8px 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
-.toc-collapse { background: none; border: none; color: var(--muted-color); cursor: pointer; font-size: 1rem; line-height: 1; padding: 2px 6px; border-radius: 4px; transition: all .2s ease; }
+.toc-collapse { background: none; border: 1px solid var(--border-color); color: var(--muted-color); cursor: pointer; font-size: 1.25rem; line-height: 1; padding: 2px 12px; border-radius: 6px; transition: all .2s ease; }
 .toc-collapse:hover { background: var(--toc-active-bg); color: var(--primary-color); }
 .sidebar-section { margin-bottom: 20px; }
 .sidebar-heading { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted-color); text-transform: uppercase; padding: 4px 0 6px 12px; }
@@ -67,10 +67,11 @@ body {
 /* ---------- 大纲 ---------- */
 .toc-list, .toc-sublist { list-style: none; margin: 0; padding: 0; }
 .toc-sublist { padding-left: 14px; border-left: 1px solid var(--border-color); margin-left: 6px; }
-.toc-row { display: flex; align-items: flex-start; }
-.toc-caret { flex: 0 0 auto; width: 16px; border: none; background: none; cursor: pointer; color: var(--muted-color); font-size: 0.65rem; line-height: 1.8; padding: 0; }
-.toc-caret:hover { color: var(--primary-color); }
-.toc-caret-space { flex: 0 0 auto; width: 16px; }
+.toc-row { display: flex; align-items: center; gap: 4px; }
+.toc-row > a { flex: 1 1 auto; min-width: 0; }
+.toc-caret { flex: 0 0 auto; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: none; background: none; cursor: pointer; color: var(--muted-color); font-size: 0.95rem; line-height: 1; padding: 0; border-radius: 4px; }
+.toc-caret:hover { color: var(--primary-color); background: var(--toc-active-bg); }
+.toc-caret-space { flex: 0 0 auto; width: 24px; }
 .toc-caret .arrow { display: inline-block; transition: transform .2s ease; }
 .toc-item.collapsed > .toc-row .arrow { transform: rotate(-90deg); }
 .toc-item.collapsed > .toc-sublist { display: none; }
@@ -181,7 +182,7 @@ pre { line-height: 125%; }
     <div class="layout">
         <aside class="toc-sidebar" id="tocSidebar">
             <div class="sidebar-head"><span>目录</span><button class="toc-collapse" id="tocCollapse" title="折叠目录">&laquo;</button></div>
-<div class="sidebar-section"><div class="sidebar-heading">本页总览</div><ul class="toc-list"><li class="toc-item has-children" data-toc="mdapi2html"><div class="toc-row"><button class="toc-caret" data-toc="mdapi2html" title="折叠/展开"><span class="arrow">&#9662;</span></button><a href="#mdapi2html" data-target="mdapi2html">mdapi2html</a></div><ul class="toc-list"><li class="toc-item" data-toc="特性一览"><div class="toc-row"><span class="toc-caret-space"></span><a href="#特性一览" data-target="特性一览">特性一览</a></div></li><li class="toc-item" data-toc="安装依赖"><div class="toc-row"><span class="toc-caret-space"></span><a href="#安装依赖" data-target="安装依赖">安装依赖</a></div></li><li class="toc-item" data-toc="快速开始"><div class="toc-row"><span class="toc-caret-space"></span><a href="#快速开始" data-target="快速开始">快速开始</a></div></li><li class="toc-item" data-toc="章节化文档"><div class="toc-row"><span class="toc-caret-space"></span><a href="#章节化文档" data-target="章节化文档">章节化文档</a></div></li><li class="toc-item" data-toc="命令行参数"><div class="toc-row"><span class="toc-caret-space"></span><a href="#命令行参数" data-target="命令行参数">命令行参数</a></div></li><li class="toc-item" data-toc="批量转换生成可互相跳转的文档站点"><div class="toc-row"><span class="toc-caret-space"></span><a href="#批量转换生成可互相跳转的文档站点" data-target="批量转换生成可互相跳转的文档站点">批量转换：生成可互相跳转的文档站点</a></div></li><li class="toc-item" data-toc="自定义区块"><div class="toc-row"><span class="toc-caret-space"></span><a href="#自定义区块" data-target="自定义区块">自定义区块</a></div></li><li class="toc-item" data-toc="工作原理"><div class="toc-row"><span class="toc-caret-space"></span><a href="#工作原理" data-target="工作原理">工作原理</a></div></li><li class="toc-item" data-toc="项目结构"><div class="toc-row"><span class="toc-caret-space"></span><a href="#项目结构" data-target="项目结构">项目结构</a></div></li><li class="toc-item" data-toc="许可证"><div class="toc-row"><span class="toc-caret-space"></span><a href="#许可证" data-target="许可证">许可证</a></div></li></ul></li></ul></div>
+<div class="sidebar-section"><div class="sidebar-heading">本页总览</div><ul class="toc-list"><li class="toc-item has-children" data-toc="mdapi2html"><div class="toc-row"><a href="#mdapi2html" data-target="mdapi2html">mdapi2html</a><button class="toc-caret" data-toc="mdapi2html" title="折叠/展开"><span class="arrow">&#9662;</span></button></div><ul class="toc-sublist"><li class="toc-item" data-toc="特性一览"><div class="toc-row"><a href="#特性一览" data-target="特性一览">特性一览</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="安装依赖"><div class="toc-row"><a href="#安装依赖" data-target="安装依赖">安装依赖</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="快速开始"><div class="toc-row"><a href="#快速开始" data-target="快速开始">快速开始</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="章节化文档"><div class="toc-row"><a href="#章节化文档" data-target="章节化文档">章节化文档</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="命令行参数"><div class="toc-row"><a href="#命令行参数" data-target="命令行参数">命令行参数</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="批量转换生成可互相跳转的文档站点"><div class="toc-row"><a href="#批量转换生成可互相跳转的文档站点" data-target="批量转换生成可互相跳转的文档站点">批量转换：生成可互相跳转的文档站点</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="自定义区块"><div class="toc-row"><a href="#自定义区块" data-target="自定义区块">自定义区块</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="工作原理"><div class="toc-row"><a href="#工作原理" data-target="工作原理">工作原理</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="项目结构"><div class="toc-row"><a href="#项目结构" data-target="项目结构">项目结构</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="许可证"><div class="toc-row"><a href="#许可证" data-target="许可证">许可证</a><span class="toc-caret-space"></span></div></li></ul></li></ul></div>
         </aside>
         <main class="content">
 
@@ -214,22 +215,22 @@ pre { line-height: 125%; }
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-1fb13300', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-4fff0b6b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-1fb13300" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-4fff0b6b" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <h2 id="快速开始">快速开始</h2>
 <p>转换单个文件：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-02a5bb69', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-9f1b6a2f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-02a5bb69" style="display: none;">python mdapi2html.py input.md output.html</pre>
+<pre id="code-9f1b6a2f" style="display: none;">python mdapi2html.py input.md output.html</pre>
 </div>
 <p>输出的 <code>output.html</code> 已包含内联的 CSS / JS，<strong>无需任何外部资源</strong>，直接双击或丢到静态服务器即可。</p>
 <h2 id="章节化文档">章节化文档</h2>
@@ -237,7 +238,7 @@ pre { line-height: 125%; }
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-a7794c6e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-c87aa1c9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># 我的文档</span>
 
@@ -251,7 +252,7 @@ pre { line-height: 125%; }
 <span class="gu">## 小节 B</span>
 正文……
 </pre></div>
-<pre id="code-a7794c6e" style="display: none;"># 我的文档
+<pre id="code-c87aa1c9" style="display: none;"># 我的文档
 
 这里是前言，会显示在索引页顶部。
 
@@ -267,24 +268,24 @@ pre { line-height: 125%; }
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-44eb4e43', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-569d4c4f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>guide.md<span class="w"> </span>guide.html
 </pre></div>
-<pre id="code-44eb4e43" style="display: none;">python mdapi2html.py guide.md guide.html</pre>
+<pre id="code-569d4c4f" style="display: none;">python mdapi2html.py guide.md guide.html</pre>
 </div>
 <p>会生成：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-cc318c2b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-cd0194c2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...
 </pre></div>
-<pre id="code-cc318c2b" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
+<pre id="code-cd0194c2" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...</pre>
@@ -340,35 +341,35 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-89eb834a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-0ac158de', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md
 </pre></div>
-<pre id="code-89eb834a" style="display: none;">docs/
+<pre id="code-0ac158de" style="display: none;">docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-1e428d30', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-16e29488', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
 </pre></div>
-<pre id="code-1e428d30" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
+<pre id="code-16e29488" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-091e0c73', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-887c8c27', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>site/
 ├── README.html      # 链接已自动变成 &lt;a href="api.html"&gt;
 └── api.html
 </pre></div>
-<pre id="code-091e0c73" style="display: none;">site/
+<pre id="code-887c8c27" style="display: none;">site/
 ├── README.html      # 链接已自动变成 &lt;a href="api.html"&gt;
 └── api.html</pre>
 </div>
@@ -378,7 +379,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-65aac139', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-fee8a84e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 绿色提示：一段成功的说明。
@@ -392,7 +393,7 @@ guide.2.html     # 第 2 章
 红色危险：禁止 / 错误示范。
 <span class="gu">###block_red_end</span>
 </pre></div>
-<pre id="code-65aac139" style="display: none;"><div class="green">
+<pre id="code-fee8a84e" style="display: none;"><div class="green">
 <p>绿色提示：一段成功的说明。</p>
 </div>
 
@@ -436,7 +437,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-95aba804', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-f8f4b285', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>md2html/
 ├── mdapi2html.py     # 主程序（单文件）
@@ -444,7 +445,7 @@ guide.2.html     # 第 2 章
 ├── README.html       # 由本工具自身生成的文档
 └── LICENSE           # GPL-2.0
 </pre></div>
-<pre id="code-95aba804" style="display: none;">md2html/
+<pre id="code-f8f4b285" style="display: none;">md2html/
 ├── mdapi2html.py     # 主程序（单文件）
 ├── README.md         # 本文件
 ├── README.html       # 由本工具自身生成的文档

@@ -190,12 +190,13 @@ def build_toc_nodes(headings):
     return root
 
 
-def render_toc(nodes):
+def render_toc(nodes, is_root=True):
     if not nodes:
         return ''
-    out = ['<ul class="toc-list">']
+    ul_cls = 'toc-list' if is_root else 'toc-sublist'
+    out = [f'<ul class="{ul_cls}">']
     for n in nodes:
-        children = render_toc(n['children'])
+        children = render_toc(n['children'], is_root=False)
         if n['children']:
             cls = 'toc-item has-children'
             caret = f'<button class="toc-caret" data-toc="{n["slug"]}" title="折叠/展开"><span class="arrow">&#9662;</span></button>'
@@ -203,8 +204,8 @@ def render_toc(nodes):
             cls = 'toc-item'
             caret = '<span class="toc-caret-space"></span>'
         out.append(f'<li class="{cls}" data-toc="{n["slug"]}">')
-        out.append(f'<div class="toc-row">{caret}'
-                   f'<a href="#{n["slug"]}" data-target="{n["slug"]}">{escape_html(n["text"])}</a></div>')
+        out.append(f'<div class="toc-row">'
+                   f'<a href="#{n["slug"]}" data-target="{n["slug"]}">{escape_html(n["text"])}</a>{caret}</div>')
         out.append(children)
         out.append('</li>')
     out.append('</ul>')
@@ -351,7 +352,7 @@ body {
     padding-right: 4px;
 }
 .sidebar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted-color); text-transform: uppercase; padding: 0 0 8px 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
-.toc-collapse { background: none; border: none; color: var(--muted-color); cursor: pointer; font-size: 1rem; line-height: 1; padding: 2px 6px; border-radius: 4px; transition: all .2s ease; }
+.toc-collapse { background: none; border: 1px solid var(--border-color); color: var(--muted-color); cursor: pointer; font-size: 1.25rem; line-height: 1; padding: 2px 12px; border-radius: 6px; transition: all .2s ease; }
 .toc-collapse:hover { background: var(--toc-active-bg); color: var(--primary-color); }
 .sidebar-section { margin-bottom: 20px; }
 .sidebar-heading { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted-color); text-transform: uppercase; padding: 4px 0 6px 12px; }
@@ -366,10 +367,11 @@ body {
 /* ---------- 大纲 ---------- */
 .toc-list, .toc-sublist { list-style: none; margin: 0; padding: 0; }
 .toc-sublist { padding-left: 14px; border-left: 1px solid var(--border-color); margin-left: 6px; }
-.toc-row { display: flex; align-items: flex-start; }
-.toc-caret { flex: 0 0 auto; width: 16px; border: none; background: none; cursor: pointer; color: var(--muted-color); font-size: 0.65rem; line-height: 1.8; padding: 0; }
-.toc-caret:hover { color: var(--primary-color); }
-.toc-caret-space { flex: 0 0 auto; width: 16px; }
+.toc-row { display: flex; align-items: center; gap: 4px; }
+.toc-row > a { flex: 1 1 auto; min-width: 0; }
+.toc-caret { flex: 0 0 auto; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: none; background: none; cursor: pointer; color: var(--muted-color); font-size: 0.95rem; line-height: 1; padding: 0; border-radius: 4px; }
+.toc-caret:hover { color: var(--primary-color); background: var(--toc-active-bg); }
+.toc-caret-space { flex: 0 0 auto; width: 24px; }
 .toc-caret .arrow { display: inline-block; transition: transform .2s ease; }
 .toc-item.collapsed > .toc-row .arrow { transform: rotate(-90deg); }
 .toc-item.collapsed > .toc-sublist { display: none; }
