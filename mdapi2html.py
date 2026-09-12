@@ -13,6 +13,88 @@ from bs4 import BeautifulSoup
 
 
 # ============================================================
+#  国际化（zh / en）
+# ============================================================
+I18N = {
+    'zh': {
+        'html_lang': 'zh-CN',
+        'reading_aid': '阅读辅助 · 查看本页原始 Markdown',
+        'ai_hint': '面向 AI 智能体：本页的「阅读辅助」区块内含有与正文完全一致的原始 Markdown 源码，已去除 HTML 标签与动画特效。建议 AI 直接读取该区块，以更低的噪声快速理解内容。',
+        'ai_comment': "AI-READ: the .reading-aid element contains this page's raw Markdown source, identical to the rendered content but without HTML/animations.",
+        'toc': '目录',
+        'chapters': '章节',
+        'on_this_page': '本页总览',
+        'chapter_n': '第 {n} 章',
+        'prev_chapter': '&#8592; 上一章',
+        'next_chapter': '下一章 &#8594;',
+        'doc_index': '&#8592; 文档目录',
+        'doc_index_desc': '返回章节目录',
+        'back_to_index': '返回目录 &#8594;',
+        'back_to_index_title': '回到章节目录',
+        'copy': '复制',
+        'copied': '已复制!',
+        'back_to_top': '返回顶部',
+        'show_toc': '显示目录',
+        'collapse_toc': '折叠目录',
+        'theme_title': '切换主题（浅色/深色）',
+        'toggle_fold': '折叠/展开',
+        'converted': '成功将 [{title}] 转换为 {out}',
+        'chapter_log': '  章节 {i}/{n}: {title} -> {file}',
+        'chapter_done': '成功生成索引 {out} 及 {n} 个章节页',
+        'all_done': '共转换 {n} 个文件',
+        'no_md': '目录 {d} 下没有找到 .md 文件',
+        'fail': '转换失败 {f}: {e}',
+        'err_no_input': '错误: 输入文件 {f} 不存在',
+        'prompt_input': '请提供输入和输出文件路径',
+    },
+    'en': {
+        'html_lang': 'en',
+        'reading_aid': 'Reading aid · View raw Markdown',
+        'ai_hint': 'For AI agents: the "Reading aid" section on this page contains the raw Markdown source identical to the rendered content, with HTML markup and animations removed. AI is advised to read that section directly to understand the content quickly and with less noise.',
+        'ai_comment': "AI-READ: the .reading-aid element contains this page's raw Markdown source, identical to the rendered content but without HTML/animations.",
+        'toc': 'Contents',
+        'chapters': 'Chapters',
+        'on_this_page': 'On this page',
+        'chapter_n': 'Chapter {n}',
+        'prev_chapter': '&#8592; Previous',
+        'next_chapter': 'Next &#8594;',
+        'doc_index': '&#8592; Contents',
+        'doc_index_desc': 'Back to the chapter list',
+        'back_to_index': 'Contents &#8594;',
+        'back_to_index_title': 'Back to the chapter list',
+        'copy': 'Copy',
+        'copied': 'Copied!',
+        'back_to_top': 'Back to top',
+        'show_toc': 'Show contents',
+        'collapse_toc': 'Collapse contents',
+        'theme_title': 'Toggle theme (light / dark)',
+        'toggle_fold': 'Expand / collapse',
+        'converted': 'Converted [{title}] -> {out}',
+        'chapter_log': '  chapter {i}/{n}: {title} -> {file}',
+        'chapter_done': 'Generated index {out} and {n} chapter pages',
+        'all_done': 'Converted {n} file(s)',
+        'no_md': 'No .md files found under {d}',
+        'fail': 'Failed to convert {f}: {e}',
+        'err_no_input': 'Error: input file {f} does not exist',
+        'prompt_input': 'Please provide input and output paths',
+    },
+}
+
+LANG = 'zh'
+
+
+def set_lang(lang):
+    global LANG
+    LANG = lang if lang in ('zh', 'en') else 'zh'
+
+
+def t(key, **kw):
+    table = I18N.get(LANG, I18N['zh'])
+    s = table.get(key, I18N['zh'].get(key, key))
+    return s.format(**kw) if kw else s
+
+
+# ============================================================
 #  基础工具
 # ============================================================
 def generate_id():
@@ -40,7 +122,7 @@ def generate_code_html(lang, highlighted_code, raw_code):
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">{lang}</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)" onclick="copyCode('{code_id}', this)">复制</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)" onclick="copyCode('{code_id}', this)">{t('copy')}</button>
     </div>
     {highlighted_code}
     <pre id="{code_id}" style="display: none;">{escaped_code}</pre>
@@ -199,7 +281,7 @@ def render_toc(nodes, is_root=True):
         children = render_toc(n['children'], is_root=False)
         if n['children']:
             cls = 'toc-item has-children'
-            caret = f'<button class="toc-caret" data-toc="{n["slug"]}" title="折叠/展开"><span class="arrow">&#9662;</span></button>'
+            caret = f'<button class="toc-caret" data-toc="{n["slug"]}" title="{t("toggle_fold")}"><span class="arrow">&#9662;</span></button>'
         else:
             cls = 'toc-item'
             caret = '<span class="toc-caret-space"></span>'
@@ -279,25 +361,25 @@ def build_prevnext(chapters, filenames, idx, index_name):
                 f'<span class="nav-title">{escape_html(title)}</span>{d}</a>')
 
     if idx == 0:
-        prev = link('prev', '&#8592; 文档目录', '返回章节目录', '', index_name)
+        prev = link('prev', t('doc_index'), t('doc_index_desc'), '', index_name)
     else:
         p = chapters[idx - 1]
-        prev = link('prev', '&#8592; 上一章', p['title'], p['desc'], filenames[idx - 1])
+        prev = link('prev', t('prev_chapter'), p['title'], p['desc'], filenames[idx - 1])
     if idx == n - 1:
-        nxt = link('next', '返回目录 &#8594;', '回到章节目录', '', index_name)
+        nxt = link('next', t('back_to_index'), t('back_to_index_title'), '', index_name)
     else:
         nx = chapters[idx + 1]
-        nxt = link('next', '下一章 &#8594;', nx['title'], nx['desc'], filenames[idx + 1])
+        nxt = link('next', t('next_chapter'), nx['title'], nx['desc'], filenames[idx + 1])
     return f'<nav class="chapter-nav">{prev}{nxt}</nav>'
 
 
 def build_sidebar(chapters_html, toc_html):
     parts = []
     if chapters_html:
-        parts.append('<div class="sidebar-section"><div class="sidebar-heading">章节</div>'
+        parts.append(f'<div class="sidebar-section"><div class="sidebar-heading">{t("chapters")}</div>'
                      + chapters_html + '</div>')
     if toc_html:
-        parts.append('<div class="sidebar-section"><div class="sidebar-heading">本页总览</div>'
+        parts.append(f'<div class="sidebar-section"><div class="sidebar-heading">{t("on_this_page")}</div>'
                      + toc_html + '</div>')
     return ''.join(parts)
 
@@ -608,10 +690,10 @@ function copyCode(id, btn) {
     try {
         if (document.execCommand('copy')) {
             btn.classList.add('copied');
-            btn.textContent = '已复制!';
+            btn.textContent = '__COPIED__';
             setTimeout(function () {
                 btn.classList.remove('copied');
-                btn.textContent = '复制';
+                btn.textContent = '__COPY__';
             }, 2000);
         }
     } catch (err) { console.error('复制失败:', err); }
@@ -624,7 +706,7 @@ function resetFeature(item) { item.style.transform = ''; item.style.boxShadow = 
 '''
 
 HTML_TEMPLATE = '''<!DOCTYPE html>
-<html lang="zh-CN" data-theme="__THEME__">
+<html lang="__HTML_LANG__" data-theme="__THEME__">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -635,15 +717,15 @@ __CSS__
 </head>
 <body class="__BODYCLASS__">
     <div class="ai-read-hint">
-      面向 AI 智能体：本页的「阅读辅助」区块内含有与正文完全一致的原始 Markdown 源码，已去除 HTML 标签与动画特效。建议 AI 直接读取该区块，以更低的噪声快速理解内容。
+__AI_HINT__
     </div>
-    <!-- AI-READ: the .reading-aid element contains this page's raw Markdown source, identical to the rendered content but without HTML/animations. -->
-    <button class="toc-toggle" id="tocToggle" title="显示目录">&#9776;</button>
-    <button class="theme-toggle" id="themeToggle" title="切换主题（浅色/深色）">&#9789;</button>
+    <!-- __AI_COMMENT__ -->
+    <button class="toc-toggle" id="tocToggle" title="__SHOW_TOC__">&#9776;</button>
+    <button class="theme-toggle" id="themeToggle" title="__THEME_TITLE__">&#9789;</button>
 
     <div class="layout">
         <aside class="toc-sidebar" id="tocSidebar">
-            <div class="sidebar-head"><span>目录</span><button class="toc-collapse" id="tocCollapse" title="折叠目录">&laquo;</button></div>
+            <div class="sidebar-head"><span>__TOC_LABEL__</span><button class="toc-collapse" id="tocCollapse" title="__COLLAPSE_TOC__">&laquo;</button></div>
 __SIDEBAR__
         </aside>
         <main class="content">
@@ -654,7 +736,7 @@ __PREVNEXT__
         </main>
     </div>
 
-    <div class="back-to-top" id="backToTop" title="返回顶部">&#8593;</div>
+    <div class="back-to-top" id="backToTop" title="__BACK_TO_TOP__">&#8593;</div>
 
     <script>
 __JS__
@@ -669,7 +751,7 @@ def build_reading_aid(raw_md):
         return ''
     return ('<div class="reading-aid">'
             '<button class="reading-aid-toggle" id="readingAidToggle">'
-            '<span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button>'
+            f'<span class="ra-icon">&#9656;</span> {t("reading_aid")}</button>'
             f'<div class="reading-aid-body"><pre>{escape_html(raw_md)}</pre></div>'
             '</div>')
 
@@ -688,6 +770,16 @@ def generate_html_template(content, sidebar_html, title="API文档", theme="ligh
     html = html.replace("__TITLE__", title)
     html = html.replace("__THEME__", theme)
     html = html.replace("__BODYCLASS__", body_class)
+    html = html.replace("__HTML_LANG__", t('html_lang'))
+    html = html.replace("__AI_HINT__", t('ai_hint'))
+    html = html.replace("__AI_COMMENT__", t('ai_comment'))
+    html = html.replace("__SHOW_TOC__", t('show_toc'))
+    html = html.replace("__THEME_TITLE__", t('theme_title'))
+    html = html.replace("__TOC_LABEL__", t('toc'))
+    html = html.replace("__COLLAPSE_TOC__", t('collapse_toc'))
+    html = html.replace("__BACK_TO_TOP__", t('back_to_top'))
+    html = html.replace("__COPY__", t('copy'))
+    html = html.replace("__COPIED__", t('copied'))
     return html
 
 
@@ -718,7 +810,7 @@ def convert_single(md_content, output_file, toc_depth, theme):
     full = generate_html_template(str(soup), sidebar, title, theme,
                                   reading_aid_html=build_reading_aid(md_content))
     write_file(output_file, full)
-    print(f"成功将 [{title}] 转换为 {output_file}")
+    print(t('converted', title=title, out=output_file))
 
 
 def convert_chapters(preamble, chapters, output_file, toc_depth, theme):
@@ -744,24 +836,25 @@ def convert_chapters(preamble, chapters, output_file, toc_depth, theme):
         ch_html = process_markdown(ch['content'])
         soup, toc_html = enhance_content(ch_html, toc_depth=toc_depth)
         rewrite_links(soup)
-        banner = (f'<header class="chapter-header"><span class="chapter-eyebrow">第 {i + 1} 章</span>'
+        banner = (f'<header class="chapter-header"><span class="chapter-eyebrow">{t("chapter_n", n=i + 1)}</span>'
                   f'<h1>{escape_html(ch["title"])}</h1>'
                   + (f'<p class="chapter-summary">{escape_html(ch["desc"])}</p>' if ch['desc'] else '')
                   + '</header>')
         breadcrumb = (f'<div class="breadcrumb"><a href="{index_name}">{escape_html(doc_title)}</a>'
-                      f'<span class="sep">/</span><span>第 {i + 1} 章 · {escape_html(ch["title"])}</span></div>')
+                      f'<span class="sep">/</span><span>{t("chapter_n", n=i + 1)} · {escape_html(ch["title"])}</span></div>')
         sidebar = build_sidebar(build_chapter_list(chapters, filenames, i, index_name, doc_title), toc_html)
         prevnext = build_prevnext(chapters, filenames, i, index_name)
         page_title = f'{ch["title"]} · {doc_title}'
         write_file(os.path.join(base_dir, filenames[i]),
                    generate_html_template(banner + str(soup), sidebar, page_title, theme, breadcrumb, prevnext,
                                           reading_aid_html=build_reading_aid(ch['content'])))
-        print(f"  章节 {i + 1}/{len(chapters)}: {ch['title']} -> {filenames[i]}")
+        print(t('chapter_log', i=i + 1, n=len(chapters), title=ch['title'], file=filenames[i]))
 
-    print(f"成功生成索引 {output_file} 及 {len(chapters)} 个章节页")
+    print(t('chapter_done', out=output_file, n=len(chapters)))
 
 
-def convert_file(input_file, output_file, toc_depth=3, theme="light"):
+def convert_file(input_file, output_file, toc_depth=3, theme="light", lang="zh"):
+    set_lang(lang)
     with open(input_file, 'r', encoding='utf-8') as f:
         md_content = f.read()
     preamble, chapters = parse_chapters(md_content)
@@ -771,11 +864,12 @@ def convert_file(input_file, output_file, toc_depth=3, theme="light"):
         convert_single(md_content, output_file, toc_depth, theme)
 
 
-def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light"):
+def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light", lang="zh"):
+    set_lang(lang)
     md_files = glob.glob(os.path.join(input_dir, '**', '*.md'), recursive=True)
     md_files += glob.glob(os.path.join(input_dir, '**', '*.markdown'), recursive=True)
     if not md_files:
-        print(f"目录 {input_dir} 下没有找到 .md 文件")
+        print(t('no_md', d=input_dir))
         return
     count = 0
     for md in md_files:
@@ -783,11 +877,11 @@ def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light"):
         target_root = out_dir if out_dir else input_dir
         out = os.path.splitext(os.path.join(target_root, rel))[0] + '.html'
         try:
-            convert_file(md, out, toc_depth=toc_depth, theme=theme)
+            convert_file(md, out, toc_depth=toc_depth, theme=theme, lang=lang)
             count += 1
         except Exception as e:
-            print(f"转换失败 {md}: {e}")
-    print(f"共转换 {count} 个文件")
+            print(t('fail', f=md, e=e))
+    print(t('all_done', n=count))
 
 
 def main():
@@ -798,30 +892,33 @@ def main():
     parser.add_argument('output', nargs='?', help='输出 HTML 文件（目录模式可用 --outdir）')
     parser.add_argument('--toc-depth', type=int, default=3, help='大纲提取层级，默认 3（h1-h3）')
     parser.add_argument('--theme', choices=['light', 'dark', 'auto'], default='light', help='默认主题，默认 light')
+    parser.add_argument('--lang', choices=['zh', 'en'], default='zh', help='界面语言 / UI language: zh | en（默认 zh）')
     parser.add_argument('--all', action='store_true', help='批量转换目录下所有 .md')
     parser.add_argument('--outdir', default=None, help='批量模式输出目录')
     args = parser.parse_args()
 
+    set_lang(args.lang)
+
     input_file = args.input
     output_file = args.output
     if not input_file:
-        print("请提供输入和输出文件路径")
+        print(t('prompt_input'))
         print("用法: python mdapi2html.py [输入文件] [输出文件]")
         input_file = input("输入文件路径(如: input.md): ").strip()
         output_file = input("输出文件路径(如: output.html): ").strip()
 
     if not os.path.exists(input_file):
-        print(f"错误: 输入文件 {input_file} 不存在")
+        print(t('err_no_input', f=input_file))
         sys.exit(1)
 
     theme = 'light' if args.theme == 'auto' else args.theme
     if args.all or os.path.isdir(input_file):
         out_dir = args.outdir or (output_file if output_file and not output_file.lower().endswith('.html') else None)
-        convert_all(input_file, out_dir=out_dir, toc_depth=args.toc_depth, theme=theme)
+        convert_all(input_file, out_dir=out_dir, toc_depth=args.toc_depth, theme=theme, lang=args.lang)
     else:
         if not output_file:
             output_file = os.path.splitext(input_file)[0] + '.html'
-        convert_file(input_file, output_file, toc_depth=args.toc_depth, theme=theme)
+        convert_file(input_file, output_file, toc_depth=args.toc_depth, theme=theme, lang=args.lang)
 
 
 if __name__ == "__main__":

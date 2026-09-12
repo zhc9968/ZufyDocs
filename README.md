@@ -101,6 +101,7 @@ guide.2.html     # 第 2 章
 | `output` | 输出 HTML 文件 |
 | `--toc-depth N` | 大纲提取层级，默认 `3`（即 h1–h3） |
 | `--theme light\|dark\|auto` | 默认主题，默认 `light` |
+| `--lang zh\|en` | 界面文案语言（目录、章节、本页总览、阅读辅助、上一章/下一章、复制等），默认 `zh` |
 | `--all` | 批量转换目录下所有 `.md` / `.markdown` |
 | `--outdir DIR` | 批量模式下的输出目录（保持相对目录结构） |
 
