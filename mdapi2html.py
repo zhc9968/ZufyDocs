@@ -3,7 +3,9 @@ import uuid
 import sys
 import os
 import glob
+import shutil
 import argparse
+import json
 from markdown import Markdown
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
@@ -46,6 +48,13 @@ I18N = {
         'fail': '转换失败 {f}: {e}',
         'err_no_input': '错误: 输入文件 {f} 不存在',
         'prompt_input': '请提供输入和输出文件路径',
+        'search_placeholder': '搜索全部文档…',
+        'search_hint': '输入关键字，搜索全部章节',
+        'search_loading': '正在加载搜索索引…',
+        'search_empty': '没有匹配项',
+        'search_failed': '搜索索引加载失败',
+        'raw_md': '查看完整 Markdown',
+        'raw_md_desc': '打开本文档的完整源文件',
     },
     'en': {
         'html_lang': 'en',
@@ -77,6 +86,13 @@ I18N = {
         'fail': 'Failed to convert {f}: {e}',
         'err_no_input': 'Error: input file {f} does not exist',
         'prompt_input': 'Please provide input and output paths',
+        'search_placeholder': 'Search all docs…',
+        'search_hint': 'Type to search every chapter',
+        'search_loading': 'Loading search index…',
+        'search_empty': 'No matches',
+        'search_failed': 'Failed to load the search index',
+        'raw_md': 'View full Markdown',
+        'raw_md_desc': 'Open the complete source file',
     },
 }
 
@@ -181,7 +197,7 @@ def process_custom_blocks(md_content):
             block_id = f"CODE_BLOCK_{len(code_blocks)}"
             code_blocks.append((lang, code))
             return f"@@@CODE_BLOCK_PLACEHOLDER_{block_id}@@@"
-        content = re.sub(r'```(\w*)\n([\s\S]*?)\n```', replace_with_placeholder, content)
+        content = re.sub(r'```([\w+-]*)\n([\s\S]*?)\n```', replace_with_placeholder, content)
         return content, code_blocks
 
     def replace_code_blocks(content, code_blocks):
@@ -204,7 +220,7 @@ def process_markdown(md_content):
         code_html, _ = generate_code_html(lang, highlighted_code, code)
         return code_html
 
-    md_content = re.sub(r'```(\w*)\n([\s\S]*?)\n```', handle_code_block, md_content)
+    md_content = re.sub(r'```([\w+-]*)\n([\s\S]*?)\n```', handle_code_block, md_content)
     md_content = process_custom_blocks(md_content)
     md = Markdown(extensions=['tables'])
     return md.convert(md_content)
@@ -424,7 +440,7 @@ body {
     margin: 0; padding: 0; text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-.layout { display: flex; align-items: flex-start; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 16px 24px 90px; }
+.layout { display: flex; align-items: flex-start; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 74px 24px 90px; }
 .content { flex: 1 1 auto; min-width: 0; max-width: 1080px; }
 
 /* ---------- 侧栏 ---------- */
@@ -555,8 +571,27 @@ pre { line-height: 125%; }
 .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il { color: #666 }
 .highlight .nc, .highlight .nn, .highlight .nf, .highlight .fm { color: #0000FF }
 .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm { color: #19177C }
+
+/* ---------- 顶部统一搜索 ---------- */
+.doc-search { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 210; width: min(520px, calc(100vw - 180px)); }
+.doc-search input { width: 100%; height: 42px; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 999px; background: var(--panel-bg); color: var(--text-color); padding: 0 18px; font-size: 0.92rem; outline: none; box-shadow: 0 2px 10px rgba(0,0,0,0.10); }
+.doc-search input:focus { border-color: var(--primary-color); box-shadow: 0 2px 16px rgba(52,152,219,0.22); }
+.search-results { display: none; position: absolute; top: 48px; left: 0; right: 0; max-height: 62vh; overflow: auto; background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.22); padding: 6px; }
+.search-results.open { display: block; }
+.search-results .search-empty { padding: 12px 14px; color: var(--muted-color); font-size: 0.88rem; }
+.search-result { display: block; padding: 9px 11px; border-radius: 6px; text-decoration: none; color: inherit; border-bottom: 1px solid var(--border-color); }
+.search-result:last-child { border-bottom: none; }
+.search-result:hover, .search-result.active { background: var(--toc-active-bg); text-decoration: none; }
+.search-result .sr-title { display: block; color: var(--primary-color); font-weight: 600; font-size: 0.9rem; }
+.search-result .sr-chapter { display: block; color: var(--muted-color); font-size: 0.75rem; margin: 1px 0 3px; }
+.search-result .sr-snippet { display: block; color: var(--muted-color); font-size: 0.8rem; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.raw-md-entry { margin: 0 0 20px; padding: 10px 14px; border: 1px dashed var(--border-color); border-radius: 8px; color: var(--muted-color); font-size: 0.86rem; }
+.raw-md-entry a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
+.raw-md-entry a:hover { text-decoration: underline; }
+
 @media (max-width: 1000px) {
-    .layout { flex-direction: column; gap: 0; padding: 20px 14px 80px; }
+    .layout { flex-direction: column; gap: 0; padding: 74px 14px 80px; }
+    .doc-search { width: min(520px, calc(100vw - 100px)); }
     .toc-sidebar { position: static; width: auto; flex: none; max-height: none; margin-bottom: 20px; }
     .content { max-width: 100%; }
     .chapter-nav { grid-template-columns: 1fr; }
@@ -576,7 +611,8 @@ JS = r'''
     var saved = null;
     try { saved = localStorage.getItem('md2html-theme'); } catch (e) {}
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme = saved || (prefersDark ? 'dark' : 'light');
+    var initial = root.getAttribute('data-theme');
+    var theme = saved || ((initial && initial !== 'auto') ? initial : (prefersDark ? 'dark' : 'light'));
     function applyTheme(t) {
         root.setAttribute('data-theme', t);
         if (themeBtn) themeBtn.textContent = (t === 'dark') ? '\u2600' : '\u263D';
@@ -670,6 +706,97 @@ JS = r'''
         raToggle.closest('.reading-aid').classList.toggle('open');
     });
 
+    // -------- 顶部统一搜索 ----------
+    var searchBox = document.getElementById('docSearch');
+    var searchInput = document.getElementById('docSearchInput');
+    var searchResults = document.getElementById('docSearchResults');
+    if (searchBox && searchInput && searchResults) {
+        var searchIndexUrl = searchBox.getAttribute('data-index');
+        var searchItems = null;
+        var searchLoading = false;
+        var searchTimer = null;
+
+        function closeSearch() {
+            searchResults.classList.remove('open');
+            searchResults.innerHTML = '';
+        }
+        function searchSnippet(text, q) {
+            if (!text) return '';
+            var lower = text.toLowerCase();
+            var pos = lower.indexOf(q);
+            if (pos < 0) return text.slice(0, 150) + (text.length > 150 ? '…' : '');
+            var start = Math.max(0, pos - 50);
+            var end = Math.min(text.length, pos + q.length + 110);
+            return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        }
+        function renderSearch(q) {
+            q = q.trim().toLowerCase();
+            if (!q) { closeSearch(); return; }
+            if (!searchItems) {
+                if (!searchIndexUrl) return;
+                if (searchLoading) return;
+                searchLoading = true;
+                searchResults.innerHTML = '<div class="search-empty">' + '__SEARCH_LOADING__' + '</div>';
+                searchResults.classList.add('open');
+                fetch(searchIndexUrl).then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                }).then(function (data) {
+                    searchItems = data;
+                    searchLoading = false;
+                    renderSearch(searchInput.value);
+                }).catch(function () {
+                    searchLoading = false;
+                    searchItems = [];
+                    searchResults.innerHTML = '<div class="search-empty">' + '__SEARCH_FAILED__' + '</div>';
+                    searchResults.classList.add('open');
+                });
+                return;
+            }
+            var matches = [];
+            for (var i = 0; i < searchItems.length; i++) {
+                var item = searchItems[i];
+                var hay = ((item.title || '') + ' ' + (item.chapter || '') + ' ' + (item.desc || '') + ' ' + (item.text || '')).toLowerCase();
+                if (hay.indexOf(q) >= 0) matches.push(item);
+                if (matches.length >= 20) break;
+            }
+            searchResults.innerHTML = '';
+            if (!matches.length) {
+                searchResults.innerHTML = '<div class="search-empty">' + '__SEARCH_EMPTY__' + '</div>';
+            } else {
+                matches.forEach(function (item) {
+                    var a = document.createElement('a');
+                    a.className = 'search-result';
+                    a.href = item.url + (item.anchor ? '#' + item.anchor : '');
+                    var t1 = document.createElement('span');
+                    t1.className = 'sr-title';
+                    t1.textContent = item.title || item.url;
+                    var t2 = document.createElement('span');
+                    t2.className = 'sr-chapter';
+                    t2.textContent = item.chapter || '';
+                    var t3 = document.createElement('span');
+                    t3.className = 'sr-snippet';
+                    t3.textContent = searchSnippet(item.text || item.desc || '', q);
+                    a.appendChild(t1); a.appendChild(t2); a.appendChild(t3);
+                    a.addEventListener('click', closeSearch);
+                    searchResults.appendChild(a);
+                });
+            }
+            searchResults.classList.add('open');
+        }
+        searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) renderSearch(searchInput.value); });
+        searchInput.addEventListener('input', function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(function () { renderSearch(searchInput.value); }, 100);
+        });
+        searchInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { searchInput.blur(); closeSearch(); }
+        });
+        document.addEventListener('click', function (e) {
+            if (!searchBox.contains(e.target)) closeSearch();
+        });
+    }
+
     // -------- 窄屏自动折叠大纲 ----------
     var narrow = window.matchMedia('(max-width: 1024px)');
     function applyResponsive() {
@@ -711,6 +838,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>__TITLE__</title>
+__ICON__
     <style>
 __CSS__
     </style>
@@ -720,6 +848,10 @@ __CSS__
 __AI_HINT__
     </div>
     <!-- __AI_COMMENT__ -->
+    <div class="doc-search" id="docSearch" data-index="__SEARCH_INDEX__">
+        <input id="docSearchInput" type="search" placeholder="__SEARCH_PLACEHOLDER__" autocomplete="off" aria-label="__SEARCH_PLACEHOLDER__">
+        <div class="search-results" id="docSearchResults"></div>
+    </div>
     <button class="toc-toggle" id="tocToggle" title="__SHOW_TOC__">&#9776;</button>
     <button class="theme-toggle" id="themeToggle" title="__THEME_TITLE__">&#9789;</button>
 
@@ -757,7 +889,8 @@ def build_reading_aid(raw_md):
 
 
 def generate_html_template(content, sidebar_html, title="API文档", theme="light",
-                           breadcrumb_html="", prevnext_html="", reading_aid_html=""):
+                           breadcrumb_html="", prevnext_html="", reading_aid_html="",
+                           icon_html="", search_index=""):
     body_class = "no-sidebar" if not sidebar_html.strip() else ""
     html = HTML_TEMPLATE
     html = html.replace("__CSS__", CSS)
@@ -768,6 +901,7 @@ def generate_html_template(content, sidebar_html, title="API文档", theme="ligh
     html = html.replace("__CONTENT__", content)
     html = html.replace("__PREVNEXT__", prevnext_html)
     html = html.replace("__TITLE__", title)
+    html = html.replace("__ICON__", icon_html)
     html = html.replace("__THEME__", theme)
     html = html.replace("__BODYCLASS__", body_class)
     html = html.replace("__HTML_LANG__", t('html_lang'))
@@ -780,7 +914,56 @@ def generate_html_template(content, sidebar_html, title="API文档", theme="ligh
     html = html.replace("__BACK_TO_TOP__", t('back_to_top'))
     html = html.replace("__COPY__", t('copy'))
     html = html.replace("__COPIED__", t('copied'))
+    html = html.replace("__SEARCH_INDEX__", search_index)
+    html = html.replace("__SEARCH_PLACEHOLDER__", t('search_placeholder'))
+    html = html.replace("__SEARCH_LOADING__", t('search_loading'))
+    html = html.replace("__SEARCH_EMPTY__", t('search_empty'))
+    html = html.replace("__SEARCH_FAILED__", t('search_failed'))
     return html
+
+
+ICON_TYPES = {
+    ".ico": "image/x-icon",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+    ".gif": "image/gif",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+}
+
+
+def build_icon_html(href):
+    """Return a <link rel="icon"> line for a local/remote icon, or ''."""
+    if not href:
+        return ""
+    ext = os.path.splitext(href.split("?", 1)[0])[1].lower()
+    kind = ICON_TYPES.get(ext)
+    attr = f' type="{kind}"' if kind else ""
+    return f'    <link rel="icon" href="{escape_html(href)}"{attr}>\n'
+
+
+def prepare_icon(icon, output_file):
+    """Copy a local icon next to the output and return the href to use."""
+    if not icon:
+        return ""
+    if re.match(r"^(https?:|data:)", icon, re.I):
+        return icon
+    src = os.path.abspath(icon)
+    if not os.path.isfile(src):
+        raise FileNotFoundError(f"icon not found: {icon}")
+    out_dir = os.path.dirname(os.path.abspath(output_file))
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, os.path.basename(src))
+    if os.path.abspath(src) != os.path.abspath(dst):
+        shutil.copy2(src, dst)
+    return os.path.basename(src)
+
+
+def apply_vars(md_content, variables):
+    """Replace {{KEY}} placeholders from a generic KEY=VALUE map."""
+    for key, value in (variables or {}).items():
+        md_content = md_content.replace("{{%s}}" % key, str(value))
+    return md_content
 
 
 # ============================================================
@@ -801,37 +984,89 @@ def write_file(path, text):
         f.write(text)
 
 
-def convert_single(md_content, output_file, toc_depth, theme):
+def write_raw_md(output_file, md_content):
+    raw_path = os.path.splitext(output_file)[0] + '.md'
+    write_file(raw_path, md_content)
+    return os.path.basename(raw_path)
+
+
+def write_search_index(output_file, items):
+    idx_path = os.path.splitext(output_file)[0] + '.search.json'
+    write_file(idx_path, json.dumps(items, ensure_ascii=False, separators=(',', ':')))
+    return os.path.basename(idx_path)
+
+
+def build_search_items(soup, url, chapter, desc=''):
+    """One search item per heading; fall back to the whole page."""
+    headings = soup.find_all(['h1', 'h2', 'h3'])
+    if not headings:
+        return [{
+            'url': url, 'anchor': '', 'title': chapter, 'chapter': chapter,
+            'desc': desc, 'text': soup.get_text(' ', strip=True),
+        }]
+    items = []
+    for h in headings:
+        parts = []
+        for sib in h.next_siblings:
+            if getattr(sib, 'name', None) in ('h1', 'h2', 'h3'):
+                break
+            if hasattr(sib, 'get_text'):
+                parts.append(sib.get_text(' ', strip=True))
+        items.append({
+            'url': url,
+            'anchor': h.get('id', ''),
+            'title': h.get_text(' ', strip=True),
+            'chapter': chapter,
+            'desc': '',
+            'text': ' '.join(parts).strip() or h.get_text(' ', strip=True),
+        })
+    return items
+
+
+def convert_single(md_content, output_file, toc_depth, theme, icon=None):
     title = extract_title(md_content, os.path.splitext(os.path.basename(output_file))[0])
     html_content = process_markdown(md_content)
     soup, toc_html = enhance_content(html_content, toc_depth=toc_depth)
     rewrite_links(soup)
     sidebar = build_sidebar('', toc_html)
+    icon_href = prepare_icon(icon, output_file)
+    search_items = build_search_items(soup, os.path.basename(output_file), title)
+    search_index = write_search_index(output_file, search_items)
     full = generate_html_template(str(soup), sidebar, title, theme,
-                                  reading_aid_html=build_reading_aid(md_content))
+                                  reading_aid_html=build_reading_aid(md_content),
+                                  icon_html=build_icon_html(icon_href),
+                                  search_index=search_index)
     write_file(output_file, full)
     print(t('converted', title=title, out=output_file))
 
 
-def convert_chapters(preamble, chapters, output_file, toc_depth, theme):
+def convert_chapters(preamble, chapters, output_file, toc_depth, theme, icon=None):
     base_dir = os.path.dirname(os.path.abspath(output_file))
     base_name = os.path.splitext(os.path.basename(output_file))[0]
     index_name = os.path.basename(output_file)
     doc_title = extract_title(preamble, base_name)
+    icon_href = prepare_icon(icon, output_file)
+    icon_html = build_icon_html(icon_href)
 
     # 章节文件名：base.1.html / base.2.html ...（避免中文/特殊字符带来的编码问题）
     filenames = [f"{base_name}.{i + 1}.html" for i in range(len(chapters))]
+    search_index = base_name + '.search.json'
+    raw_md = base_name + '.md'
 
     # ---- 索引页 ----
     pre_html = process_markdown(preamble)
     pre_soup, pre_toc = enhance_content(pre_html, toc_depth=toc_depth)
     rewrite_links(pre_soup)
-    index_content = str(pre_soup) + build_chapter_grid(chapters, filenames)
+    raw_entry = (f'<div class="raw-md-entry">{escape_html(t("raw_md_desc"))}：'
+                 f'<a href="{escape_html(raw_md)}">{escape_html(t("raw_md"))}</a></div>')
+    index_content = raw_entry + str(pre_soup) + build_chapter_grid(chapters, filenames)
     index_sidebar = build_sidebar(build_chapter_list(chapters, filenames, None, index_name, doc_title), pre_toc)
     write_file(output_file, generate_html_template(index_content, index_sidebar, doc_title, theme,
-                                                   reading_aid_html=build_reading_aid(preamble)))
+                                                   reading_aid_html=build_reading_aid(preamble),
+                                                   icon_html=icon_html, search_index=search_index))
 
     # ---- 各章节页 ----
+    search_items = []
     for i, ch in enumerate(chapters):
         ch_html = process_markdown(ch['content'])
         soup, toc_html = enhance_content(ch_html, toc_depth=toc_depth)
@@ -847,24 +1082,33 @@ def convert_chapters(preamble, chapters, output_file, toc_depth, theme):
         page_title = f'{ch["title"]} · {doc_title}'
         write_file(os.path.join(base_dir, filenames[i]),
                    generate_html_template(banner + str(soup), sidebar, page_title, theme, breadcrumb, prevnext,
-                                          reading_aid_html=build_reading_aid(ch['content'])))
+                                          reading_aid_html=build_reading_aid(ch['content']),
+                                          icon_html=icon_html, search_index=search_index))
+        search_items.extend(build_search_items(soup, filenames[i], ch['title'], ch['desc']))
         print(t('chapter_log', i=i + 1, n=len(chapters), title=ch['title'], file=filenames[i]))
 
+    write_search_index(output_file, search_items)
     print(t('chapter_done', out=output_file, n=len(chapters)))
 
 
-def convert_file(input_file, output_file, toc_depth=3, theme="light", lang="zh"):
+def convert_file(input_file, output_file, toc_depth=3, theme="light", lang="zh",
+                 variables=None, icon=None):
     set_lang(lang)
     with open(input_file, 'r', encoding='utf-8') as f:
         md_content = f.read()
+    md_content = apply_vars(md_content, variables)
+    raw_path = os.path.splitext(output_file)[0] + '.md'
+    if os.path.abspath(raw_path) != os.path.abspath(input_file):
+        write_raw_md(output_file, md_content)
     preamble, chapters = parse_chapters(md_content)
     if chapters:
-        convert_chapters(preamble, chapters, output_file, toc_depth, theme)
+        convert_chapters(preamble, chapters, output_file, toc_depth, theme, icon=icon)
     else:
-        convert_single(md_content, output_file, toc_depth, theme)
+        convert_single(md_content, output_file, toc_depth, theme, icon=icon)
 
 
-def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light", lang="zh"):
+def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light", lang="zh",
+                variables=None, icon=None):
     set_lang(lang)
     md_files = glob.glob(os.path.join(input_dir, '**', '*.md'), recursive=True)
     md_files += glob.glob(os.path.join(input_dir, '**', '*.markdown'), recursive=True)
@@ -877,7 +1121,8 @@ def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light", lang="zh"):
         target_root = out_dir if out_dir else input_dir
         out = os.path.splitext(os.path.join(target_root, rel))[0] + '.html'
         try:
-            convert_file(md, out, toc_depth=toc_depth, theme=theme, lang=lang)
+            convert_file(md, out, toc_depth=toc_depth, theme=theme, lang=lang,
+                         variables=variables, icon=icon)
             count += 1
         except Exception as e:
             print(t('fail', f=md, e=e))
@@ -895,7 +1140,18 @@ def main():
     parser.add_argument('--lang', choices=['zh', 'en'], default='zh', help='界面语言 / UI language: zh | en（默认 zh）')
     parser.add_argument('--all', action='store_true', help='批量转换目录下所有 .md')
     parser.add_argument('--outdir', default=None, help='批量模式输出目录')
+    parser.add_argument('--var', action='append', default=[], metavar='KEY=VALUE',
+                        help='replace {{KEY}} in the Markdown (repeatable)')
+    parser.add_argument('--icon', default=None,
+                        help='favicon: local file (copied next to the output) or URL')
     args = parser.parse_args()
+
+    variables = {}
+    for item in args.var:
+        if '=' not in item:
+            parser.error('--var expects KEY=VALUE, got: %s' % item)
+        key, value = item.split('=', 1)
+        variables[key.strip()] = value
 
     set_lang(args.lang)
 
@@ -911,14 +1167,16 @@ def main():
         print(t('err_no_input', f=input_file))
         sys.exit(1)
 
-    theme = 'light' if args.theme == 'auto' else args.theme
+    theme = args.theme   # 'auto' 透传：由页面 JS 按系统偏好处理；light/dark 显式固定
     if args.all or os.path.isdir(input_file):
         out_dir = args.outdir or (output_file if output_file and not output_file.lower().endswith('.html') else None)
-        convert_all(input_file, out_dir=out_dir, toc_depth=args.toc_depth, theme=theme, lang=args.lang)
+        convert_all(input_file, out_dir=out_dir, toc_depth=args.toc_depth, theme=theme,
+                    lang=args.lang, variables=variables, icon=args.icon)
     else:
         if not output_file:
             output_file = os.path.splitext(input_file)[0] + '.html'
-        convert_file(input_file, output_file, toc_depth=args.toc_depth, theme=theme, lang=args.lang)
+        convert_file(input_file, output_file, toc_depth=args.toc_depth, theme=theme,
+                     lang=args.lang, variables=variables, icon=args.icon)
 
 
 if __name__ == "__main__":

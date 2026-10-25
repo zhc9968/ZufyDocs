@@ -19,6 +19,8 @@ Turn a `.md` file into a set of beautiful, interactive, cross-linked HTML docs: 
 - **Cross-file links**: write `[see here](api.md#section)` and it becomes `api.html#section`. With `--all`, convert a whole directory into a cross-linked HTML site.
 - **Code highlight + copy**: powered by Pygments; each code block has a "Copy" button that **scales and highlights** on hover and shows "Copied!" after clicking.
 - **Reading aid (for AI)**: every page/chapter has a collapsible "Reading aid" box at the top showing the **raw Markdown source of that page**; a **hidden hint for AI agents** is embedded at the top so AI can read that raw content with less noise.
+- **Top unified search**: every page shares one search box backed by a generated `<doc>.search.json` index; searches headings and body text across all chapters and links directly to section anchors.
+- **Full Markdown entry**: chaptered docs get a "View full Markdown" link on the index page and a copy of the source as `<doc>.md`, so the complete text is directly readable/downloadable.
 - **Bilingual UI**: `--lang zh|en` switches all interface strings (Contents, Chapters, On this page, Previous/Next, Copy, etc.).
 
 ## Install dependencies
