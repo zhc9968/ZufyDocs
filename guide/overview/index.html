@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="从单文件转换到可组合的多页文档站。">
     <title>完整说明 · md2html</title>
-
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -354,22 +354,22 @@ md2html/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-df0c0db3', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-ee8f7827', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-df0c0db3" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-ee8f7827" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <h2 id="快速开始">快速开始</h2>
 <p>转换单个文件：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-7083fdf7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-647ab598', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-7083fdf7" style="display: none;">python mdapi2html.py input.md output.html</pre>
+<pre id="code-647ab598" style="display: none;">python mdapi2html.py input.md output.html</pre>
 </div>
 <p>输出的 <code>output.html</code> 已包含内联的 CSS / JS，<strong>无需任何外部资源</strong>，直接双击或丢到静态服务器即可。</p>
 <h2 id="章节化文档">章节化文档</h2>
@@ -377,7 +377,7 @@ md2html/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-fa99f2cb', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-b20398d8', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># 我的文档</span>
 
@@ -391,7 +391,7 @@ md2html/
 <span class="gu">## 小节 B</span>
 正文……
 </pre></div>
-<pre id="code-fa99f2cb" style="display: none;"># 我的文档
+<pre id="code-b20398d8" style="display: none;"># 我的文档
 
 这里是前言，会显示在索引页顶部。
 
@@ -407,14 +407,14 @@ md2html/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-1a64a452', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-3362b032', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...
 </pre></div>
-<pre id="code-1a64a452" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
+<pre id="code-3362b032" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...</pre>
@@ -467,24 +467,24 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-8a76635b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-0a8d489c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md
 </pre></div>
-<pre id="code-8a76635b" style="display: none;">docs/
+<pre id="code-0a8d489c" style="display: none;">docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-93e6d37f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-76b1290c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
 </pre></div>
-<pre id="code-93e6d37f" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
+<pre id="code-76b1290c" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
 </div>
 <p>所有指向 <code>api.md</code> 的链接都会被改写成 <code>api.html</code>，带锚点的 <code>api.md#标题</code> 也会保留锚点。</p>
 <h2 id="多页文档站模式">多页文档站模式</h2>
@@ -492,17 +492,17 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-a100b621', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-a50ecfb5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
 </pre></div>
-<pre id="code-a100b621" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
+<pre id="code-a50ecfb5" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
 </div>
 <p>清单示例：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-a2225679', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-a73c5344', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Product"</span><span class="p">,</span>
@@ -582,7 +582,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-a2225679" style="display: none;">{
+<pre id="code-a73c5344" style="display: none;">{
   "title": "My Product",
   "description": "产品文档",
   "version": "v1.0",
@@ -669,7 +669,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-89673aad', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-6281564c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -679,7 +679,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-89673aad" style="display: none;">{
+<pre id="code-6281564c" style="display: none;">{
   "variants": [
     { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN" },
     { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
@@ -692,7 +692,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-85a02aed', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-afed9913', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
@@ -704,7 +704,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-85a02aed" style="display: none;">{
+<pre id="code-afed9913" style="display: none;">{
   "layout": "custom",
   "templates": {
     "page": "templates/page.html",
@@ -726,13 +726,13 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-3c3664b0', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-e6adf885', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 绿色提示：一段成功的说明。
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-3c3664b0" style="display: none;"><div class="green">
+<pre id="code-e6adf885" style="display: none;"><div class="green">
 <p>绿色提示：一段成功的说明。</p>
 </div></pre>
 </div>
@@ -749,7 +749,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-3d960dde', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-0ee2dfc7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>md2html/
 ├── mdapi2html.py     # 主程序（单文件）
@@ -762,7 +762,7 @@ guide.2.html     # 第 2 章
 ├── tests/            # 站点构建与兼容性回归测试
 └── LICENSE           # GPL-2.0
 </pre></div>
-<pre id="code-3d960dde" style="display: none;">md2html/
+<pre id="code-0ee2dfc7" style="display: none;">md2html/
 ├── mdapi2html.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
@@ -1057,7 +1057,7 @@ md2html/
 
 本项目采用 **GPL-2.0** 许可证，详见 [LICENSE](LICENSE)。
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-2753592c71.js";</script>
     <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
 </body>
 </html>

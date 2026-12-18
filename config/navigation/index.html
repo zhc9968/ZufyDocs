@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="递归树、章节拆分和首页结构。">
     <title>页面、导航与首页 · md2html</title>
-
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -132,7 +132,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-ffcfbbfe', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-6b1937ee', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -151,7 +151,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-ffcfbbfe" style="display: none;">{
+<pre id="code-6b1937ee" style="display: none;">{
   "nav": [
     {
       "title": "开始使用",
@@ -173,7 +173,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-a51704d2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-22831724', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"指南"</span><span class="p">,</span>
@@ -188,7 +188,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-a51704d2" style="display: none;">{
+<pre id="code-22831724" style="display: none;">{
   "title": "指南",
   "children": [
     { "title": "安装", "source": "install.md", "route": "guide/install/" },
@@ -207,11 +207,11 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-56cd5812', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-1f21aa10', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API"</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api.md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api/"</span><span class="p">,</span><span class="w"> </span><span class="nt">"split_chapters"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
 </pre></div>
-<pre id="code-56cd5812" style="display: none;">{ "title": "API", "source": "api.md", "route": "api/", "split_chapters": true }</pre>
+<pre id="code-1f21aa10" style="display: none;">{ "title": "API", "source": "api.md", "route": "api/", "split_chapters": true }</pre>
 </div>
 <p>章节 slug 来自指令第三段。未写 slug 时使用数字。总览页、章节页以及显式 <code>children</code> 会一起加入导航和上一篇/下一篇顺序。</p>
 <h2 id="平铺页面">平铺页面</h2>
@@ -219,7 +219,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-a540ec1f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-4aa3af50', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"pages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -228,7 +228,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-a540ec1f" style="display: none;">{
+<pre id="code-4aa3af50" style="display: none;">{
   "pages": [
     { "title": "第一章", "source": "one.md", "route": "one/" },
     { "title": "第二章", "source": "two.md", "route": "two/" }
@@ -241,11 +241,11 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-40e3292e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-e7ad75e1', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/home.md"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </pre></div>
-<pre id="code-40e3292e" style="display: none;">{ "home": { "source": "docs/home.md" } }</pre>
+<pre id="code-e7ad75e1" style="display: none;">{ "home": { "source": "docs/home.md" } }</pre>
 </div>
 <p>此时不会套 Hero 结构，Markdown 的标题、段落、代码和链接都直接进入首页内容流。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../build/index.html"><small>&#8592; 上一篇</small><strong>构建、设置与搜索</strong></a><a class="next" href="../variants/index.html"><small>下一篇 &#8594;</small><strong>多语言、版本与模板</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="分组导航"><div class="toc-row"><a href="#分组导航" data-target="分组导航">分组导航</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="递归子节点"><div class="toc-row"><a href="#递归子节点" data-target="递归子节点">递归子节点</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="章节拆分"><div class="toc-row"><a href="#章节拆分" data-target="章节拆分">章节拆分</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="平铺页面"><div class="toc-row"><a href="#平铺页面" data-target="平铺页面">平铺页面</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="首页"><div class="toc-row"><a href="#首页" data-target="首页">首页</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
             </main>
@@ -336,7 +336,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 此时不会套 Hero 结构，Markdown 的标题、段落、代码和链接都直接进入首页内容流。
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-2753592c71.js";</script>
     <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
 </body>
 </html>

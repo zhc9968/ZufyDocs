@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="顶层字段、变量和资源映射。">
     <title>配置结构总览 · md2html</title>
-
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -98,6 +98,10 @@
 ```
 
 目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。
+
+## 网站图标
+
+`icon` 接受本地文件或 URL。本地文件会复制到输出的 `assets/`，每个页面再按自身目录深度写入正确的相对 `&lt;link rel="icon"&gt;`。命令行 `--icon PATH` 可覆盖配置值；SVG、PNG 和 ICO 均可使用。
 
 ## 最小站点
 
@@ -198,14 +202,14 @@
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-00a3989d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-5febd910', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v{{VERSION}}"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{PRODUCT}} Docs"</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-00a3989d" style="display: none;">{
+<pre id="code-5febd910" style="display: none;">{
   "version": "v{{VERSION}}",
   "title": "{{PRODUCT}} Docs"
 }</pre>
@@ -216,7 +220,7 @@
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-9f62a914', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-7ceb3a3e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"assets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -226,7 +230,7 @@
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-9f62a914" style="display: none;">{
+<pre id="code-7ceb3a3e" style="display: none;">{
   "assets": [
     "images",
     { "source": "diagrams", "dest": "pictures/diagrams" },
@@ -235,12 +239,14 @@
 }</pre>
 </div>
 <p>目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。</p>
+<h2 id="网站图标">网站图标</h2>
+<p><code>icon</code> 接受本地文件或 URL。本地文件会复制到输出的 <code>assets/</code>，每个页面再按自身目录深度写入正确的相对 <code>&lt;link rel="icon"&gt;</code>。命令行 <code>--icon PATH</code> 可覆盖配置值；SVG、PNG 和 ICO 均可使用。</p>
 <h2 id="最小站点">最小站点</h2>
 <p>只提供标题和一个页面也能构建：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-cbb8d4f5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-44d1d398', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Docs"</span><span class="p">,</span>
@@ -249,14 +255,14 @@
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-cbb8d4f5" style="display: none;">{
+<pre id="code-44d1d398" style="display: none;">{
   "title": "Docs",
   "pages": [
     { "title": "Intro", "source": "intro.md", "route": "intro/" }
   ]
 }</pre>
 </div>
-<p>没有 <code>home</code> 时不会创建根 <code>index.html</code>；没有 <code>variants</code> 时按单站点处理。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; 上一篇</small><strong>命令行与 Python</strong></a><a class="next" href="../build/index.html"><small>下一篇 &#8594;</small><strong>构建、设置与搜索</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="顶层字段"><div class="toc-row"><a href="#顶层字段" data-target="顶层字段">顶层字段</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="占位符变量"><div class="toc-row"><a href="#占位符变量" data-target="占位符变量">占位符变量</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="资源映射"><div class="toc-row"><a href="#资源映射" data-target="资源映射">资源映射</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="最小站点"><div class="toc-row"><a href="#最小站点" data-target="最小站点">最小站点</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+<p>没有 <code>home</code> 时不会创建根 <code>index.html</code>；没有 <code>variants</code> 时按单站点处理。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; 上一篇</small><strong>命令行与 Python</strong></a><a class="next" href="../build/index.html"><small>下一篇 &#8594;</small><strong>构建、设置与搜索</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="顶层字段"><div class="toc-row"><a href="#顶层字段" data-target="顶层字段">顶层字段</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="占位符变量"><div class="toc-row"><a href="#占位符变量" data-target="占位符变量">占位符变量</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="资源映射"><div class="toc-row"><a href="#资源映射" data-target="资源映射">资源映射</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="网站图标"><div class="toc-row"><a href="#网站图标" data-target="网站图标">网站图标</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="最小站点"><div class="toc-row"><a href="#最小站点" data-target="最小站点">最小站点</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -316,6 +322,10 @@
 
 目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。
 
+## 网站图标
+
+`icon` 接受本地文件或 URL。本地文件会复制到输出的 `assets/`，每个页面再按自身目录深度写入正确的相对 `&lt;link rel="icon"&gt;`。命令行 `--icon PATH` 可覆盖配置值；SVG、PNG 和 ICO 均可使用。
+
 ## 最小站点
 
 只提供标题和一个页面也能构建：
@@ -332,7 +342,7 @@
 没有 `home` 时不会创建根 `index.html`；没有 `variants` 时按单站点处理。
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-2753592c71.js";</script>
     <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
 </body>
 </html>

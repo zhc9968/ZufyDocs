@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Install, convert one file, and build the first site.">
     <title>Quick start · md2html</title>
-
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -110,29 +110,29 @@ Each route receives `index.html` and a raw Markdown `index.md` copy. The default
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-605677df', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-1823b74a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-605677df" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-1823b74a" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <p>Generated HTML is standalone and does not require Python at runtime.</p>
 <h2 id="convert-one-file">Convert one file</h2>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-735ac333', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-be8742e7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-735ac333" style="display: none;">python mdapi2html.py input.md output.html</pre>
+<pre id="code-be8742e7" style="display: none;">python mdapi2html.py input.md output.html</pre>
 </div>
 <p>Relative Markdown links such as <code>[API](api.md#types)</code> are rewritten to <code>api.html#types</code>.</p>
 <h2 id="split-chapters">Split chapters</h2>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-11d470b9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-f756daa9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># Manual</span>
 
@@ -142,7 +142,7 @@ Each route receives `index.html` and a raw Markdown `index.md` copy. The default
 <span class="gu">###chapter: Configuration | Field reference | configuration</span>
 <span class="gu">## Fields</span>
 </pre></div>
-<pre id="code-11d470b9" style="display: none;"># Manual
+<pre id="code-f756daa9" style="display: none;"># Manual
 
 ###chapter: Start | Install and first example | start
 ## Install
@@ -155,7 +155,7 @@ Each route receives `index.html` and a raw Markdown `index.md` copy. The default
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-35cbb058', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-aabd7a66', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Docs"</span><span class="p">,</span>
@@ -169,7 +169,7 @@ Each route receives `index.html` and a raw Markdown `index.md` copy. The default
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-35cbb058" style="display: none;">{
+<pre id="code-aabd7a66" style="display: none;">{
   "title": "My Docs",
   "nav": [
     {
@@ -184,11 +184,11 @@ Each route receives `index.html` and a raw Markdown `index.md` copy. The default
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-0cb85386', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-9c2496cb', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist<span class="w"> </span>--check
 </pre></div>
-<pre id="code-0cb85386" style="display: none;">python mdapi2html.py --site site.json --outdir dist --check</pre>
+<pre id="code-9c2496cb" style="display: none;">python mdapi2html.py --site site.json --outdir dist --check</pre>
 </div>
 <p>Each route receives <code>index.html</code> and a raw Markdown <code>index.md</code> copy. The default site preset adds content-hashed runtime assets, sharded search, and a build manifest.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../overview/index.html"><small>&#8592; Previous</small><strong>Full guide</strong></a><a class="next" href="../cli/index.html"><small>Next &#8594;</small><strong>CLI and Python</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item" data-toc="install"><div class="toc-row"><a href="#install" data-target="install">Install</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="convert-one-file"><div class="toc-row"><a href="#convert-one-file" data-target="convert-one-file">Convert one file</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="split-chapters"><div class="toc-row"><a href="#split-chapters" data-target="split-chapters">Split chapters</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="build-a-site"><div class="toc-row"><a href="#build-a-site" data-target="build-a-site">Build a site</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
             </main>
@@ -256,7 +256,7 @@ python mdapi2html.py --site site.json --outdir dist --check
 Each route receives `index.html` and a raw Markdown `index.md` copy. The default site preset adds content-hashed runtime assets, sharded search, and a build manifest.
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-2753592c71.js";</script>
     <script src="../../../assets/md2html/runtime-cc4c4c5c00.js"></script>
 </body>
 </html>

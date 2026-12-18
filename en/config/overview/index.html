@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Top-level fields, variables, and assets.">
     <title>Configuration model · md2html</title>
-
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -64,6 +64,10 @@ Any config string may contain `{{KEY}}`. Values come from `build.variables` and 
 
 An asset entry may be a path or an object with `source` and `dest`. Directories copy recursively. Local Markdown resources under a declared source directory are rewritten from the input tree to the output path.
 
+## Site icon
+
+`icon` accepts a local file or URL. Local files are copied to output `assets/`, and every page receives the correct relative `&lt;link rel="icon"&gt;` based on its route depth. `--icon PATH` overrides the config. SVG, PNG, and ICO files are supported.
+
 ## Minimal manifest
 
 ```json
@@ -85,11 +89,13 @@ Without `home`, no root page is invented. Without `variants`, the manifest is on
 <p>Any config string may contain <code>{{KEY}}</code>. Values come from <code>build.variables</code> and <code>--var</code>. Replacement happens before path and source resolution; Markdown is processed with the same values.</p>
 <h2 id="assets">Assets</h2>
 <p>An asset entry may be a path or an object with <code>source</code> and <code>dest</code>. Directories copy recursively. Local Markdown resources under a declared source directory are rewritten from the input tree to the output path.</p>
+<h2 id="site-icon">Site icon</h2>
+<p><code>icon</code> accepts a local file or URL. Local files are copied to output <code>assets/</code>, and every page receives the correct relative <code>&lt;link rel="icon"&gt;</code> based on its route depth. <code>--icon PATH</code> overrides the config. SVG, PNG, and ICO files are supported.</p>
 <h2 id="minimal-manifest">Minimal manifest</h2>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-cf24c475', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-772e2822', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Docs"</span><span class="p">,</span>
@@ -98,14 +104,14 @@ Without `home`, no root page is invented. Without `variants`, the manifest is on
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-cf24c475" style="display: none;">{
+<pre id="code-772e2822" style="display: none;">{
   "title": "Docs",
   "pages": [
     { "title": "Intro", "source": "intro.md", "route": "intro/" }
   ]
 }</pre>
 </div>
-<p>Without <code>home</code>, no root page is invented. Without <code>variants</code>, the manifest is one site.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; Previous</small><strong>CLI and Python</strong></a><a class="next" href="../build/index.html"><small>Next &#8594;</small><strong>Build, settings, and search</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item" data-toc="top-level-sections"><div class="toc-row"><a href="#top-level-sections" data-target="top-level-sections">Top-level sections</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="placeholder-variables"><div class="toc-row"><a href="#placeholder-variables" data-target="placeholder-variables">Placeholder variables</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="assets"><div class="toc-row"><a href="#assets" data-target="assets">Assets</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="minimal-manifest"><div class="toc-row"><a href="#minimal-manifest" data-target="minimal-manifest">Minimal manifest</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+<p>Without <code>home</code>, no root page is invented. Without <code>variants</code>, the manifest is one site.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; Previous</small><strong>CLI and Python</strong></a><a class="next" href="../build/index.html"><small>Next &#8594;</small><strong>Build, settings, and search</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item" data-toc="top-level-sections"><div class="toc-row"><a href="#top-level-sections" data-target="top-level-sections">Top-level sections</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="placeholder-variables"><div class="toc-row"><a href="#placeholder-variables" data-target="placeholder-variables">Placeholder variables</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="assets"><div class="toc-row"><a href="#assets" data-target="assets">Assets</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="site-icon"><div class="toc-row"><a href="#site-icon" data-target="site-icon">Site icon</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="minimal-manifest"><div class="toc-row"><a href="#minimal-manifest" data-target="minimal-manifest">Minimal manifest</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -130,6 +136,10 @@ Any config string may contain `{{KEY}}`. Values come from `build.variables` and 
 
 An asset entry may be a path or an object with `source` and `dest`. Directories copy recursively. Local Markdown resources under a declared source directory are rewritten from the input tree to the output path.
 
+## Site icon
+
+`icon` accepts a local file or URL. Local files are copied to output `assets/`, and every page receives the correct relative `&lt;link rel="icon"&gt;` based on its route depth. `--icon PATH` overrides the config. SVG, PNG, and ICO files are supported.
+
 ## Minimal manifest
 
 ```json
@@ -144,7 +154,7 @@ An asset entry may be a path or an object with `source` and `dest`. Directories 
 Without `home`, no root page is invented. Without `variants`, the manifest is one site.
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-2753592c71.js";</script>
     <script src="../../../assets/md2html/runtime-cc4c4c5c00.js"></script>
 </body>
 </html>

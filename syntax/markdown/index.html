@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="章节、代码、区块、链接与变量。">
     <title>Markdown 完整语法 · md2html</title>
-
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -123,11 +123,11 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-3b811d17', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-49599a79', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>###chapter: 标题 | 摘要 | route-slug
 </pre></div>
-<pre id="code-3b811d17" style="display: none;">###chapter: 标题 | 摘要 | route-slug</pre>
+<pre id="code-49599a79" style="display: none;">###chapter: 标题 | 摘要 | route-slug</pre>
 </div>
 <p>标题和摘要可省略尾部字段；slug 只能包含字母、数字、点、下划线和短横线。旧的双段写法保持兼容。</p>
 <h2 id="围栏代码块">围栏代码块</h2>
@@ -135,11 +135,11 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">python</span>
-<button class="copy-btn" onclick="copyCode('code-9b661bca', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-b16a1650', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
 </pre></div>
-<pre id="code-9b661bca" style="display: none;">print("hello")</pre>
+<pre id="code-b16a1650" style="display: none;">print("hello")</pre>
 </div>
 <p>转换器先抽取围栏代码，交给 Pygments 高亮，再放回 Markdown 流中。代码块得到语言标签、复制按钮、隐藏纯文本副本；未识别的语言按 <code>text</code> 处理。</p>
 <h2 id="语义区块">语义区块</h2>
@@ -147,13 +147,13 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-a85a8e07', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-ec1bfdd7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 这是推荐写法。
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-a85a8e07" style="display: none;"><div class="green">
+<pre id="code-ec1bfdd7" style="display: none;"><div class="green">
 <p>这是推荐写法。</p>
 </div></pre>
 </div>
@@ -162,7 +162,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-c3dd747a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-9dd72605', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_list_start</span>
 <span class="gu">###block_item_start</span>
@@ -175,7 +175,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <span class="gu">###block_item_end</span>
 <span class="gu">###block_list_end</span>
 </pre></div>
-<pre id="code-c3dd747a" style="display: none;"><div class="feature-list">
+<pre id="code-9dd72605" style="display: none;"><div class="feature-list">
 <div class="feature-item" onmouseout="resetFeature(this)" onmouseover="animateFeature(this)">
 <h3 id="功能一">功能一</h3>
 <p>说明文字。</p>
@@ -274,7 +274,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 `tables` 始终启用。其他扩展在 `markdown.extensions` 中声明，例如 `footnotes`、`def_list`、`attr_list`。扩展参数写入 `markdown.configs`。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-2753592c71.js";</script>
     <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
 </body>
 </html>

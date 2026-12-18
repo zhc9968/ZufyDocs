@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="From single-file conversion to composable multi-page docs.">
     <title>Full guide · md2html</title>
-
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
     <script>
         (function () {
             var root = document.documentElement;
@@ -351,22 +351,22 @@ This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-72804cb4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-e0d7284c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-72804cb4" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-e0d7284c" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <h2 id="quick-start">Quick start</h2>
 <p>Convert a single file:</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-bb0b61ce', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-f2451357', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-bb0b61ce" style="display: none;">python mdapi2html.py input.md output.html</pre>
+<pre id="code-f2451357" style="display: none;">python mdapi2html.py input.md output.html</pre>
 </div>
 <p>The output <code>output.html</code> already contains inlined CSS/JS — <strong>no external resources needed</strong>; just double-click it or drop it on a static server.</p>
 <h2 id="chapters-multi-page-docs">Chapters (multi-page docs)</h2>
@@ -374,7 +374,7 @@ This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-60ad1500', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-88c95348', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># My Document</span>
 
@@ -388,7 +388,7 @@ Body...
 <span class="gu">## Section B</span>
 Body...
 </pre></div>
-<pre id="code-60ad1500" style="display: none;"># My Document
+<pre id="code-88c95348" style="display: none;"># My Document
 
 This preamble appears at the top of the index page.
 
@@ -404,14 +404,14 @@ Body...</pre>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-ca0c3dde', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-cf9bdb10', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>guide.html       # index page: preamble + chapter preview cards
 guide.1.html     # chapter 1
 guide.2.html     # chapter 2
 ...
 </pre></div>
-<pre id="code-ca0c3dde" style="display: none;">guide.html       # index page: preamble + chapter preview cards
+<pre id="code-cf9bdb10" style="display: none;">guide.html       # index page: preamble + chapter preview cards
 guide.1.html     # chapter 1
 guide.2.html     # chapter 2
 ...</pre>
@@ -464,24 +464,24 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-15ea019e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-7220a184', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>docs/
 ├── README.md        # contains [API docs](api.md)
 └── api.md
 </pre></div>
-<pre id="code-15ea019e" style="display: none;">docs/
+<pre id="code-7220a184" style="display: none;">docs/
 ├── README.md        # contains [API docs](api.md)
 └── api.md</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-35bb44a2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-1c98fe10', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
 </pre></div>
-<pre id="code-35bb44a2" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
+<pre id="code-1c98fe10" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
 </div>
 <p>All links to <code>api.md</code> are rewritten to <code>api.html</code>, and anchored links like <code>api.md#section</code> keep their anchor.</p>
 <h2 id="full-documentation-site-mode">Full documentation-site mode</h2>
@@ -489,17 +489,17 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-6ae26ad7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-cff9ac09', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
 </pre></div>
-<pre id="code-6ae26ad7" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
+<pre id="code-cff9ac09" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
 </div>
 <p>Example manifest:</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-a5556b33', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-4280e144', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Product"</span><span class="p">,</span>
@@ -577,7 +577,7 @@ guide.2.html     # chapter 2
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-a5556b33" style="display: none;">{
+<pre id="code-4280e144" style="display: none;">{
   "title": "My Product",
   "description": "Product documentation",
   "version": "v1.0",
@@ -662,7 +662,7 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-7cf65f70', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-6f369177', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -671,7 +671,7 @@ guide.2.html     # chapter 2
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-7cf65f70" style="display: none;">{
+<pre id="code-6f369177" style="display: none;">{
   "variants": [
     { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
     { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN", "ui_lang": "zh" }
@@ -683,7 +683,7 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-c6379b1b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-908b3d26', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
@@ -695,7 +695,7 @@ guide.2.html     # chapter 2
 <span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-c6379b1b" style="display: none;">{
+<pre id="code-908b3d26" style="display: none;">{
   "layout": "custom",
   "templates": {
     "page": "templates/page.html",
@@ -717,13 +717,13 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-50a7c335', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-5b4af92e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 Green tip: a note about something that went well.
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-50a7c335" style="display: none;"><div class="green">
+<pre id="code-5b4af92e" style="display: none;"><div class="green">
 <p>Green tip: a note about something that went well.</p>
 </div></pre>
 </div>
@@ -740,7 +740,7 @@ Green tip: a note about something that went well.
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-331c3683', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-169f276f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>md2html/
 ├── mdapi2html.py     # main program (single file)
@@ -753,7 +753,7 @@ Green tip: a note about something that went well.
 ├── tests/            # site-builder and compatibility regression tests
 └── LICENSE           # GPL-2.0
 </pre></div>
-<pre id="code-331c3683" style="display: none;">md2html/
+<pre id="code-169f276f" style="display: none;">md2html/
 ├── mdapi2html.py     # main program (single file)
 ├── README.md         # Chinese README
 ├── README.en.md      # this file
@@ -1045,7 +1045,7 @@ md2html/
 
 This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-cdbd42ab00.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-2753592c71.js";</script>
     <script src="../../../assets/md2html/runtime-cc4c4c5c00.js"></script>
 </body>
 </html>
