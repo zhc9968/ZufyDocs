@@ -14,7 +14,7 @@ Routes are directory-based. Each page computes its root prefix from route depth,
 
 ## Search generation
 
-Search items are split by `shard_size`. The browser loads metadata and shards on first input, then scores title, page, group, description, body, and optional prefix matches.
+Search items are split by `shard_size`; each shard script carries its own path. Metadata records a version, shard paths, prefix setting, and weights. Focusing search shows an updating state, diffs the manifest version against `localStorage`, downloads only missing shards, and reruns the current query when ready. Scoring covers title, page, group, description, body, and optional prefix matches.
 
 ## Browser runtime
 

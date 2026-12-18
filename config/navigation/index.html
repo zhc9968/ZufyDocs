@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="递归树、章节拆分和首页结构。">
-    <title>页面、导航与首页 · md2html</title>
+    <title>页面、导航与首页 · Lumora</title>
     <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
+<script>window.LUMORA_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('md2html-theme');
+                var theme = localStorage.getItem('lumora-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -25,20 +25,20 @@
             } catch (e) {}
         })();
     </script>
-<script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/config/navigation/index.html"}};try{var saved=localStorage.getItem("md2html-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/md2html/runtime-fa1e1fba5a.css">
+<script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/config/navigation/index.html"}};try{var saved=localStorage.getItem("lumora-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../../assets/lumora/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="config/navigation/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="index.html" aria-current="page">页面、导航与首页</a>    <a class="site-nav-link" href="../variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">L</span><span class="site-brand-copy"><strong>Lumora</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="index.html" aria-current="page">页面、导航与首页</a>    <a class="site-nav-link" href="../variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/lumora" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
                 <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
                 <div class="site-breadcrumb">
-<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>配置手册</span><span class="site-sep">&#8250;</span><span class="site-current">页面、导航与首页</span>
+<a href="../../index.html">Lumora</a><span class="site-sep">&#8250;</span><span>配置手册</span><span class="site-sep">&#8250;</span><span class="site-current">页面、导航与首页</span>
                 </div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
@@ -137,7 +137,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-2ef6c539', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-6e4e2365', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -156,7 +156,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-2ef6c539" style="display: none;">{
+<pre id="code-6e4e2365" style="display: none;">{
   "nav": [
     {
       "title": "开始使用",
@@ -178,7 +178,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-d9da5855', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-11f11bfd', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"指南"</span><span class="p">,</span>
@@ -193,7 +193,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-d9da5855" style="display: none;">{
+<pre id="code-11f11bfd" style="display: none;">{
   "title": "指南",
   "children": [
     { "title": "安装", "source": "install.md", "route": "guide/install/" },
@@ -212,11 +212,11 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-3744e609', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-423e02d5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API"</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api.md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api/"</span><span class="p">,</span><span class="w"> </span><span class="nt">"split_chapters"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
 </pre></div>
-<pre id="code-3744e609" style="display: none;">{ "title": "API", "source": "api.md", "route": "api/", "split_chapters": true }</pre>
+<pre id="code-423e02d5" style="display: none;">{ "title": "API", "source": "api.md", "route": "api/", "split_chapters": true }</pre>
 </div>
 <p>章节 slug 来自指令第三段。未写 slug 时使用数字。总览页、章节页以及显式 <code>children</code> 会一起加入导航和上一篇/下一篇顺序。</p>
 <h2 id="平铺页面">平铺页面</h2>
@@ -224,7 +224,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-ea083410', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-582cf496', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"pages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -233,7 +233,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-ea083410" style="display: none;">{
+<pre id="code-582cf496" style="display: none;">{
   "pages": [
     { "title": "第一章", "source": "one.md", "route": "one/" },
     { "title": "第二章", "source": "two.md", "route": "two/" }
@@ -246,17 +246,17 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-89baefb5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-eea9c177', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/home.md"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </pre></div>
-<pre id="code-89baefb5" style="display: none;">{ "home": { "source": "docs/home.md" } }</pre>
+<pre id="code-eea9c177" style="display: none;">{ "home": { "source": "docs/home.md" } }</pre>
 </div>
 <p>此时不会套 Hero 结构，Markdown 的标题、段落、代码和链接都直接进入首页内容流。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../build/index.html"><small>&#8592; 上一篇</small><strong>构建、设置与搜索</strong></a><a class="next" href="../variants/index.html"><small>下一篇 &#8594;</small><strong>多语言、版本与模板</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="分组导航"><div class="toc-row"><a href="#分组导航" data-target="分组导航">分组导航</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="递归子节点"><div class="toc-row"><a href="#递归子节点" data-target="递归子节点">递归子节点</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="章节拆分"><div class="toc-row"><a href="#章节拆分" data-target="章节拆分">章节拆分</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="平铺页面"><div class="toc-row"><a href="#平铺页面" data-target="平铺页面">平铺页面</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="首页"><div class="toc-row"><a href="#首页" data-target="首页">首页</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
-                <span>md2html</span>
-                <span>由 md2html 生成</span>
+                <span>Lumora</span>
+                <span>由 Lumora 生成</span>
             </footer>
         </div>
     </div>
@@ -341,7 +341,7 @@ Hero 首页由 `eyebrow`、`title`、`description`、主次按钮、`sample`、`
 此时不会套 Hero 结构，Markdown 的标题、段落、代码和链接都直接进入首页内容流。
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-08beca7f71.js";</script>
-    <script src="../../assets/md2html/runtime-a2ebd69cbd.js"></script>
+    <script>window.LUMORA_SEARCH_META_URL="../../search/meta-7bb8d63665.js";</script>
+    <script src="../../assets/lumora/runtime-4d0b2e1600.js"></script>
 </body>
 </html>

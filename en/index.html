@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Keep the familiar blue visual language while combining single-file conversion, chapter splitting, configuration, search, and static-site generation in one tool.">
-    <title>md2html</title>
+    <title>Lumora</title>
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
+<script>window.LUMORA_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('md2html-theme');
+                var theme = localStorage.getItem('lumora-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -26,19 +26,19 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="../assets/md2html/runtime-fa1e1fba5a.css">
+    <link rel="stylesheet" href="../assets/lumora/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../" data-route="en/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="index.html" aria-current="page"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="api/index.html">Reference overview</a>    <a class="site-nav-link" href="internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="index.html"><span class="site-brand-mark">L</span><span class="site-brand-copy"><strong>Lumora</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="index.html" aria-current="page"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="api/index.html">Reference overview</a>    <a class="site-nav-link" href="internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/lumora" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
                 <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
                 <div class="site-breadcrumb">
-<a href="index.html">md2html</a><span class="site-sep">&#8250;</span><span class="site-current">Documentation</span>
+<a href="index.html">Lumora</a><span class="site-sep">&#8250;</span><span class="site-current">Documentation</span>
                 </div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
@@ -57,37 +57,37 @@
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">python</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)" onclick="copyCode('code-3004d2bb', this)">Copy</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)" onclick="copyCode('code-f69d59ed', this)">Copy</button>
     </div>
-    <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mdapi2html</span>
+    <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">lumora</span>
 
-<span class="n">mdapi2html</span><span class="o">.</span><span class="n">build_site</span><span class="p">(</span>
+<span class="n">lumora</span><span class="o">.</span><span class="n">build_site</span><span class="p">(</span>
     <span class="s2">"docs-site/site.json"</span><span class="p">,</span>
     <span class="n">out_dir</span><span class="o">=</span><span class="s2">"_site"</span><span class="p">,</span>
     <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 
-    <pre id="code-3004d2bb" style="display: none;">import mdapi2html
+    <pre id="code-f69d59ed" style="display: none;">import lumora
 
-mdapi2html.build_site(
+lumora.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,
 )
 </pre>
 </div>
-    <div class="site-sample-note"><span>Build a complete static site with one command.</span><a href="api/index.html">Configuration reference &#8594;</a></div></div></section><section class="site-home-section"><div class="site-home-section-head"><h2>Start by task</h2><span>From concepts to implementation</span></div><div class="site-path-grid"><article class="site-path-card"><span class="site-path-icon">01 /</span><h3><a href="guide/overview/index.html">Getting started &#8599;</a></h3><p>Finish one conversion, then learn every entry point.</p><div class="site-path-links"><a href="guide/overview/index.html">Full guide</a><a href="guide/quick-start/index.html">Quick start</a><a href="guide/cli/index.html">CLI and Python</a></div></article><article class="site-path-card"><span class="site-path-icon">02 /</span><h3><a href="config/overview/index.html">Configuration &#8599;</a></h3><p>Understand the manifest one layer at a time.</p><div class="site-path-links"><a href="config/overview/index.html">Configuration model</a><a href="config/build/index.html">Build, settings, and search</a><a href="config/navigation/index.html">Pages, navigation, and home</a><a href="config/variants/index.html">Locales, versions, and templates</a></div></article><article class="site-path-card"><span class="site-path-icon">03 /</span><h3><a href="syntax/markdown/index.html">Syntax &#8599;</a></h3><p>Every Markdown extension with its syntax and result.</p><div class="site-path-links"><a href="syntax/markdown/index.html">Markdown syntax</a></div></article><article class="site-path-card"><span class="site-path-icon">04 /</span><h3><a href="api/index.html">Internals &#8599;</a></h3><p>How conversion, building, validation, and motion work.</p><div class="site-path-links"><a href="api/index.html">Reference overview</a><a href="internals/pipeline/index.html">Conversion pipeline</a><a href="internals/site-build/index.html">Site build pipeline</a><a href="internals/output/index.html">Output, validation, and cleanup</a></div></article></div></section><section class="site-home-section"><div class="site-home-links"><a class="site-home-link" href="https://github.com/zhc9968/md2html">GitHub<span>&#8594;</span></a><a class="site-home-link" href="https://gitee.com/zhc9968/md2html">Gitee<span>&#8594;</span></a></div></section></article>
+    <div class="site-sample-note"><span>Build a complete static site with one command.</span><a href="api/index.html">Configuration reference &#8594;</a></div></div></section><section class="site-home-section"><div class="site-home-section-head"><h2>Start by task</h2><span>From concepts to implementation</span></div><div class="site-path-grid"><article class="site-path-card"><span class="site-path-icon">01 /</span><h3><a href="guide/overview/index.html">Getting started &#8599;</a></h3><p>Finish one conversion, then learn every entry point.</p><div class="site-path-links"><a href="guide/overview/index.html">Full guide</a><a href="guide/quick-start/index.html">Quick start</a><a href="guide/cli/index.html">CLI and Python</a></div></article><article class="site-path-card"><span class="site-path-icon">02 /</span><h3><a href="config/overview/index.html">Configuration &#8599;</a></h3><p>Understand the manifest one layer at a time.</p><div class="site-path-links"><a href="config/overview/index.html">Configuration model</a><a href="config/build/index.html">Build, settings, and search</a><a href="config/navigation/index.html">Pages, navigation, and home</a><a href="config/variants/index.html">Locales, versions, and templates</a></div></article><article class="site-path-card"><span class="site-path-icon">03 /</span><h3><a href="syntax/markdown/index.html">Syntax &#8599;</a></h3><p>Every Markdown extension with its syntax and result.</p><div class="site-path-links"><a href="syntax/markdown/index.html">Markdown syntax</a></div></article><article class="site-path-card"><span class="site-path-icon">04 /</span><h3><a href="api/index.html">Internals &#8599;</a></h3><p>How conversion, building, validation, and motion work.</p><div class="site-path-links"><a href="api/index.html">Reference overview</a><a href="internals/pipeline/index.html">Conversion pipeline</a><a href="internals/site-build/index.html">Site build pipeline</a><a href="internals/output/index.html">Output, validation, and cleanup</a></div></article></div></section><section class="site-home-section"><div class="site-home-links"><a class="site-home-link" href="https://github.com/zhc9968/lumora">GitHub<span>&#8594;</span></a><a class="site-home-link" href="https://gitee.com/zhc9968/lumora">Gitee<span>&#8594;</span></a></div></section></article>
             </main>
             <footer class="site-footer">
-                <span>md2html</span>
-                <span>Generated with md2html</span>
+                <span>Lumora</span>
+                <span>Generated with Lumora</span>
             </footer>
         </div>
     </div>
     <button class="site-back-top" id="siteBackTop" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
 
-    <script>window.MD2HTML_SEARCH_META_URL="../search/meta-08beca7f71.js";</script>
-    <script src="../assets/md2html/runtime-29e5a30b1a.js"></script>
+    <script>window.LUMORA_SEARCH_META_URL="../search/meta-7bb8d63665.js";</script>
+    <script src="../assets/lumora/runtime-67d319e01c.js"></script>
 </body>
 </html>

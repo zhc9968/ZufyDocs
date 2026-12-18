@@ -2,7 +2,7 @@
 
 ## Build fields
 
-`out_dir` chooses the config default output. `theme`, `lang`, and `toc_depth` set rendering defaults. `strict` fails on broken local references. `clean` removes stale manifest-owned files. `shared_runtime` publishes content-hashed CSS and JavaScript under `assets/md2html/`.
+`out_dir` chooses the config default output. `theme`, `lang`, and `toc_depth` set rendering defaults. `strict` fails on broken local references. `clean` removes stale manifest-owned files. `shared_runtime` publishes content-hashed CSS and JavaScript under `assets/lumora/`.
 
 `default_locale` (default `en`) is the fallback when browser languages match no variant. `auto_locale` (default `true`) redirects an implicit default-prefix route to the matching language on first load. A saved choice from the flag menu wins; explicit prefixes such as `/en/` never redirect.
 
@@ -27,7 +27,7 @@
 }
 ```
 
-Shards load when the visitor first searches. Ranking separately scores title, page name, group, description, and body, then adds a prefix bonus when enabled.
+Focusing the search field immediately shows “Updating search index”, loads the latest manifest, and compares its version plus shard paths with `localStorage`. A matching cache is used directly; otherwise only missing shards are downloaded and stale-version keys are removed. Completion refreshes the current query automatically, or restores the hint when the field is empty. Ranking separately scores title, page name, group, description, and body, then adds a prefix bonus when enabled.
 
 ## Browser settings
 

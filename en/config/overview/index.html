@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Top-level fields, variables, and assets.">
-    <title>Configuration model · md2html</title>
+    <title>Configuration model · Lumora</title>
     <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
-<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
+<script>window.LUMORA_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('md2html-theme');
+                var theme = localStorage.getItem('lumora-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -26,19 +26,19 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="../../../assets/md2html/runtime-fa1e1fba5a.css">
+    <link rel="stylesheet" href="../../../assets/lumora/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../../" data-route="en/config/overview/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="index.html" aria-current="page">Configuration model</a>    <a class="site-nav-link" href="../build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">L</span><span class="site-brand-copy"><strong>Lumora</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="index.html" aria-current="page">Configuration model</a>    <a class="site-nav-link" href="../build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/lumora" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
                 <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
                 <div class="site-breadcrumb">
-<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Configuration</span><span class="site-sep">&#8250;</span><span class="site-current">Configuration model</span>
+<a href="../../index.html">Lumora</a><span class="site-sep">&#8250;</span><span>Configuration</span><span class="site-sep">&#8250;</span><span class="site-current">Configuration model</span>
                 </div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
@@ -103,7 +103,7 @@ Without `home`, no root page is invented. Without `variants`, the manifest is on
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-8db539a5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-f8a49b08', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Docs"</span><span class="p">,</span>
@@ -112,7 +112,7 @@ Without `home`, no root page is invented. Without `variants`, the manifest is on
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-8db539a5" style="display: none;">{
+<pre id="code-f8a49b08" style="display: none;">{
   "title": "Docs",
   "pages": [
     { "title": "Intro", "source": "intro.md", "route": "intro/" }
@@ -122,8 +122,8 @@ Without `home`, no root page is invented. Without `variants`, the manifest is on
 <p>Without <code>home</code>, no root page is invented. Without <code>variants</code>, the manifest is one site.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; Previous</small><strong>CLI and Python</strong></a><a class="next" href="../build/index.html"><small>Next &#8594;</small><strong>Build, settings, and search</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">On this page</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="Collapse contents" aria-label="Collapse contents"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="top-level-sections"><div class="toc-row"><a href="#top-level-sections" data-target="top-level-sections">Top-level sections</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="placeholder-variables"><div class="toc-row"><a href="#placeholder-variables" data-target="placeholder-variables">Placeholder variables</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="assets"><div class="toc-row"><a href="#assets" data-target="assets">Assets</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="site-icon"><div class="toc-row"><a href="#site-icon" data-target="site-icon">Site icon</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="minimal-manifest"><div class="toc-row"><a href="#minimal-manifest" data-target="minimal-manifest">Minimal manifest</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
-                <span>md2html</span>
-                <span>Generated with md2html</span>
+                <span>Lumora</span>
+                <span>Generated with Lumora</span>
             </footer>
         </div>
     </div>
@@ -164,7 +164,7 @@ An asset entry may be a path or an object with `source` and `dest`. Directories 
 Without `home`, no root page is invented. Without `variants`, the manifest is one site.
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-08beca7f71.js";</script>
-    <script src="../../../assets/md2html/runtime-29e5a30b1a.js"></script>
+    <script>window.LUMORA_SEARCH_META_URL="../../../search/meta-7bb8d63665.js";</script>
+    <script src="../../../assets/lumora/runtime-67d319e01c.js"></script>
 </body>
 </html>

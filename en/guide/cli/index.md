@@ -3,8 +3,8 @@
 ## Forms
 
 ```text
-python mdapi2html.py input.md output.html [options]
-python mdapi2html.py --site site.json --outdir dist/ [options]
+python lumora.py input.md output.html [options]
+python lumora.py --site site.json --outdir dist/ [options]
 ```
 
 `--all` converts a directory, `--outdir` chooses output, `--toc-depth` sets outline depth, `--theme` accepts `light`, `dark`, or `auto`, and `--var KEY=VALUE` supplies placeholders.
@@ -18,11 +18,11 @@ Conversion errors return a non-zero status. Site builds validate local links, as
 ## Python
 
 ```python
-import mdapi2html
+import lumora
 
-mdapi2html.convert_file("guide.md", "guide.html", lang="en")
-mdapi2html.convert_all("docs", "out", lang="en")
-mdapi2html.build_site("docs-site/site.json", out_dir="_site", check=True)
+Lumora.convert_file("guide.md", "guide.html", lang="en")
+Lumora.convert_all("docs", "out", lang="en")
+lumora.build_site("docs-site/site.json", out_dir="_site", check=True)
 ```
 
 These functions share the same parser, renderer, and site-builder used by the CLI.

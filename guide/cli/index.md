@@ -3,8 +3,8 @@
 ## 命令行形式
 
 ```text
-python mdapi2html.py input.md output.html [options]
-python mdapi2html.py --site site.json --outdir dist/ [options]
+python lumora.py input.md output.html [options]
+python lumora.py --site site.json --outdir dist/ [options]
 ```
 
 ## 转换参数
@@ -38,9 +38,9 @@ python mdapi2html.py --site site.json --outdir dist/ [options]
 ## Python 调用
 
 ```python
-import mdapi2html
+import lumora
 
-mdapi2html.convert_file(
+Lumora.convert_file(
     "guide.md",
     "guide.html",
     toc_depth=3,
@@ -49,7 +49,7 @@ mdapi2html.convert_file(
     variables={"VERSION": "1.0"},
 )
 
-mdapi2html.build_site(
+lumora.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,

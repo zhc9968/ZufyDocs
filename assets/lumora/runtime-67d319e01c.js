@@ -2,14 +2,14 @@
 (function () {
     var root = document.documentElement;
     var body = document.body;
-    var siteUi = window.MD2HTML_UI || {
+    var siteUi = window.LUMORA_UI || {
         layout: { sidebarWidth: 268, sidebarMinWidth: 220, sidebarMaxWidth: 360 }
     };
 
     // -------- 主题 --------
     var themeBtn = document.getElementById('siteThemeToggle');
     var savedTheme = null;
-    try { savedTheme = localStorage.getItem('md2html-theme'); } catch (e) {}
+    try { savedTheme = localStorage.getItem('lumora-theme'); } catch (e) {}
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     var initialTheme = root.getAttribute('data-theme');
     var theme = savedTheme || ((initialTheme && initialTheme !== 'auto') ? initialTheme : (prefersDark ? 'dark' : 'light'));
@@ -23,7 +23,7 @@
     applyTheme(theme);
     if (themeBtn) themeBtn.addEventListener('click', function () {
         theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('md2html-theme', theme); } catch (e) {}
+        try { localStorage.setItem('lumora-theme', theme); } catch (e) {}
         applyTheme(theme);
     });
 
@@ -36,7 +36,7 @@
     var siteSettings = {};
     Object.keys(settingsDefaults).forEach(function (key) { siteSettings[key] = settingsDefaults[key]; });
     try {
-        var savedSettings = JSON.parse(localStorage.getItem('md2html-site-settings') || 'null');
+        var savedSettings = JSON.parse(localStorage.getItem('lumora-site-settings') || 'null');
         if (savedSettings && typeof savedSettings === 'object') {
             Object.keys(siteSettings).forEach(function (key) {
                 if (typeof savedSettings[key] === 'boolean') siteSettings[key] = savedSettings[key];
@@ -49,7 +49,7 @@
     var settingsReset = document.getElementById('siteSettingsReset');
     var settingInputs = Array.prototype.slice.call(document.querySelectorAll('[data-site-setting]'));
     function saveSettings() {
-        try { localStorage.setItem('md2html-site-settings', JSON.stringify(siteSettings)); } catch (e) {}
+        try { localStorage.setItem('lumora-site-settings', JSON.stringify(siteSettings)); } catch (e) {}
     }
     function applySiteSettings() {
         body.classList.toggle('site-show-reading-aid', siteSettings.readingAid === true);
@@ -83,7 +83,7 @@
     if (settingsReset) settingsReset.addEventListener('click', function () {
         siteSettings = {};
         Object.keys(settingsDefaults).forEach(function (key) { siteSettings[key] = settingsDefaults[key]; });
-        try { localStorage.removeItem('md2html-site-settings'); } catch (e) {}
+        try { localStorage.removeItem('lumora-site-settings'); } catch (e) {}
         applySiteSettings();
     });
     document.addEventListener('click', function (event) {
@@ -123,7 +123,7 @@
         });
         localeMenu.querySelectorAll('.site-locale-option').forEach(function (option) {
             option.addEventListener('click', function () {
-                try { localStorage.setItem('md2html-site-locale', option.getAttribute('data-locale')); } catch (e) {}
+                try { localStorage.setItem('lumora-site-locale', option.getAttribute('data-locale')); } catch (e) {}
                 window.location.href = option.getAttribute('data-href');
             });
         });
@@ -139,14 +139,14 @@
     var resizeHandle = document.getElementById('siteResizeHandle');
     var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: siteUi.layout.sidebarWidth };
     try {
-        var storedSidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+        var storedSidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
         if (storedSidebar) {
             sidebarState.collapsed = storedSidebar.collapsed === true;
             if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, storedSidebar.width));
         }
     } catch (e) {}
     function saveSidebar() {
-        try { localStorage.setItem('md2html-site-sidebar', JSON.stringify(sidebarState)); } catch (e) {}
+        try { localStorage.setItem('lumora-site-sidebar', JSON.stringify(sidebarState)); } catch (e) {}
     }
     function applySidebar() {
         var collapsed = desktopQuery.matches && sidebarState.collapsed;
@@ -221,11 +221,11 @@
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-sidebar .site-nav-home, .site-sidebar .site-nav-link'));
     function saveNavScroll() {
         if (!navScroller) return;
-        try { sessionStorage.setItem('md2html-nav-scroll', String(navScroller.scrollTop)); } catch (e) {}
+        try { sessionStorage.setItem('lumora-nav-scroll', String(navScroller.scrollTop)); } catch (e) {}
     }
     if (navScroller) {
         var savedNavScroll = NaN;
-        try { savedNavScroll = Number(sessionStorage.getItem('md2html-nav-scroll')); } catch (e) {}
+        try { savedNavScroll = Number(sessionStorage.getItem('lumora-nav-scroll')); } catch (e) {}
         if (Number.isFinite(savedNavScroll) && savedNavScroll >= 0) {
             navScroller.scrollTop = savedNavScroll;
             requestAnimationFrame(function () { navScroller.scrollTop = savedNavScroll; });
@@ -276,7 +276,7 @@
     var currentNavGeometry = navIndicatorGeometry(activeNavLink);
     if (navIndicator && currentNavGeometry) {
         var previousNavGeometry = null;
-        try { previousNavGeometry = JSON.parse(sessionStorage.getItem('md2html-nav-indicator') || 'null'); } catch (e) {}
+        try { previousNavGeometry = JSON.parse(sessionStorage.getItem('lumora-nav-indicator') || 'null'); } catch (e) {}
         if (previousNavGeometry && Number.isFinite(previousNavGeometry.top)) {
             navIndicator.style.left = previousNavGeometry.left + 'px';
             navIndicator.style.height = previousNavGeometry.height + 'px';
@@ -291,7 +291,7 @@
                 var next = navIndicatorGeometry(link);
                 if (next && link.hasAttribute('href')) {
                     try {
-                        sessionStorage.setItem('md2html-nav-indicator', JSON.stringify(currentNavGeometry || next));
+                        sessionStorage.setItem('lumora-nav-indicator', JSON.stringify(currentNavGeometry || next));
                         saveNavScroll();
                     } catch (e) {}
                 }
@@ -302,12 +302,12 @@
     // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
     var tocCollapse = document.getElementById('siteTocCollapse');
     var tocCollapsed = false;
-    try { tocCollapsed = localStorage.getItem('md2html-site-toc-collapsed') === '1'; } catch (e) {}
+    try { tocCollapsed = localStorage.getItem('lumora-site-toc-collapsed') === '1'; } catch (e) {}
     function applyTocCollapsed(value) {
         tocCollapsed = value === true;
         body.classList.toggle('site-toc-collapsed', tocCollapsed);
         if (tocCollapse) tocCollapse.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
-        try { localStorage.setItem('md2html-site-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (e) {}
+        try { localStorage.setItem('lumora-site-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (e) {}
     }
     applyTocCollapsed(tocCollapsed);
     if (tocCollapse) tocCollapse.addEventListener('click', function () {
@@ -315,7 +315,7 @@
         requestAnimationFrame(refreshTocLayout);
     });
     var tocState = {};
-    try { tocState = JSON.parse(localStorage.getItem('md2html-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
+    try { tocState = JSON.parse(localStorage.getItem('lumora-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
     document.querySelectorAll('.site-toc .toc-caret[data-toc]').forEach(function (button) {
         var slug = button.getAttribute('data-toc');
         var item = button.closest('li');
@@ -325,7 +325,7 @@
             event.stopPropagation();
             item.classList.toggle('collapsed');
             tocState[slug] = item.classList.contains('collapsed');
-            try { localStorage.setItem('md2html-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
+            try { localStorage.setItem('lumora-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
             requestAnimationFrame(refreshTocLayout);
         });
     });
@@ -430,9 +430,11 @@
     var search = document.getElementById('siteSearch');
     var searchInput = document.getElementById('siteSearchInput');
     var searchResults = document.getElementById('siteSearchResults');
-    var searchMetaUrl = window.MD2HTML_SEARCH_META_URL || '';
+    var searchMetaUrl = window.LUMORA_SEARCH_META_URL || '';
     var searchItems = [];
     var searchIndexPromise = null;
+    var searchIndexReady = false;
+    var searchCachePrefix = 'lumora-search-v1:';
     var activeResult = -1;
     function closeSearch() {
         if (!searchResults || !search) return;
@@ -467,19 +469,55 @@
         if (searchIndexPromise) return searchIndexPromise;
         if (!searchMetaUrl) return Promise.reject(new Error('search index is not configured'));
         searchIndexPromise = loadScript(searchMetaUrl).then(function () {
-            var meta = window.MD2HTML_SEARCH_META || { shards: [] };
+            var meta = window.LUMORA_SEARCH_META || { shards: [] };
             var rootPrefix = body.getAttribute('data-root') || '';
-            return Promise.all((meta.shards || []).map(function (path) {
+            var shardPaths = meta.shards || [];
+            var version = meta.version || shardPaths.join('|');
+            var cacheBase = searchCachePrefix + version + ':';
+            var cached = {};
+            var missing = [];
+            shardPaths.forEach(function (path) {
+                try {
+                    var raw = localStorage.getItem(cacheBase + path);
+                    var parsed = raw ? JSON.parse(raw) : null;
+                    if (Array.isArray(parsed)) cached[path] = parsed;
+                    else missing.push(path);
+                } catch (e) {
+                    missing.push(path);
+                }
+            });
+            window.LUMORA_SEARCH_SHARDS = [];
+            return Promise.all(missing.map(function (path) {
                 return loadScript(rootPrefix + path);
             })).then(function () {
-                window.MD2HTML_SEARCH_SHARDS = window.MD2HTML_SEARCH_SHARDS || [];
-                searchItems = [];
-                (window.MD2HTML_SEARCH_SHARDS || []).forEach(function (shard) {
-                    searchItems = searchItems.concat(shard);
+                window.LUMORA_SEARCH_SHARDS = window.LUMORA_SEARCH_SHARDS || [];
+                var loaded = {};
+                window.LUMORA_SEARCH_SHARDS.forEach(function (entry) {
+                    if (entry && entry.path && Array.isArray(entry.items)) {
+                        loaded[entry.path] = entry.items;
+                        try {
+                            localStorage.setItem(cacheBase + entry.path, JSON.stringify(entry.items));
+                        } catch (e) {}
+                    }
                 });
+                searchItems = [];
+                shardPaths.forEach(function (path) {
+                    var items = loaded[path] || cached[path] || [];
+                    searchItems = searchItems.concat(items);
+                });
+                try {
+                    var stale = [];
+                    for (var i = 0; i < localStorage.length; i++) {
+                        var key = localStorage.key(i);
+                        if (key && key.indexOf(searchCachePrefix) === 0 && key.indexOf(cacheBase) !== 0) stale.push(key);
+                    }
+                    stale.forEach(function (key) { localStorage.removeItem(key); });
+                } catch (e) {}
+                searchIndexReady = true;
             });
         }).catch(function (error) {
             searchIndexPromise = null;
+            searchIndexReady = false;
             throw error;
         });
         return searchIndexPromise;
@@ -527,24 +565,23 @@
         var query = rawQuery.toLowerCase();
         searchResults.innerHTML = '';
         activeResult = -1;
-        if (!query) {
-            searchResults.innerHTML = '<div class="site-search-summary">Type to search every page</div>';
-            searchResults.classList.add('open');
-            return;
-        }
-        if (searchIndexPromise === null) {
-            searchResults.innerHTML = '<div class="site-search-empty">Loading search index…</div>';
+        if (!searchIndexReady) {
+            searchResults.innerHTML = '<div class="site-search-empty">Updating search index…</div>';
             searchResults.classList.add('open');
             loadSearchIndex().then(function () {
-                if (searchInput.value.trim() === rawQuery) renderSearch();
+                renderSearch();
             }).catch(function () {
                 searchResults.innerHTML = '<div class="site-search-empty">Failed to load the search index</div>';
                 searchResults.classList.add('open');
             });
             return;
         }
-        if (!searchItems.length && window.MD2HTML_SEARCH_SHARDS === undefined) return;
-        var meta = window.MD2HTML_SEARCH_META || {};
+        if (!query) {
+            searchResults.innerHTML = '<div class="site-search-summary">Type to search every page</div>';
+            searchResults.classList.add('open');
+            return;
+        }
+        var meta = window.LUMORA_SEARCH_META || {};
         var weights = meta.weights || {};
         var prefixEnabled = meta.prefix !== false;
         var scored = [];
@@ -588,7 +625,7 @@
         searchResults.classList.add('open');
     }
     if (search && searchInput && searchResults) {
-        searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) renderSearch(); });
+        searchInput.addEventListener('focus', renderSearch);
         searchInput.addEventListener('input', renderSearch);
         searchInput.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown') { event.preventDefault(); setActiveResult(activeResult + 1); }
