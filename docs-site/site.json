@@ -37,6 +37,32 @@
   "markdown": {
     "extensions": ["footnotes", "def_list", "attr_list"]
   },
+  "ui": {
+    "layout": {
+      "sidebarWidth": 268,
+      "sidebarMinWidth": 220,
+      "sidebarMaxWidth": 360,
+      "topbarHeight": 64,
+      "sheetMaxWidth": 1480,
+      "docMainMaxWidth": 900,
+      "tocWidth": 188,
+      "tocCollapsedWidth": 38
+    },
+    "spacing": {
+      "mainPaddingX": 18,
+      "mainPaddingTop": 14,
+      "sheetMinHeightOffset": 34,
+      "docPaddingTop": 50,
+      "docPaddingBottom": 68,
+      "docPaddingInline": 64,
+      "docColumnGap": 48,
+      "homeHeroPaddingTop": 84,
+      "homeHeroPaddingBottom": 54,
+      "homePaddingInline": 86,
+      "homeSectionPaddingTop": 32,
+      "homeSectionPaddingBottom": 38
+    }
+  },
   "assets": [
     { "source": "../LICENSE", "dest": "LICENSE" }
   ],

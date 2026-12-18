@@ -975,44 +975,112 @@ function resetFeature(item) { item.classList.remove('hover'); }
 # ============================================================
 SITE_CSS = r'''
 html {
+    /* Fluent light theme tokens mirrored from ZufyUI Theme::Light(). */
+    --primary-color: #0078d6;
+    --secondary-color: #005aaa;
+    --text-color: #000000;
+    --bg-color: #ffffff;
+    --code-bg: #f3f3f3;
+    --border-color: #cccccc;
+    --muted-color: #5a5a5a;
+    --panel-bg: #ffffff;
+    --toc-active-bg: #b2d9ff;
+    --theme-text: #000000;
+    --theme-text-secondary: #5a5a5a;
+    --theme-text-disabled: #969696;
+    --theme-text-on-accent: #ffffff;
+    --theme-surface: #ffffff;
+    --theme-surface-alt: #f3f3f3;
+    --theme-surface-raised: #ffffff;
+    --theme-backdrop: #ffffff;
+    --theme-control: #f3f3f3;
+    --theme-control-hover: #e6e6e6;
+    --theme-control-pressed: #d6d6d6;
+    --theme-accent: #0078d6;
+    --theme-accent-hover: #1a8ce4;
+    --theme-accent-pressed: #005aaa;
+    --theme-border: #999999;
+    --theme-border-soft: rgba(0, 0, 0, .16);
+    --theme-border-control: var(--theme-border);
+    --theme-input-hover-border: var(--theme-accent);
+    --theme-divider: #cccccc;
+    --theme-focus: #0078d6;
+    --theme-selection: #b2d9ff;
+    --theme-scroll-track: rgba(230, 230, 230, .8);
+    --theme-scroll-thumb: rgba(128, 128, 128, .9);
+    --theme-scroll-hover: #4c4c4c;
     --site-sidebar-width: 268px;
     --site-topbar-height: 64px;
-    --site-sheet-bg: #ffffff;
-    --site-soft-bg: #f3f7fa;
-    --site-soft-blue: #eaf4fb;
-    --site-soft-blue-strong: #d9edf9;
-    --site-shadow: 0 10px 32px rgba(31, 74, 105, 0.08);
+    --site-sheet-bg: var(--theme-surface);
+    --site-soft-bg: var(--theme-surface-alt);
+    --site-soft-blue: var(--theme-selection);
+    --site-soft-blue-strong: var(--theme-selection);
+    --site-shadow: 0 1px 2px rgba(0, 0, 0, .06);
     --fluent-ease: cubic-bezier(.1, .9, .2, 1);
-    --fluent-fast: 140ms;
-    --fluent-normal: 200ms;
+    --fluent-fast: 80ms;
+    --fluent-normal: 140ms;
     --site-acrylic: rgba(255, 255, 255, .78);
-    --site-acrylic-strong: rgba(255, 255, 255, .92);
-    --fluent-state-hover: #eef5fa;
-    --fluent-state-pressed: #e3eff7;
-    --fluent-state-selected: #dceefa;
-    --fluent-selected-fg: #1f6fa8;
-    --fluent-indicator: #3498db;
-    --fluent-stroke-strong: #c7d8e4;
-    --fluent-accent-hover: #257daf;
-    --fluent-accent-pressed: #1f6e9d;
+    --site-acrylic-strong: rgba(255, 255, 255, .94);
+    --fluent-state-hover: var(--theme-control-hover);
+    --fluent-state-pressed: var(--theme-control-pressed);
+    --fluent-state-selected: var(--theme-selection);
+    --fluent-selected-fg: var(--theme-text);
+    --fluent-indicator: var(--theme-accent);
+    --fluent-stroke-strong: var(--theme-border);
+    --fluent-accent-hover: var(--theme-accent-hover);
+    --fluent-accent-pressed: var(--theme-accent-pressed);
     scroll-padding-top: 92px;
 }
 html[data-theme="dark"] {
-    --site-sheet-bg: #22303c;
-    --site-soft-bg: #263745;
-    --site-soft-blue: rgba(93, 173, 226, 0.14);
-    --site-soft-blue-strong: rgba(93, 173, 226, 0.24);
-    --site-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
-    --site-acrylic: rgba(34, 48, 60, .78);
-    --site-acrylic-strong: rgba(34, 48, 60, .94);
-    --fluent-state-hover: #2b4051;
-    --fluent-state-pressed: #30495c;
-    --fluent-state-selected: #264f6a;
-    --fluent-selected-fg: #b9e0fb;
-    --fluent-indicator: #5dade2;
-    --fluent-stroke-strong: #536a7c;
-    --fluent-accent-hover: #3a91c8;
-    --fluent-accent-pressed: #2c7faf;
+    /* Fluent dark theme tokens mirrored from ZufyUI Theme::Dark(). */
+    --primary-color: #4cc2ff;
+    --secondary-color: #28a0dc;
+    --text-color: #ebebeb;
+    --bg-color: #000000;
+    --code-bg: #2b2b2b;
+    --border-color: #464646;
+    --muted-color: #b2b2b2;
+    --panel-bg: #202020;
+    --toc-active-bg: #264f78;
+    --theme-text: #ebebeb;
+    --theme-text-secondary: #b2b2b2;
+    --theme-text-disabled: #787878;
+    --theme-text-on-accent: #ffffff;
+    --theme-surface: #202020;
+    --theme-surface-alt: #2b2b2b;
+    --theme-surface-raised: #323232;
+    --theme-backdrop: #000000;
+    --theme-control: #3a3a3a;
+    --theme-control-hover: #4a4a4a;
+    --theme-control-pressed: #5a5a5a;
+    --theme-accent: #4cc2ff;
+    --theme-accent-hover: #6ecdff;
+    --theme-accent-pressed: #28a0dc;
+    --theme-border: #5a5a5a;
+    --theme-border-soft: rgba(255, 255, 255, .14);
+    --theme-border-control: var(--theme-border);
+    --theme-input-hover-border: var(--theme-accent);
+    --theme-divider: #464646;
+    --theme-focus: #4cc2ff;
+    --theme-selection: #264f78;
+    --theme-scroll-track: rgba(60, 60, 60, .78);
+    --theme-scroll-thumb: rgba(130, 130, 130, .9);
+    --theme-scroll-hover: #b4b4b4;
+    --site-sheet-bg: var(--theme-surface);
+    --site-soft-bg: var(--theme-surface-alt);
+    --site-soft-blue: var(--theme-selection);
+    --site-soft-blue-strong: var(--theme-selection);
+    --site-shadow: 0 1px 2px rgba(0, 0, 0, .32);
+    --site-acrylic: rgba(32, 32, 32, .82);
+    --site-acrylic-strong: rgba(32, 32, 32, .96);
+    --fluent-state-hover: var(--theme-control-hover);
+    --fluent-state-pressed: var(--theme-control-pressed);
+    --fluent-state-selected: var(--theme-selection);
+    --fluent-selected-fg: var(--theme-text);
+    --fluent-indicator: var(--theme-accent);
+    --fluent-stroke-strong: var(--theme-border);
+    --fluent-accent-hover: var(--theme-accent-hover);
+    --fluent-accent-pressed: var(--theme-accent-pressed);
 }
 body.site-body {
     min-height: 100vh;
@@ -1863,7 +1931,9 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     background-size: auto !important;
     background-position: 0 0 !important;
 }
-.site-brand-mark { background-color: var(--secondary-color); box-shadow: 0 3px 10px rgba(41, 128, 185, .20); }
+.site-brand-mark { background-color: var(--theme-accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .14); }
+.site-topbar { background: var(--site-acrylic-strong); border-bottom-color: var(--theme-divider); }
+.site-sidebar { background: var(--site-acrylic-strong); border-right-color: var(--theme-divider); }
 .site-nav-home:hover,
 .site-nav-link:hover,
 .site-toc .toc-list a:hover,
@@ -1897,6 +1967,392 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
 .site-page-nav a:active { background-color: var(--fluent-state-pressed); }
 .site-settings-panel,
 .site-search-results { background: var(--site-acrylic-strong); backdrop-filter: blur(20px) saturate(135%); }
+
+/* ZufyUI ListView: 28px rows, 4px button corners, Selection fill, 3px capsule indicator. */
+.site-nav-home,
+.site-nav-link,
+.site-locale-option,
+.site-search-result,
+.site-toc .toc-list a {
+    position: relative;
+    border-radius: 4px;
+    transition: color var(--fluent-fast) var(--fluent-ease), background-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-nav-home,
+.site-nav-link {
+    min-height: 28px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-left-width: 0;
+    border-radius: 4px;
+    color: var(--theme-text-secondary);
+}
+.site-nav-link:hover,
+.site-nav-home:hover,
+.site-toc .toc-list a:hover { color: var(--theme-text); background: var(--theme-control-hover); }
+.site-nav-link:active,
+.site-nav-home:active,
+.site-toc .toc-list a:active,
+.site-locale-option:active,
+.site-search-result:active { background: var(--theme-control-pressed); }
+.site-nav-home[aria-current="page"],
+.site-nav-link[aria-current="page"],
+.site-toc .toc-list a.active,
+.site-locale-option[aria-selected="true"],
+.site-search-result.active {
+    color: var(--theme-text);
+    background: var(--theme-selection);
+    border-left-width: 0 !important;
+    box-shadow: none;
+    font-weight: 600;
+}
+.site-toc-indicator {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    z-index: 3;
+    width: 3px;
+    height: 0;
+    border-radius: 999px;
+    background: var(--theme-accent);
+    opacity: 0;
+    pointer-events: none;
+}
+body.site-toc-collapsed .site-toc-indicator { display: none; }
+.site-search-results { position: absolute; }
+.site-search-list-indicator {
+    position: absolute;
+    left: 4px;
+    z-index: 2;
+    width: 3px;
+    height: 0;
+    border-radius: 999px;
+    background: var(--theme-accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 60ms linear;
+}
+.site-sidebar-scroll > nav { position: relative; }
+.site-nav-indicator {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    z-index: 3;
+    width: 3px;
+    height: 0;
+    border-radius: 999px;
+    background: var(--theme-accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 60ms linear;
+}
+.site-toc .toc-list a {
+    min-height: 28px;
+    padding: 5px 8px 5px 10px;
+    border-left-width: 0;
+}
+.site-search-result,
+.site-locale-option { border-radius: 4px; }
+.site-locale-option[aria-selected="true"] b { color: var(--theme-accent); }
+.site-locale-option:hover,
+.site-search-result:hover { color: var(--theme-text); background: var(--theme-control-hover); }
+.site-toc .toc-caret,
+.site-toc .toc-caret-space { width: 22px; height: 22px; }
+
+/* ZufyUI TextBox: 30px, SurfaceAlt -> Surface on hover, 1px Border -> Accent, 2.5px bottom indicator. */
+.site-search input {
+    height: 30px;
+    border: 1px solid var(--theme-border);
+    border-radius: 4px;
+    color: var(--theme-text);
+    background: var(--theme-surface-alt);
+    font-size: .82rem;
+    transition: background-color var(--fluent-fast) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease), box-shadow var(--fluent-fast) var(--fluent-ease);
+}
+.site-search input::placeholder { color: var(--theme-text-disabled); opacity: 1; }
+.site-search input:hover { background: var(--theme-surface); border-color: var(--theme-accent); }
+.site-search input:focus {
+    background: var(--theme-surface);
+    border-color: var(--theme-accent);
+    box-shadow: inset 0 -2.5px 0 var(--theme-accent);
+}
+.site-search-input-wrap:focus-within .site-search-icon { color: var(--theme-accent); }
+.site-search kbd {
+    border-color: var(--theme-divider);
+    color: var(--theme-text-secondary);
+    background: var(--theme-surface);
+}
+
+/* ZufyUI ComboBox/Button/Card defaults. */
+.site-locale-button,
+.site-variant-control select {
+    height: 30px;
+    border: 1px solid var(--theme-border);
+    border-radius: 4px;
+    color: var(--theme-text);
+    background: var(--theme-control);
+    transition: background-color var(--fluent-fast) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-locale-button:hover,
+.site-locale-button[aria-expanded="true"],
+.site-variant-control select:hover { background: var(--theme-control-hover); border-color: var(--theme-accent); }
+.site-locale-button:active { background: var(--theme-control-pressed); }
+.site-primary-button { min-height: 36px; padding: 0 16px; border-radius: 4px; background: var(--theme-accent); }
+.site-primary-button:hover { background: var(--theme-accent-hover); }
+.site-primary-button:active { background: var(--theme-accent-pressed); }
+.site-action { min-height: 30px; border-radius: 4px; color: var(--theme-text); background: var(--theme-surface-alt); border-color: var(--theme-border); }
+.site-action:hover { background: var(--theme-surface); border-color: var(--theme-accent); }
+.site-icon-button { border-radius: 4px; }
+.site-path-card,
+.site-page-nav a,
+.site-home-link { border-radius: 8px; border-color: var(--theme-border); background-color: var(--theme-surface); }
+.site-path-card:hover,
+.site-page-nav a:hover { background-color: var(--theme-surface); border-color: var(--theme-accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.site-sheet { border-color: var(--theme-divider); border-radius: 8px; }
+.site-sidebar-scroll,
+.site-toc,
+.site-search-results { scrollbar-color: var(--theme-scroll-thumb) var(--theme-scroll-track); }
+
+/* Source-accurate hover/focus interpolation for TextBox and ListView surfaces. */
+.site-sheet,
+.site-path-card,
+.site-page-nav a,
+.site-home-link,
+.site-action,
+.site-locale-button,
+.site-variant-control select,
+.site-search input {
+    border-color: var(--theme-border-control);
+}
+.site-sheet { border-color: var(--theme-border-soft); }
+.site-nav-link[aria-current="page"],
+.site-nav-home[aria-current="page"],
+.site-toc .toc-list a.active,
+.site-locale-option[aria-selected="true"],
+.site-search-result.active {
+    font-weight: 500;
+}
+.site-search-input-wrap { height: 30px; }
+.site-search-input-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    box-shadow: inset 0 0 0 2.5px var(--theme-accent);
+    clip-path: inset(calc(100% - 2.5px) 0 0 0);
+    pointer-events: none;
+}
+.site-search input {
+    border-color: var(--theme-border-control);
+    background: var(--theme-surface-alt);
+    box-shadow: none;
+}
+.site-search input:hover {
+    border-color: var(--theme-input-hover-border);
+    background: var(--theme-surface);
+    box-shadow: none;
+}
+.site-search input:focus,
+.site-search input:focus-visible {
+    outline: none !important;
+    border-color: var(--theme-input-hover-border);
+    background: var(--theme-surface);
+    box-shadow: none;
+}
+.site-search-icon { left: 10px; color: var(--theme-text-secondary); }
+.site-search-icon svg { width: 15px; height: 15px; }
+.site-search kbd { border-color: var(--theme-border-soft); }
+.site-action:hover,
+.site-locale-button:hover,
+.site-locale-button[aria-expanded="true"],
+.site-variant-control select:hover {
+    border-color: var(--theme-border);
+}
+.site-action:hover,
+.site-path-card:hover,
+.site-page-nav a:hover,
+.site-home-link:hover { border-color: var(--theme-input-hover-border); }
+.site-locale-button:hover,
+.site-locale-button[aria-expanded="true"],
+.site-variant-control select:hover { background: var(--theme-control-hover); }
+.site-locale-button:active,
+.site-variant-control select:active { background: var(--theme-control-pressed); }
+.site-locale-menu {
+    top: 30px;
+    right: auto;
+    left: 0;
+    min-width: 160px;
+    width: max-content;
+    max-width: 360px;
+    padding: 0;
+    border-color: var(--theme-border);
+    border-radius: 4px;
+    background: var(--theme-surface);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+    animation-duration: 140ms;
+}
+.site-locale-option {
+    min-height: 24px;
+    height: 24px;
+    grid-template-columns: 20px 1fr;
+    padding: 0 8px;
+    border-radius: 0;
+    color: var(--theme-text);
+    background: transparent;
+}
+.site-locale-option:hover,
+.site-search-result:hover { color: var(--theme-text); background: var(--theme-control-hover); }
+.site-locale-option[aria-selected="true"],
+.site-locale-option[aria-selected="true"]:hover { color: var(--theme-text); background: var(--theme-selection); font-weight: 400; }
+.site-locale-option[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    width: 3px;
+    height: 60%;
+    border-radius: 999px;
+    background: var(--theme-accent);
+}
+.site-search-result.active:hover { color: var(--theme-text); background: var(--theme-selection); }
+.site-icon-button { border-color: transparent; }
+.site-icon-button:hover { border-color: var(--theme-border-control); background: var(--theme-control-hover); }
+.site-setting-row input[type="checkbox"] {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    padding: 0;
+    display: inline-block;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1.4px solid var(--theme-border);
+    border-radius: 4px;
+    background: transparent;
+    accent-color: auto;
+    cursor: pointer;
+    transition: background-color 111ms linear, border-color 111ms linear;
+}
+.site-setting-row:hover input[type="checkbox"]:not(:checked) { background: rgba(0, 120, 214, .15); }
+.site-setting-row input[type="checkbox"]:checked {
+    border-color: transparent;
+    background: var(--theme-accent);
+}
+.site-setting-row input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    inset: -1.4px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolyline points='4.16 8.32 6.88 11.52 12.16 4.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+    transition: clip-path 56ms linear;
+}
+.site-setting-row input[type="checkbox"]:checked::after {
+    clip-path: inset(0 0 0 0);
+    transition-delay: 55ms;
+}
+.site-path-card,
+.site-page-nav a {
+    border-color: var(--theme-border);
+    border-radius: 8px;
+    background: var(--theme-surface-raised);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+    transition: background-color 100ms var(--fluent-ease), border-color 100ms var(--fluent-ease), box-shadow 100ms var(--fluent-ease);
+}
+.site-path-card:hover,
+.site-page-nav a:hover {
+    background: var(--theme-control-hover);
+    border-color: rgba(0, 120, 214, .55);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+html[data-theme="dark"] .site-path-card:hover,
+html[data-theme="dark"] .site-page-nav a:hover { border-color: rgba(76, 194, 255, .55); }
+.site-path-card:active,
+.site-page-nav a:active { background: var(--theme-control-pressed); }
+.site-primary-button,
+.site-action {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 400;
+    transition: background-color 100ms var(--fluent-ease), border-color 100ms var(--fluent-ease), color 100ms var(--fluent-ease);
+}
+.site-primary-button {
+    border: 0;
+    color: var(--theme-text-on-accent);
+    background: var(--theme-accent);
+}
+.site-primary-button:hover { color: var(--theme-text-on-accent); background: var(--theme-accent-hover); }
+.site-primary-button:active { background: var(--theme-accent-pressed); }
+.site-action {
+    color: var(--theme-text);
+    background: var(--theme-control);
+    border: 1px solid var(--theme-border);
+}
+.site-action:hover { color: var(--theme-text); background: var(--theme-control-hover); border-color: var(--theme-accent); }
+.site-action:active { background: var(--theme-control-pressed); }
+.site-sidebar .site-nav-home,
+.site-sidebar .site-nav-link { transition: color 100ms linear, background-color 0ms linear; }
+.site-action {
+    border: 0;
+    background: var(--theme-control);
+    transition: background-color 100ms cubic-bezier(.215, .61, .355, 1);
+}
+.site-action:hover { background: var(--theme-control-hover); border: 0; box-shadow: none; }
+.site-action:active { background: var(--theme-control-pressed); }
+.site-locale-button,
+.site-variant-control select { transition: background-color 80ms cubic-bezier(.1, .9, .2, 1), border-color 80ms cubic-bezier(.1, .9, .2, 1); }
+.site-locale-button i {
+    display: inline-block;
+    transition: transform 110ms cubic-bezier(.1, .9, .2, 1);
+}
+.site-locale-button[aria-expanded="true"] i { transform: rotate(180deg); }
+.site-locale-option { transition: background-color 80ms cubic-bezier(.1, .9, .2, 1), color 80ms cubic-bezier(.1, .9, .2, 1); }
+@keyframes combo-list-expand {
+    from { clip-path: inset(0 0 100% 0); opacity: .25; }
+    to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.site-locale-menu {
+    overflow: hidden;
+    animation-name: combo-list-expand;
+    animation-duration: 110ms;
+    animation-timing-function: cubic-bezier(.1, .9, .2, 1);
+    animation-fill-mode: both;
+    transform-origin: top center;
+}
+.site-primary-button { transition: background-color 100ms cubic-bezier(.215, .61, .355, 1); }
+.site-locale-menu.closing {
+    animation-direction: reverse;
+    pointer-events: none;
+}
+.site-main { padding: var(--ui-main-padding-top) var(--ui-main-padding-x) 0; }
+.site-sheet {
+    max-width: var(--ui-sheet-max-width);
+    min-height: calc(100vh - var(--site-topbar-height) - var(--ui-sheet-min-height-offset));
+}
+.site-doc-layout {
+    grid-template-columns: minmax(0, 1fr) var(--ui-toc-width);
+    gap: var(--ui-doc-column-gap);
+    padding: var(--ui-doc-padding-top) var(--ui-doc-padding-inline) var(--ui-doc-padding-bottom);
+}
+.site-doc-layout.no-toc { grid-template-columns: minmax(0, 1fr); }
+.site-doc-main,
+.site-doc-layout.no-toc .site-doc-main { max-width: var(--ui-doc-main-max-width); }
+body.site-toc-collapsed .site-doc-layout:not(.no-toc) {
+    grid-template-columns: minmax(0, 1fr) var(--ui-toc-collapsed-width);
+}
+body.site-toc-collapsed .site-toc { width: var(--ui-toc-collapsed-width); }
+.site-home-hero {
+    padding: var(--ui-home-hero-padding-top) var(--ui-home-padding-inline) var(--ui-home-hero-padding-bottom);
+}
+.site-home-section {
+    padding: var(--ui-home-section-padding-top) var(--ui-home-padding-inline) var(--ui-home-section-padding-bottom);
+}
+.site-body { font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif; font-size: 14px; }
 
 @media (max-width: 1000px) {
     .site-sidebar {
@@ -1937,7 +2393,7 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     .site-variant-selectors { gap: 3px; }
     .site-variant-control > span { display: none; }
     .site-locale-button span { display: none; }
-    .site-locale-menu { position: fixed; top: 58px; right: 10px; }
+    .site-locale-menu { position: absolute; top: 30px; left: auto; right: 0; }
     .site-variant-control select { max-width: 88px; padding-left: 5px; }
     .site-search { width: auto; flex: 1 1 auto; margin-left: 0; }
     .site-search kbd { display: none; }
@@ -1969,6 +2425,9 @@ SITE_JS = r'''
 (function () {
     var root = document.documentElement;
     var body = document.body;
+    var siteUi = window.MD2HTML_UI || {
+        layout: { sidebarWidth: 268, sidebarMinWidth: 220, sidebarMaxWidth: 360 }
+    };
 
     // -------- 主题 --------
     var themeBtn = document.getElementById('siteThemeToggle');
@@ -2062,19 +2521,28 @@ SITE_JS = r'''
     var localePicker = document.getElementById('siteLocalePicker');
     var localeButton = document.getElementById('siteLocaleButton');
     var localeMenu = document.getElementById('siteLocaleMenu');
+    var localeCloseTimer = null;
     function setLocaleMenu(open) {
         if (!localeButton || !localeMenu) return;
-        localeMenu.hidden = !open;
         localeButton.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) {
+            clearTimeout(localeCloseTimer);
+            localeMenu.hidden = false;
+            localeMenu.classList.remove('closing');
             var option = localeMenu.querySelector('.site-locale-option');
             if (option) option.focus();
+        } else if (!localeMenu.hidden) {
+            localeMenu.classList.add('closing');
+            localeCloseTimer = setTimeout(function () {
+                localeMenu.hidden = true;
+                localeMenu.classList.remove('closing');
+            }, 110);
         }
     }
     if (localeButton && localeMenu) {
         localeButton.addEventListener('click', function (event) {
             event.stopPropagation();
-            setLocaleMenu(localeMenu.hidden);
+            setLocaleMenu(localeMenu.hidden || localeMenu.classList.contains('closing'));
         });
         localeMenu.querySelectorAll('.site-locale-option').forEach(function (option) {
             option.addEventListener('click', function () {
@@ -2092,12 +2560,12 @@ SITE_JS = r'''
     var navToggle = document.getElementById('siteNavToggle');
     var navOverlay = document.getElementById('siteMobileOverlay');
     var resizeHandle = document.getElementById('siteResizeHandle');
-    var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: 268 };
+    var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: siteUi.layout.sidebarWidth };
     try {
         var storedSidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
         if (storedSidebar) {
             sidebarState.collapsed = storedSidebar.collapsed === true;
-            if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(360, Math.max(220, storedSidebar.width));
+            if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, storedSidebar.width));
         }
     } catch (e) {}
     function saveSidebar() {
@@ -2140,7 +2608,7 @@ SITE_JS = r'''
             var startWidth = sidebarState.width;
             resizeHandle.setPointerCapture(event.pointerId);
             function move(moveEvent) {
-                sidebarState.width = Math.min(360, Math.max(220, startWidth + moveEvent.clientX - startX));
+                sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, startWidth + moveEvent.clientX - startX));
                 root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
             }
             function finish() {
@@ -2156,7 +2624,7 @@ SITE_JS = r'''
         resizeHandle.addEventListener('keydown', function (event) {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
-            sidebarState.width = Math.min(360, Math.max(220, sidebarState.width + (event.key === 'ArrowRight' ? 12 : -12)));
+            sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, sidebarState.width + (event.key === 'ArrowRight' ? 12 : -12)));
             root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
             resizeHandle.setAttribute('aria-valuenow', String(sidebarState.width));
             saveSidebar();
@@ -2169,6 +2637,90 @@ SITE_JS = r'''
     applySidebar();
     if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleViewportChange);
     else if (desktopQuery.addListener) desktopQuery.addListener(handleViewportChange);
+
+    // -------- 列表指示器：按 ListView 的指示器位置切换逻辑移动 --------
+    var navIndicator = document.getElementById('siteNavIndicator');
+    var navScroller = document.querySelector('.site-sidebar-scroll');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-sidebar .site-nav-home, .site-sidebar .site-nav-link'));
+    function saveNavScroll() {
+        if (!navScroller) return;
+        try { sessionStorage.setItem('md2html-nav-scroll', String(navScroller.scrollTop)); } catch (e) {}
+    }
+    if (navScroller) {
+        var savedNavScroll = NaN;
+        try { savedNavScroll = Number(sessionStorage.getItem('md2html-nav-scroll')); } catch (e) {}
+        if (Number.isFinite(savedNavScroll) && savedNavScroll >= 0) {
+            navScroller.scrollTop = savedNavScroll;
+            requestAnimationFrame(function () { navScroller.scrollTop = savedNavScroll; });
+        }
+        navScroller.addEventListener('scroll', saveNavScroll, { passive: true });
+    }
+    function navIndicatorGeometry(link) {
+        if (!link) return null;
+        return {
+            top: link.offsetTop + link.offsetHeight * 0.2,
+            left: link.offsetLeft + 4,
+            height: link.offsetHeight * 0.6
+        };
+    }
+    function animateListIndicator(element, targetTop, animate) {
+        if (!element) return;
+        if (element._indicatorFrame) cancelAnimationFrame(element._indicatorFrame);
+        var motion = element._indicatorMotion || { top: targetTop, last: 0 };
+        if (!animate) {
+            motion.top = targetTop;
+            element.style.top = targetTop + 'px';
+            element._indicatorMotion = motion;
+            return;
+        }
+        motion.last = performance.now();
+        function step(now) {
+            var dt = Math.min(0.1, Math.max(0, (now - motion.last) / 1000));
+            motion.last = now;
+            var factor = 1 - Math.exp(-dt * 18);
+            motion.top += (targetTop - motion.top) * factor;
+            if (Math.abs(targetTop - motion.top) < 0.01) motion.top = targetTop;
+            element.style.top = motion.top + 'px';
+            if (Math.abs(targetTop - motion.top) >= 0.01) {
+                element._indicatorFrame = requestAnimationFrame(step);
+            }
+        }
+        element._indicatorMotion = motion;
+        element._indicatorFrame = requestAnimationFrame(step);
+    }
+    function placeNavIndicator(geometry, animate) {
+        if (!navIndicator || !geometry) return;
+        navIndicator.style.left = geometry.left + 'px';
+        navIndicator.style.height = geometry.height + 'px';
+        navIndicator.style.opacity = '1';
+        animateListIndicator(navIndicator, geometry.top, animate === true);
+    }
+    var activeNavLink = document.querySelector('.site-sidebar .site-nav-home[aria-current="page"], .site-sidebar .site-nav-link[aria-current="page"]');
+    var currentNavGeometry = navIndicatorGeometry(activeNavLink);
+    if (navIndicator && currentNavGeometry) {
+        var previousNavGeometry = null;
+        try { previousNavGeometry = JSON.parse(sessionStorage.getItem('md2html-nav-indicator') || 'null'); } catch (e) {}
+        if (previousNavGeometry && Number.isFinite(previousNavGeometry.top)) {
+            navIndicator.style.left = previousNavGeometry.left + 'px';
+            navIndicator.style.height = previousNavGeometry.height + 'px';
+            navIndicator.style.opacity = '1';
+            animateListIndicator(navIndicator, previousNavGeometry.top, false);
+            requestAnimationFrame(function () { placeNavIndicator(currentNavGeometry, true); });
+        } else {
+            placeNavIndicator(currentNavGeometry, false);
+        }
+        navLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                var next = navIndicatorGeometry(link);
+                if (next && link.hasAttribute('href')) {
+                    try {
+                        sessionStorage.setItem('md2html-nav-indicator', JSON.stringify(currentNavGeometry || next));
+                        saveNavScroll();
+                    } catch (e) {}
+                }
+            });
+        });
+    }
 
     // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
     var tocCollapse = document.getElementById('siteTocCollapse');
@@ -2183,6 +2735,7 @@ SITE_JS = r'''
     applyTocCollapsed(tocCollapsed);
     if (tocCollapse) tocCollapse.addEventListener('click', function () {
         applyTocCollapsed(!tocCollapsed);
+        requestAnimationFrame(refreshTocLayout);
     });
     var tocState = {};
     try { tocState = JSON.parse(localStorage.getItem('md2html-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
@@ -2196,11 +2749,29 @@ SITE_JS = r'''
             item.classList.toggle('collapsed');
             tocState[slug] = item.classList.contains('collapsed');
             try { localStorage.setItem('md2html-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
+            requestAnimationFrame(refreshTocLayout);
         });
     });
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.site-toc .toc-list a[data-target]'));
     var tocTargets = tocLinks.map(function (link) { return document.getElementById(link.getAttribute('data-target')); });
     var tocScroller = document.getElementById('siteToc');
+    var tocIndicator = document.getElementById('siteTocIndicator');
+    var lastTocIndex = -2;
+    function placeTocIndicator(link, animate) {
+        if (!tocIndicator) return;
+        if (!link) {
+            tocIndicator.style.opacity = '0';
+            return;
+        }
+        tocIndicator.style.left = (link.offsetLeft + 4) + 'px';
+        tocIndicator.style.height = (link.offsetHeight * 0.6) + 'px';
+        tocIndicator.style.opacity = '1';
+        animateListIndicator(tocIndicator, link.offsetTop + link.offsetHeight * 0.2, animate === true);
+    }
+    function refreshTocLayout() {
+        spyToc();
+        if (tocLinks[lastTocIndex]) placeTocIndicator(tocLinks[lastTocIndex], false);
+    }
     function spyToc() {
         if (!tocLinks.length) return;
         var position = window.scrollY + 145;
@@ -2209,7 +2780,12 @@ SITE_JS = r'''
             var target = tocTargets[i];
             if (target && target.offsetTop <= position) current = i;
         }
+        if (current < 0) current = 0;
         tocLinks.forEach(function (link, index) { link.classList.toggle('active', index === current); });
+        if (current !== lastTocIndex) {
+            placeTocIndicator(tocLinks[current], lastTocIndex >= 0);
+            lastTocIndex = current;
+        }
         if (current >= 0 && tocScroller) {
             var active = tocLinks[current];
             var linkRect = active.getBoundingClientRect();
@@ -2340,11 +2916,32 @@ SITE_JS = r'''
         if (at === 0 || text.indexOf(' ' + query) >= 0) return weight + (prefixEnabled ? prefixWeight : 0);
         return weight;
     }
+    function moveSearchListIndicator(row) {
+        if (!searchResults) return;
+        var indicator = searchResults.querySelector('.site-search-list-indicator');
+        if (!indicator) {
+            indicator = document.createElement('div');
+            indicator.className = 'site-search-list-indicator';
+            indicator.setAttribute('aria-hidden', 'true');
+            searchResults.appendChild(indicator);
+        }
+        if (!row) {
+            indicator.style.opacity = '0';
+            return;
+        }
+        var targetTop = row.offsetTop + row.offsetHeight * 0.2;
+        var shouldAnimate = indicator.style.opacity === '1' && !!indicator._indicatorMotion;
+        indicator.style.height = (row.offsetHeight * 0.6) + 'px';
+        indicator.style.left = '4px';
+        indicator.style.opacity = '1';
+        animateListIndicator(indicator, targetTop, shouldAnimate);
+    }
     function setActiveResult(index) {
         var rows = searchResults.querySelectorAll('.site-search-result');
         if (!rows.length) return;
         activeResult = (index + rows.length) % rows.length;
         rows.forEach(function (row, i) { row.classList.toggle('active', i === activeResult); });
+        moveSearchListIndicator(rows[activeResult]);
         rows[activeResult].scrollIntoView({ block: 'nearest' });
     }
     function renderSearch() {
@@ -2698,9 +3295,11 @@ SITE_TEMPLATE = '''<!DOCTYPE html>
     <meta name="description" content="__DESCRIPTION__">
     <title>__TITLE__</title>
 __ICON__
+__UI_CONFIG__
     <script>
         (function () {
             var root = document.documentElement;
+            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
                 var theme = localStorage.getItem('md2html-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
@@ -2710,7 +3309,7 @@ __ICON__
                 var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
-                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
                 }
             } catch (e) {}
         })();
@@ -2729,7 +3328,6 @@ __SIDEBAR__
                 <div class="site-breadcrumb">
 __BREADCRUMB__
                 </div>
-__VARIANT_SELECTORS__
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
                         __SEARCH_ICON__
@@ -2738,6 +3336,7 @@ __VARIANT_SELECTORS__
                     </div>
                     <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
                 </div>
+__VARIANT_SELECTORS__
                 <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="__THEME_TITLE__">&#9789;</button>
 __SETTINGS_MARKUP__
             </header>
@@ -2810,6 +3409,99 @@ SITE_SETTINGS_DEFAULTS = {
     'code_wrap': False,
     'motion': True,
 }
+
+SITE_UI_DEFAULTS = {
+    'layout': {
+        'sidebarWidth': 268,
+        'sidebarMinWidth': 220,
+        'sidebarMaxWidth': 360,
+        'topbarHeight': 64,
+        'sheetMaxWidth': 1480,
+        'docMainMaxWidth': 900,
+        'tocWidth': 188,
+        'tocCollapsedWidth': 38,
+    },
+    'spacing': {
+        'mainPaddingX': 18,
+        'mainPaddingTop': 14,
+        'sheetMinHeightOffset': 34,
+        'docPaddingTop': 50,
+        'docPaddingBottom': 68,
+        'docPaddingInline': 64,
+        'docColumnGap': 48,
+        'homeHeroPaddingTop': 84,
+        'homeHeroPaddingBottom': 54,
+        'homePaddingInline': 86,
+        'homeSectionPaddingTop': 32,
+        'homeSectionPaddingBottom': 38,
+    },
+}
+
+
+def site_ui_config(config):
+    raw = config.get('ui') or {}
+    if not isinstance(raw, dict):
+        raise ValueError("ui must be an object")
+    result = copy.deepcopy(SITE_UI_DEFAULTS)
+    for section, defaults in SITE_UI_DEFAULTS.items():
+        values = raw.get(section)
+        if values is None:
+            continue
+        if not isinstance(values, dict):
+            raise ValueError("ui.%s must be an object" % section)
+        for key, default in defaults.items():
+            if key not in values:
+                continue
+            value = values[key]
+            if isinstance(default, (int, float)) and not isinstance(value, bool):
+                if not isinstance(value, (int, float)):
+                    raise ValueError("ui.%s.%s must be a number" % (section, key))
+                result[section][key] = value
+            else:
+                result[section][key] = value
+    layout = result['layout']
+    if layout['sidebarMinWidth'] > layout['sidebarWidth'] or layout['sidebarWidth'] > layout['sidebarMaxWidth']:
+        raise ValueError("ui.layout requires sidebarMinWidth <= sidebarWidth <= sidebarMaxWidth")
+    return result
+
+
+def site_ui_css_variables(ui):
+    layout = ui['layout']
+    spacing = ui['spacing']
+    return {
+        '--site-sidebar-width': '%spx' % layout['sidebarWidth'],
+        '--site-sidebar-min-width': '%spx' % layout['sidebarMinWidth'],
+        '--site-sidebar-max-width': '%spx' % layout['sidebarMaxWidth'],
+        '--site-topbar-height': '%spx' % layout['topbarHeight'],
+        '--ui-sheet-max-width': '%spx' % layout['sheetMaxWidth'],
+        '--ui-doc-main-max-width': '%spx' % layout['docMainMaxWidth'],
+        '--ui-toc-width': '%spx' % layout['tocWidth'],
+        '--ui-toc-collapsed-width': '%spx' % layout['tocCollapsedWidth'],
+        '--ui-main-padding-x': '%spx' % spacing['mainPaddingX'],
+        '--ui-main-padding-top': '%spx' % spacing['mainPaddingTop'],
+        '--ui-sheet-min-height-offset': '%spx' % spacing['sheetMinHeightOffset'],
+        '--ui-doc-padding-top': '%spx' % spacing['docPaddingTop'],
+        '--ui-doc-padding-bottom': '%spx' % spacing['docPaddingBottom'],
+        '--ui-doc-padding-inline': '%spx' % spacing['docPaddingInline'],
+        '--ui-doc-column-gap': '%spx' % spacing['docColumnGap'],
+        '--ui-home-hero-padding-top': '%spx' % spacing['homeHeroPaddingTop'],
+        '--ui-home-hero-padding-bottom': '%spx' % spacing['homeHeroPaddingBottom'],
+        '--ui-home-padding-inline': '%spx' % spacing['homePaddingInline'],
+        '--ui-home-section-padding-top': '%spx' % spacing['homeSectionPaddingTop'],
+        '--ui-home-section-padding-bottom': '%spx' % spacing['homeSectionPaddingBottom'],
+    }
+
+
+def site_ui_style_markup(site):
+    variables = site_ui_css_variables(site_ui_config(site))
+    body = ''.join('%s:%s;' % (key, value) for key, value in variables.items())
+    return '<style id="siteUiTokens">:root{%s}</style>' % body
+
+
+def site_ui_script_markup(site):
+    return '<script>window.MD2HTML_UI=%s;</script>' % json.dumps(
+        site_ui_config(site), ensure_ascii=False, separators=(',', ':')
+    )
 
 
 def site_runtime_settings(config):
@@ -2950,7 +3642,7 @@ def build_search_assets(out_dir, items, config):
     return 'search/' + meta_filename
 
 
-def site_style_assets_html(runtime_assets, web_assets, root):
+def site_style_assets_html(runtime_assets, web_assets, root, ui_markup=''):
     if runtime_assets:
         parts = ['    <link rel="stylesheet" href="%s">' % escape_attr(root + runtime_assets['css'])]
     else:
@@ -2958,6 +3650,8 @@ def site_style_assets_html(runtime_assets, web_assets, root):
     extra = site_extra_asset_links(web_assets, root, 'style')
     if extra:
         parts.append(extra)
+    if ui_markup:
+        parts.append('    ' + ui_markup)
     return '\n'.join(parts)
 
 
@@ -3287,6 +3981,7 @@ def build_site_sidebar(site, groups, current_route, page_routes, home_enabled=Tr
         '<span class="site-brand-copy"><strong>%s</strong><small>%s</small></span></a>'
         % (escape_attr(brand_href), escape_html(mark), escape_html(title), escape_html(t('site_home'))),
         '  <div class="site-sidebar-scroll"><nav aria-label="%s">' % escape_attr(t('site_home')),
+        '<div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>',
     ]
     if home_enabled:
         parts.append(
@@ -3512,14 +4207,13 @@ def build_variant_selectors(site, current_route):
         for value, label, href, selected in locale_options:
             items.append(
                 '<button class="site-locale-option" type="button" role="option" aria-selected="%s" '
-                'data-locale="%s" data-href="%s">%s<span>%s</span><b aria-hidden="true">%s</b></button>'
+                'data-locale="%s" data-href="%s">%s<span>%s</span></button>'
                 % (
                     'true' if selected else 'false',
                     escape_attr(value),
                     escape_attr(href),
                     locale_flag_svg(value),
                     escape_html(label),
-                    '&#10003;' if selected else '',
                 )
             )
         locale_html = (
@@ -3606,8 +4300,6 @@ def build_site_topbar(site, breadcrumb, current_route='', variant_selectors=''):
             'aria-expanded="true" aria-label="%s">&#9776;</button>' % escape_attr(t('site_collapse_nav'))
         )
     parts.append('  <div class="site-breadcrumb">%s</div>' % breadcrumb)
-    if variant_selectors:
-        parts.append(variant_selectors)
     if site_component_enabled(site, 'search'):
         parts.append(
             '  <div class="site-search" id="siteSearch"><div class="site-search-input-wrap">'
@@ -3620,6 +4312,8 @@ def build_site_topbar(site, breadcrumb, current_route='', variant_selectors=''):
                 escape_html(t('site_search_shortcut')),
             )
         )
+    if variant_selectors:
+        parts.append(variant_selectors)
     if site_component_enabled(site, 'theme'):
         parts.append(
             '  <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="%s">&#9789;</button>'
@@ -3653,7 +4347,8 @@ def localized_site_js():
 def render_site_template(*, title, description, icon_html, html_lang, theme, root, route,
                          sidebar, breadcrumb, content, footer, raw_source='', body_classes='',
                          styles_html, scripts_html, settings_markup='', runtime_settings=None,
-                         settings_defaults_markup='', variant_selectors='', locale_boot=''):
+                         settings_defaults_markup='', variant_selectors='', locale_boot='',
+                         ui_config_markup=''):
     runtime_settings = runtime_settings or dict(SITE_SETTINGS_DEFAULTS)
     html = SITE_TEMPLATE
     replacements = {
@@ -3663,6 +4358,7 @@ def render_site_template(*, title, description, icon_html, html_lang, theme, roo
         '__DESCRIPTION__': escape_attr(description),
         '__TITLE__': escape_html(title),
         '__ICON__': icon_html.rstrip(),
+        '__UI_CONFIG__': ui_config_markup,
         '__STYLE_ASSETS__': styles_html,
         '__BODY_CLASSES__': escape_attr(body_classes),
         '__SETTINGS_DEFAULTS__': settings_defaults_markup,
@@ -3779,6 +4475,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
             '<div class="site-toc-head"><div class="site-toc-title">%s</div>'
             '<button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" '
             'title="%s" aria-label="%s"><span>&#8250;</span></button></div>'
+            '<div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div>'
             '<div class="site-toc-body">%s</div></aside>'
             % (
                 escape_html(t('site_toc')),
@@ -3806,7 +4503,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
     description = page['description'] or site.get('description') or page['title']
     extra_styles_html = site_extra_asset_links(web_assets, root, 'style')
     extra_scripts_html = site_extra_asset_links(web_assets, root, 'script')
-    styles_html = site_style_assets_html(runtime_assets, web_assets, root)
+    styles_html = site_style_assets_html(runtime_assets, web_assets, root, site_ui_style_markup(site))
     scripts_html = site_script_assets_html(runtime_assets, web_assets, root, search_meta_path)
     search_tag = (
         '<script>window.MD2HTML_SEARCH_META_URL=%s;</script>'
@@ -3838,7 +4535,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
         if not custom_template:
             raise ValueError("layout 'custom' requires templates.page")
         styles = styles_html
-        scripts = site_settings_defaults_markup(site) + '\n' + scripts_html
+        scripts = site_ui_script_markup(site) + '\n' + site_settings_defaults_markup(site) + '\n' + scripts_html
         values = {
             'TITLE': page_title,
             'PAGE_TITLE': page['title'],
@@ -3859,6 +4556,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
             'SETTINGS': settings_markup,
             'SETTINGS_DEFAULTS': site_settings_defaults_markup(site),
             'LOCALE_BOOT': locale_boot,
+            'UI_CONFIG': site_ui_script_markup(site),
             'BREADCRUMB': breadcrumb,
             'CONTENT': page_core,
             'PAGE_BODY': page_core,
@@ -3890,6 +4588,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
             settings_defaults_markup=site_settings_defaults_markup(site),
             variant_selectors=variant_selectors if site_component_enabled(site, 'topbar') else '',
             locale_boot=locale_boot,
+            ui_config_markup=site_ui_script_markup(site),
         )
     write_file(output_file, final_html)
 
@@ -4111,7 +4810,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
     output_file = site_route_output(out_dir, home_route)
     extra_styles_html = site_extra_asset_links(web_assets, root, 'style')
     extra_scripts_html = site_extra_asset_links(web_assets, root, 'script')
-    styles_html = site_style_assets_html(runtime_assets, web_assets, root)
+    styles_html = site_style_assets_html(runtime_assets, web_assets, root, site_ui_style_markup(site))
     scripts_html = site_script_assets_html(runtime_assets, web_assets, root, search_meta_path)
     search_tag = (
         '<script>window.MD2HTML_SEARCH_META_URL=%s;</script>'
@@ -4143,7 +4842,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
         if not custom_template:
             raise ValueError("layout 'custom' requires templates.home")
         styles = styles_html
-        scripts = site_settings_defaults_markup(site) + '\n' + scripts_html
+        scripts = site_ui_script_markup(site) + '\n' + site_settings_defaults_markup(site) + '\n' + scripts_html
         values = {
             'TITLE': title,
             'PAGE_TITLE': title,
@@ -4164,6 +4863,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
             'SETTINGS': settings_markup,
             'SETTINGS_DEFAULTS': site_settings_defaults_markup(site),
             'LOCALE_BOOT': locale_boot,
+            'UI_CONFIG': site_ui_script_markup(site),
             'BREADCRUMB': breadcrumb,
             'CONTENT': sections,
             'HOME_CONTENT': sections,
@@ -4192,6 +4892,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
             settings_defaults_markup=site_settings_defaults_markup(site),
             variant_selectors=variant_selectors if site_component_enabled(site, 'topbar') else '',
             locale_boot=locale_boot,
+            ui_config_markup=site_ui_script_markup(site),
         )
     write_file(output_file, html)
     homepage_item = {

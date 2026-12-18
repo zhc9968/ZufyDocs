@@ -6,6 +6,8 @@
 
 `title`, `description`, and `version` provide identity. `build` controls output and validation. `settings` provides browser-side defaults. `markdown` configures Python-Markdown. `components` selects parts of the built-in `docs` preset. `assets`, `styles`, and `scripts` publish resources. `home`, `nav` / `pages`, and `variants` define content and routes.
 
+`ui.layout` controls sidebar default/min/max width, top-bar height, sheet and document max widths, page-outline width, and collapsed rail width. `ui.spacing` controls main-area padding, document top/bottom/inline padding, column gap, and home Hero/section spacing. Values become CSS custom properties and sidebar resizing reads the same layout config. Control row heights, indicators, radii, colors, and motion timings remain fixed UI language rather than layout constants.
+
 ## Placeholder variables
 
 Any config string may contain `{{KEY}}`. Values come from `build.variables` and `--var`. Replacement happens before path and source resolution; Markdown is processed with the same values.

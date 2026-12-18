@@ -12,6 +12,7 @@
 | `build` | object | 构建、搜索、检查与清理 |
 | `settings` | object | 浏览器端设置默认值 |
 | `markdown` | object | Python-Markdown 扩展 |
+| `ui` | object | 页面布局、边距和栏宽 |
 | `components` | object | `docs` 预设的组件开关 |
 | `assets` | array | 静态资源复制映射 |
 | `styles` / `scripts` | array | 调用者 CSS / JS |
@@ -52,6 +53,12 @@
 ## 网站图标
 
 `icon` 接受本地文件或 URL。本地文件会复制到输出的 `assets/`，每个页面再按自身目录深度写入正确的相对 `<link rel="icon">`。命令行 `--icon PATH` 可覆盖配置值；SVG、PNG 和 ICO 均可使用。
+
+## 页面布局 `ui`
+
+`ui.layout` 设置侧栏默认/最小/最大宽度、顶栏高度、画布最大宽度、正文最大宽度、页内目录宽度和折叠宽度。`ui.spacing` 设置主区域内边距、文档区上/下/两侧间距、两栏间距以及首页 Hero/分组区外边距。这些值由生成器写入 CSS 自定义属性，浏览器拖动侧栏时也读取同一个配置。
+
+列表行高、指示器、控件圆角、按钮尺寸、颜色和动画时长属于 ZufyUI 视觉语言，保留在生成器内置样式中，不作为页面布局配置暴露。
 
 ## 最小站点
 

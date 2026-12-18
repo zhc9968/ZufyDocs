@@ -347,6 +347,10 @@ class SiteBuilderTests(unittest.TestCase):
                 "configs": {},
             }
             config["settings"] = {"reading_aid": False, "code_wrap": False, "motion": True}
+            config["ui"] = {
+                "layout": {"topbarHeight": 60, "tocWidth": 204, "docMainMaxWidth": 860},
+                "spacing": {"mainPaddingX": 12, "docPaddingInline": 40, "docColumnGap": 32},
+            }
             config["icon"] = "assets/demo.svg"
             config["nav"][0]["items"][0]["children"] = [{
                 "title": "进阶",
@@ -366,6 +370,11 @@ class SiteBuilderTests(unittest.TestCase):
                 html = f.read()
             soup = BeautifulSoup(html, "html.parser")
             self.assertIn('data-site-setting="readingAid"', html)
+            self.assertIn("id=\"siteUiTokens\"", html)
+            self.assertIn("--ui-toc-width:204px", html)
+            self.assertIn("--ui-main-padding-x:12px", html)
+            self.assertIn("--ui-doc-padding-inline:40px", html)
+            self.assertIn("window.MD2HTML_UI=", html)
             self.assertNotIn("site-show-reading-aid", soup.body.get("class", []))
             self.assertIsNotNone(soup.select_one(".footnote"))
             self.assertIsNotNone(soup.select_one("dl"))
