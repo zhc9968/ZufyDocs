@@ -3,7 +3,7 @@
   "description": "单文件 Markdown 转 HTML 与多页静态文档站生成器。",
   "version": "v2.0",
   "icon": "icon.svg",
-  "repo_url": "https://github.com/zhc9968/zufydocs",
+  "repo_url": "https://github.com/zhc9968/ZufyDocs",
   "repo_label": "GitHub 仓库",
   "layout": "docs",
   "theme": "light",
@@ -88,11 +88,11 @@
     "links": [
       {
         "label": "GitHub",
-        "href": "https://github.com/zhc9968/zufydocs"
+        "href": "https://github.com/zhc9968/ZufyDocs"
       },
       {
         "label": "Gitee",
-        "href": "https://gitee.com/zhc9968/zufydocs"
+        "href": "https://gitee.com/zhc9968/ZufyDocs"
       }
     ]
   },
@@ -243,11 +243,11 @@
         "links": [
           {
             "label": "GitHub",
-            "href": "https://github.com/zhc9968/zufydocs"
+            "href": "https://github.com/zhc9968/ZufyDocs"
           },
           {
             "label": "Gitee",
-            "href": "https://gitee.com/zhc9968/zufydocs"
+            "href": "https://gitee.com/zhc9968/ZufyDocs"
           }
         ]
       },

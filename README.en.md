@@ -6,11 +6,11 @@
 
 Turn a `.md` file into a set of beautiful, interactive, cross-linked HTML docs: an auto-generated sidebar outline, light/dark theme switching, one-click code copy, **multi-page chapter splitting**, and automatic rewriting of `.md` links to `.html`.
 
-**Online documentation (recommended):** <https://zhc9968.github.io/zufydocs/en/>
+**Online documentation (recommended):** <https://zhc9968.github.io/ZufyDocs/en/>
 
-- API and configuration reference: [English](docs/API.en.md) · [简体中文](docs/API.md) (online: <https://zhc9968.github.io/zufydocs/en/api/>)
+- API and configuration reference: [English](docs/API.en.md) · [简体中文](docs/API.md) (online: <https://zhc9968.github.io/ZufyDocs/en/api/>)
 
-- Repository: GitHub <https://github.com/zhc9968/zufydocs> · Gitee <https://gitee.com/zhc9968/zufydocs>
+- Repository: GitHub <https://github.com/zhc9968/ZufyDocs> · Gitee <https://gitee.com/zhc9968/ZufyDocs>
 - License: MIT
 
 ## Features
