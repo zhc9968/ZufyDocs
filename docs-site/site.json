@@ -1,0 +1,175 @@
+{
+  "title": "md2html",
+  "description": "单文件 Markdown 转 HTML 与多页静态文档站生成器。",
+  "version": "v2.0",
+  "repo_url": "https://github.com/zhc9968/md2html",
+  "repo_label": "GitHub 仓库",
+  "layout": "docs",
+  "theme": "light",
+  "build": {
+    "theme": "light",
+    "lang": "zh",
+    "toc_depth": 3,
+    "strict": true,
+    "clean": true,
+    "shared_runtime": true,
+    "search": {
+      "shard_size": 20,
+      "prefix": true,
+      "weights": {
+        "title": 10,
+        "page": 4,
+        "group": 2,
+        "description": 2,
+        "text": 1,
+        "prefix": 4
+      }
+    }
+  },
+  "settings": {
+    "reading_aid": false,
+    "code_wrap": false,
+    "motion": true
+  },
+  "markdown": {
+    "extensions": ["footnotes", "def_list", "attr_list"]
+  },
+  "assets": [
+    { "source": "../LICENSE", "dest": "LICENSE" }
+  ],
+  "home": {
+    "eyebrow": "MARKDOWN / STATIC SITE / PYTHON",
+    "title": "写 Markdown，\n交付文档站。",
+    "description": "保留蓝色视觉语言，同时把单文件转换、章节拆分、内容配置、搜索和静态站点构建放进一个工具。",
+    "primary_label": "查看命令行与 API",
+    "primary_href": "api/",
+    "secondary_label": "阅读完整说明",
+    "secondary_href": "guide/overview/",
+    "sample": {
+      "title": "build_site.py",
+      "language": "python",
+      "source": "hello.py",
+      "note": "一个命令生成完整静态站。",
+      "link": {
+        "label": "配置参考",
+        "href": "api/"
+      }
+    },
+    "paths_title": "按任务开始",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/zhc9968/md2html"
+      },
+      {
+        "label": "Gitee",
+        "href": "https://gitee.com/zhc9968/md2html"
+      }
+    ]
+  },
+  "nav": [
+    {
+      "title": "开始使用",
+      "description": "功能、安装、命令和转换规则。",
+      "items": [
+        {
+          "title": "完整说明",
+          "description": "从单文件转换到可组合的多页文档站。",
+          "source": "../README.md",
+          "route": "guide/overview/"
+        }
+      ]
+    },
+    {
+      "title": "参考",
+      "description": "CLI、Python 入口与 JSON 配置模型。",
+      "items": [
+        {
+          "title": "API 与配置参考",
+          "description": "站点清单、构建配置、Markdown、模板和输出契约。",
+          "source": "../docs/API.md",
+          "route": "api/"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "zh",
+      "label": "简体中文",
+      "locale": "zh",
+      "locale_label": "简体中文",
+      "prefix": "",
+      "lang": "zh-CN",
+      "ui_lang": "zh"
+    },
+    {
+      "id": "en",
+      "label": "English",
+      "locale": "en",
+      "locale_label": "English",
+      "prefix": "en/",
+      "lang": "en",
+      "ui_lang": "en",
+      "title": "md2html",
+      "description": "A single-file Markdown-to-HTML converter and composable static documentation-site generator.",
+      "repo_label": "GitHub repository",
+      "home": {
+        "eyebrow": "MARKDOWN / STATIC SITE / PYTHON",
+        "title": "Write Markdown.\nShip documentation.",
+        "description": "Keep the familiar blue visual language while combining single-file conversion, chapter splitting, configuration, search, and static-site generation in one tool.",
+        "primary_label": "CLI and API reference",
+        "primary_href": "api/",
+        "secondary_label": "Read the full guide",
+        "secondary_href": "guide/overview/",
+        "sample": {
+          "title": "build_site.py",
+          "language": "python",
+          "source": "hello.py",
+          "note": "Build a complete static site with one command.",
+          "link": {
+            "label": "Configuration reference",
+            "href": "api/"
+          }
+        },
+        "paths_title": "Start by task",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/zhc9968/md2html"
+          },
+          {
+            "label": "Gitee",
+            "href": "https://gitee.com/zhc9968/md2html"
+          }
+        ]
+      },
+      "nav": [
+        {
+          "title": "Getting started",
+          "description": "Features, installation, commands, and conversion rules.",
+          "items": [
+            {
+              "title": "Full guide",
+              "description": "From single-file conversion to composable multi-page docs.",
+              "source": "../README.en.md",
+              "route": "guide/overview/"
+            }
+          ]
+        },
+        {
+          "title": "Reference",
+          "description": "CLI, Python entry points, and the JSON configuration model.",
+          "items": [
+            {
+              "title": "API and configuration",
+              "description": "Manifest, build settings, Markdown, templates, and output contracts.",
+              "source": "../docs/API.en.md",
+              "route": "api/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

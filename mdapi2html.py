@@ -6,6 +6,10 @@ import glob
 import shutil
 import argparse
 import json
+import copy
+import posixpath
+import urllib.parse
+import hashlib
 from markdown import Markdown
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
@@ -55,6 +59,44 @@ I18N = {
         'search_failed': '搜索索引加载失败',
         'raw_md': '查看完整 Markdown',
         'raw_md_desc': '打开本文档的完整源文件',
+        'site_home': '文档首页',
+        'site_search': '搜索文档',
+        'site_search_hint': '输入关键字，搜索全部页面',
+        'site_search_shortcut': 'Ctrl K',
+        'site_copy_markdown': '复制 Markdown',
+        'site_download_markdown': '下载 Markdown',
+        'site_previous': '上一篇',
+        'site_next': '下一篇',
+        'site_toc': '本页目录',
+        'site_open_nav': '打开导航',
+        'site_close_nav': '关闭导航',
+        'site_collapse_nav': '收起侧边栏',
+        'site_expand_nav': '展开侧边栏',
+        'site_resize_nav': '调整侧边栏宽度',
+        'site_repo': '项目仓库',
+        'site_pages': '篇文档',
+        'site_start': '开始阅读',
+        'site_browse': '按主题浏览',
+        'site_sections': '从概念到实现',
+        'site_built': '由 md2html 生成',
+        'site_error': '站点构建失败: {e}',
+        'site_done': '站点构建完成: {n} 个页面 -> {out}',
+        'site_no_pages': '站点配置中没有任何文档页面',
+        'site_settings': '站点设置',
+        'site_open_settings': '打开站点设置',
+        'site_close_settings': '关闭站点设置',
+        'site_setting_reading': '显示阅读辅助',
+        'site_setting_reading_desc': '在每页顶部提供原始 Markdown 阅读入口',
+        'site_setting_wrap': '自动换行代码',
+        'site_setting_wrap_desc': '长代码在正文宽度内换行，不横向滚动',
+        'site_setting_motion': '启用界面动画',
+        'site_setting_motion_desc': '关闭后减少侧栏、卡片和滚动动画',
+        'site_setting_reset': '恢复默认设置',
+        'site_setting_saved': '设置会保存在当前浏览器',
+        'site_validate_failed': '发现 {n} 个本地链接或资源问题',
+        'site_clean_removed': '已清理 {n} 个过期的生成文件',
+        'site_variant_locale': '语言',
+        'site_variant_version': '版本',
     },
     'en': {
         'html_lang': 'en',
@@ -93,10 +135,49 @@ I18N = {
         'search_failed': 'Failed to load the search index',
         'raw_md': 'View full Markdown',
         'raw_md_desc': 'Open the complete source file',
+        'site_home': 'Documentation',
+        'site_search': 'Search docs',
+        'site_search_hint': 'Type to search every page',
+        'site_search_shortcut': 'Ctrl K',
+        'site_copy_markdown': 'Copy Markdown',
+        'site_download_markdown': 'Download Markdown',
+        'site_previous': 'Previous',
+        'site_next': 'Next',
+        'site_toc': 'On this page',
+        'site_open_nav': 'Open navigation',
+        'site_close_nav': 'Close navigation',
+        'site_collapse_nav': 'Collapse sidebar',
+        'site_expand_nav': 'Expand sidebar',
+        'site_resize_nav': 'Resize sidebar',
+        'site_repo': 'Repository',
+        'site_pages': 'pages',
+        'site_start': 'Start reading',
+        'site_browse': 'Browse by topic',
+        'site_sections': 'From concepts to implementation',
+        'site_built': 'Generated with md2html',
+        'site_error': 'Site build failed: {e}',
+        'site_done': 'Site generated: {n} page(s) -> {out}',
+        'site_no_pages': 'The site configuration contains no documentation pages',
+        'site_settings': 'Site settings',
+        'site_open_settings': 'Open site settings',
+        'site_close_settings': 'Close site settings',
+        'site_setting_reading': 'Show reading aid',
+        'site_setting_reading_desc': 'Adds the raw Markdown reading entry to each page',
+        'site_setting_wrap': 'Wrap code lines',
+        'site_setting_wrap_desc': 'Wrap long code lines instead of scrolling horizontally',
+        'site_setting_motion': 'Enable interface motion',
+        'site_setting_motion_desc': 'Turns off sidebar, card, and smooth-scroll transitions',
+        'site_setting_reset': 'Restore defaults',
+        'site_setting_saved': 'Settings are saved in this browser',
+        'site_validate_failed': 'Found {n} local link or asset issue(s)',
+        'site_clean_removed': 'Removed {n} stale generated file(s)',
+        'site_variant_locale': 'Language',
+        'site_variant_version': 'Version',
     },
 }
 
 LANG = 'zh'
+GENERATED_TRACKER = None
 
 
 def set_lang(lang):
@@ -119,6 +200,10 @@ def generate_id():
 
 def escape_html(text):
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def escape_attr(text):
+    return escape_html(str(text)).replace('"', '&quot;').replace("'", '&#39;')
 
 
 def highlight_code(code, lang):
@@ -149,11 +234,14 @@ def generate_code_html(lang, highlighted_code, raw_code):
 # ============================================================
 #  自定义区块（green / orange / red / list / ul / item）
 # ============================================================
-def process_custom_blocks(md_content):
+def process_custom_blocks(md_content, extensions=None, extension_configs=None):
+    markdown_extensions = list(extensions or ['tables'])
+    markdown_configs = dict(extension_configs or {})
+
     def process_block(block_type, content):
         content = process_all_blocks(content)
         content, code_blocks = extract_code_blocks(content)
-        md = Markdown(extensions=['tables'])
+        md = Markdown(extensions=markdown_extensions, extension_configs=markdown_configs)
         html_content = md.convert(content)
         html_content = replace_code_blocks(html_content, code_blocks)
 
@@ -212,7 +300,10 @@ def process_custom_blocks(md_content):
     return process_all_blocks(md_content)
 
 
-def process_markdown(md_content):
+def process_markdown(md_content, extensions=None, extension_configs=None):
+    markdown_extensions = list(extensions or ['tables'])
+    markdown_configs = dict(extension_configs or {})
+
     def handle_code_block(match):
         lang = match.group(1) or 'text'
         code = match.group(2)
@@ -221,15 +312,15 @@ def process_markdown(md_content):
         return code_html
 
     md_content = re.sub(r'```([\w+-]*)\n([\s\S]*?)\n```', handle_code_block, md_content)
-    md_content = process_custom_blocks(md_content)
-    md = Markdown(extensions=['tables'])
+    md_content = process_custom_blocks(md_content, markdown_extensions, markdown_configs)
+    md = Markdown(extensions=markdown_extensions, extension_configs=markdown_configs)
     return md.convert(md_content)
 
 
 # ============================================================
 #  章节解析
 # ============================================================
-CHAPTER_RE = re.compile(r'^###chapter:\s*(.+?)\s*(?:\|\s*(.*?))?\s*$')
+CHAPTER_RE = re.compile(r'^###chapter:\s*(.+?)\s*$')
 
 
 def parse_chapters(md):
@@ -247,17 +338,24 @@ def parse_chapters(md):
             continue
         m = CHAPTER_RE.match(s)
         if m:
-            marks.append((idx, m.group(1).strip(), (m.group(2) or '').strip()))
+            parts = [part.strip() for part in m.group(1).split('|')]
+            marks.append((
+                idx,
+                parts[0] if parts else '',
+                parts[1] if len(parts) > 1 else '',
+                parts[2] if len(parts) > 2 else '',
+            ))
     if not marks:
         return md, []
     preamble = '\n'.join(lines[:marks[0][0]])
     chapters = []
-    for i, (idx, title, desc) in enumerate(marks):
+    for i, (idx, title, desc, slug) in enumerate(marks):
         start = idx + 1
         end = marks[i + 1][0] if i + 1 < len(marks) else len(lines)
         chapters.append({
             'title': title,
             'desc': desc,
+            'slug': slug,
             'content': '\n'.join(lines[start:end]).strip('\n'),
         })
     return preamble, chapters
@@ -562,7 +660,7 @@ th { background-color: var(--primary-color); color: white; }
 ul { padding-left: 20px; }
 li { margin: 5px 0; }
 pre { line-height: 125%; }
-.highlight { background: #f8f8f8; }
+.highlight { background: var(--code-bg); }
 .highlight .hll { background-color: #ffffcc }
 .highlight .c, .highlight .ch, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs { color: #3D7B7B; font-style: italic }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .nb, .highlight .bp { color: #008000; font-weight: bold }
@@ -571,6 +669,46 @@ pre { line-height: 125%; }
 .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il { color: #666 }
 .highlight .nc, .highlight .nn, .highlight .nf, .highlight .fm { color: #0000FF }
 .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm { color: #19177C }
+html[data-theme="dark"] .highlight .c,
+html[data-theme="dark"] .highlight .ch,
+html[data-theme="dark"] .highlight .cm,
+html[data-theme="dark"] .highlight .cpf,
+html[data-theme="dark"] .highlight .c1,
+html[data-theme="dark"] .highlight .cs { color: #8fb8b5; }
+html[data-theme="dark"] .highlight .k,
+html[data-theme="dark"] .highlight .kc,
+html[data-theme="dark"] .highlight .kd,
+html[data-theme="dark"] .highlight .kn,
+html[data-theme="dark"] .highlight .kr,
+html[data-theme="dark"] .highlight .nb,
+html[data-theme="dark"] .highlight .bp { color: #80d6a8; }
+html[data-theme="dark"] .highlight .s,
+html[data-theme="dark"] .highlight .sa,
+html[data-theme="dark"] .highlight .sb,
+html[data-theme="dark"] .highlight .sc,
+html[data-theme="dark"] .highlight .dl,
+html[data-theme="dark"] .highlight .sd,
+html[data-theme="dark"] .highlight .s2,
+html[data-theme="dark"] .highlight .sh,
+html[data-theme="dark"] .highlight .sx,
+html[data-theme="dark"] .highlight .s1,
+html[data-theme="dark"] .highlight .sr { color: #ff9f8f; }
+html[data-theme="dark"] .highlight .m,
+html[data-theme="dark"] .highlight .mb,
+html[data-theme="dark"] .highlight .mf,
+html[data-theme="dark"] .highlight .mh,
+html[data-theme="dark"] .highlight .mi,
+html[data-theme="dark"] .highlight .mo,
+html[data-theme="dark"] .highlight .il { color: #dfcf8a; }
+html[data-theme="dark"] .highlight .nc,
+html[data-theme="dark"] .highlight .nn,
+html[data-theme="dark"] .highlight .nf,
+html[data-theme="dark"] .highlight .fm { color: #89c8ff; }
+html[data-theme="dark"] .highlight .nv,
+html[data-theme="dark"] .highlight .vc,
+html[data-theme="dark"] .highlight .vg,
+html[data-theme="dark"] .highlight .vi,
+html[data-theme="dark"] .highlight .vm { color: #b9b6ff; }
 
 /* ---------- 顶部统一搜索 ---------- */
 .doc-search { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 210; width: min(520px, calc(100vw - 180px)); }
@@ -832,6 +970,1206 @@ function animateFeature(item) { item.style.transform = 'translateY(-5px) scale(1
 function resetFeature(item) { item.style.transform = ''; item.style.boxShadow = ''; item.style.zIndex = ''; }
 '''
 
+# ============================================================
+#  多页文档站：布局、主题与交互
+# ============================================================
+SITE_CSS = r'''
+html {
+    --site-sidebar-width: 268px;
+    --site-topbar-height: 64px;
+    --site-sheet-bg: #ffffff;
+    --site-soft-bg: #f3f7fa;
+    --site-soft-blue: #eaf4fb;
+    --site-soft-blue-strong: #d9edf9;
+    --site-shadow: 0 10px 32px rgba(31, 74, 105, 0.08);
+    scroll-padding-top: 92px;
+}
+html[data-theme="dark"] {
+    --site-sheet-bg: #22303c;
+    --site-soft-bg: #263745;
+    --site-soft-blue: rgba(93, 173, 226, 0.14);
+    --site-soft-blue-strong: rgba(93, 173, 226, 0.24);
+    --site-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+}
+body.site-body {
+    min-height: 100vh;
+    background: var(--bg-color);
+    overflow-x: hidden;
+}
+.site-app { min-height: 100vh; }
+.site-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 320;
+    width: var(--site-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    transition: transform .24s ease, opacity .2s ease;
+}
+html[data-site-sidebar="collapsed"] .site-sidebar {
+    transform: translateX(-102%);
+    opacity: 0;
+    pointer-events: none;
+}
+.site-brand {
+    flex: 0 0 auto;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-color);
+}
+.site-brand:hover { text-decoration: none; color: var(--text-color); }
+.site-brand-mark {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(145deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 5px 14px rgba(52, 152, 219, 0.28);
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+.site-brand-copy { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.site-brand-copy strong { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-brand-copy small { color: var(--muted-color); margin-top: 3px; font-size: .72rem; letter-spacing: .04em; }
+.site-sidebar-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 12px 24px;
+    scrollbar-width: thin;
+}
+.site-nav-home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+.site-nav-home:hover { color: var(--primary-color); background: var(--site-soft-blue); text-decoration: none; }
+.site-nav-home[aria-current="page"] { color: var(--primary-color); background: var(--site-soft-blue); border-color: rgba(52, 152, 219, .16); }
+.site-nav-group { margin: 0 0 22px; }
+.site-nav-group h2 {
+    margin: 0 0 8px;
+    padding: 0 12px;
+    color: var(--text-color);
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.site-nav-link {
+    display: block;
+    padding: 7px 12px;
+    margin: 2px 0;
+    border-left: 2px solid transparent;
+    border-radius: 7px;
+    color: var(--muted-color);
+    font-size: .86rem;
+    line-height: 1.45;
+    text-decoration: none;
+    word-break: break-word;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.site-nav-link:hover { color: var(--primary-color); background: var(--toc-active-bg); text-decoration: none; }
+.site-nav-link[aria-current="page"] {
+    color: var(--primary-color);
+    background: var(--site-soft-blue);
+    border-left-color: var(--primary-color);
+    font-weight: 650;
+}
+.site-nav-section-label {
+    padding: 9px 12px 3px;
+    color: var(--text-color);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+.site-nav-children { margin: 0 0 8px 12px; padding-left: 10px; border-left: 1px solid var(--border-color); }
+.site-nav-children .site-nav-link { padding: 6px 10px; font-size: .81rem; }
+.site-sidebar-footer { flex: 0 0 auto; padding: 12px 14px 16px; border-top: 1px solid var(--border-color); }
+.site-repo-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    color: var(--muted-color);
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: .84rem;
+}
+.site-repo-link:hover { color: var(--primary-color); background: var(--toc-active-bg); text-decoration: none; }
+.site-resize-handle {
+    position: absolute;
+    top: 76px;
+    right: -4px;
+    bottom: 16px;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+}
+.site-resize-handle::after {
+    content: "";
+    position: absolute;
+    top: 45%;
+    right: 3px;
+    width: 2px;
+    height: 44px;
+    border-radius: 99px;
+    background: transparent;
+    transition: background .18s ease;
+}
+.site-resize-handle:hover::after,
+.site-resize-handle:focus-visible::after { background: var(--primary-color); }
+.site-workspace {
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--site-sidebar-width);
+    transition: margin-left .24s ease;
+}
+html[data-site-sidebar="collapsed"] .site-workspace { margin-left: 0; }
+body.site-no-sidebar .site-workspace { margin-left: 0 !important; }
+body.site-no-sidebar #siteNavToggle { display: none; }
+body.site-no-topbar .site-topbar { display: none; }
+body.site-no-search .site-search { display: none; }
+body.site-no-theme .site-theme-button { display: none; }
+body.site-no-footer .site-footer { display: none; }
+body.site-no-backtop #siteBackTop { display: none; }
+.site-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 260;
+    min-height: var(--site-topbar-height);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    background: rgba(249, 249, 249, .93);
+    border-bottom: 1px solid rgba(221, 221, 221, .75);
+    backdrop-filter: blur(12px);
+}
+html[data-theme="dark"] .site-topbar {
+    background: rgba(27, 38, 49, .93);
+    border-bottom-color: rgba(74, 90, 104, .75);
+}
+.site-icon-button {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted-color);
+    cursor: pointer;
+    font-size: 1.05rem;
+}
+.site-icon-button:hover { color: var(--primary-color); background: var(--site-soft-blue); border-color: rgba(52, 152, 219, .14); }
+.site-breadcrumb {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-color);
+    font-size: .86rem;
+    white-space: nowrap;
+}
+.site-breadcrumb a { color: var(--text-color); text-decoration: none; font-weight: 600; }
+.site-breadcrumb a:hover { color: var(--primary-color); }
+.site-breadcrumb .site-current { overflow: hidden; text-overflow: ellipsis; }
+.site-breadcrumb .site-sep { opacity: .45; }
+.site-version {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--muted-color);
+    background: var(--panel-bg);
+    font-size: .72rem;
+}
+.site-variant-selectors { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.site-variant-control { display: inline-flex; align-items: center; gap: 5px; color: var(--muted-color); font-size: .72rem; }
+.site-variant-control select {
+    height: 34px;
+    max-width: 132px;
+    padding: 0 24px 0 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    background: var(--panel-bg);
+    font: inherit;
+    font-size: .8rem;
+}
+.site-search { position: relative; width: min(440px, 42vw); margin-left: auto; }
+.site-search-input-wrap { position: relative; }
+.site-search-input-wrap::before {
+    content: "⌕";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-53%);
+    color: var(--muted-color);
+    font-size: 1.15rem;
+    pointer-events: none;
+}
+.site-search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 62px 0 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    background: var(--panel-bg);
+    outline: none;
+    font-size: .88rem;
+}
+.site-search input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(52, 152, 219, .13); }
+.site-search kbd {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 1px 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--muted-color);
+    background: var(--site-soft-bg);
+    font: .68rem/1.6 'Segoe UI', sans-serif;
+    pointer-events: none;
+}
+.site-search-results {
+    display: none;
+    position: absolute;
+    top: 46px;
+    left: 0;
+    right: 0;
+    z-index: 360;
+    max-height: min(68vh, 560px);
+    overflow: auto;
+    padding: 7px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+}
+.site-search-results.open { display: block; }
+.site-search-summary { padding: 7px 10px 9px; color: var(--muted-color); font-size: .75rem; }
+.site-search-result {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 7px;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+.site-search-result:hover,
+.site-search-result.active { background: var(--toc-active-bg); border-color: rgba(52, 152, 219, .12); text-decoration: none; }
+.site-search-result strong { display: block; color: var(--primary-color); font-size: .89rem; }
+.site-search-result small { display: block; color: var(--muted-color); font-size: .72rem; margin: 1px 0 3px; }
+.site-search-result span { display: -webkit-box; overflow: hidden; color: var(--muted-color); font-size: .78rem; line-height: 1.45; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.site-search-empty { padding: 18px 12px; color: var(--muted-color); text-align: center; font-size: .84rem; }
+.site-theme-button { margin-left: 2px; }
+.site-settings { position: relative; flex: 0 0 auto; }
+.site-settings-panel {
+    position: absolute;
+    top: 46px;
+    right: 0;
+    z-index: 370;
+    width: min(330px, calc(100vw - 24px));
+    padding: 14px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+}
+.site-settings-panel[hidden] { display: none; }
+.site-settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.site-settings-head strong { color: var(--text-color); font-size: .94rem; }
+.site-settings-close {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 7px;
+    color: var(--muted-color);
+    background: transparent;
+    cursor: pointer;
+}
+.site-settings-close:hover { color: var(--primary-color); background: var(--toc-active-bg); }
+.site-setting-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 2px;
+    border-top: 1px solid var(--border-color);
+    cursor: pointer;
+}
+.site-setting-copy { min-width: 0; }
+.site-setting-copy strong { display: block; color: var(--text-color); font-size: .86rem; }
+.site-setting-copy small { display: block; margin-top: 2px; color: var(--muted-color); font-size: .73rem; line-height: 1.5; }
+.site-setting-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--primary-color);
+    flex: 0 0 auto;
+}
+.site-settings-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border-color); }
+.site-settings-note { color: var(--muted-color); font-size: .7rem; }
+.site-settings-reset { border: 0; background: none; color: var(--primary-color); cursor: pointer; font: inherit; font-size: .74rem; padding: 3px 0; white-space: nowrap; }
+.site-settings-reset:hover { text-decoration: underline; }
+.site-mobile-overlay { display: none; }
+.site-main {
+    padding: 14px 18px 0;
+}
+.site-sheet {
+    width: min(1480px, 100%);
+    min-height: calc(100vh - 98px);
+    margin: 0 auto;
+    background: var(--site-sheet-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: var(--site-shadow);
+    overflow: clip;
+}
+.site-doc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: clamp(34px, 5vw, 70px);
+    align-items: start;
+    padding: 50px clamp(30px, 5vw, 76px) 68px;
+}
+.site-doc-layout.no-toc { grid-template-columns: minmax(0, 1fr); }
+.site-doc-layout.no-toc .site-doc-main { max-width: 980px; }
+.site-doc-main { min-width: 0; max-width: 900px; }
+.site-doc-header { padding-bottom: 26px; border-bottom: 1px solid var(--border-color); }
+.site-doc-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--muted-color);
+    font-size: .76rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.site-doc-kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary-color); }
+.site-doc-header h1 {
+    margin: 0 0 12px;
+    padding: 0;
+    border: none;
+    color: var(--primary-color);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.18;
+    letter-spacing: -.025em;
+}
+.site-doc-lead { max-width: 760px; margin: 0 0 20px; color: var(--muted-color); font-size: 1rem; text-align: left; }
+.site-page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--primary-color);
+    background: var(--panel-bg);
+    cursor: pointer;
+    text-decoration: none;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.site-action:hover { border-color: var(--primary-color); background: var(--site-soft-blue); text-decoration: none; }
+.site-prose { padding-top: 12px; }
+.site-prose > h1:first-child { display: none; }
+.site-prose h2 { margin-top: 1.55em; }
+.site-prose h3 { margin-top: 1.35em; }
+.site-prose p { text-align: left; }
+.site-prose li { margin: 7px 0; }
+.site-prose a { color: var(--primary-color); }
+.site-prose .code-container { border: 1px solid var(--border-color); box-shadow: 0 3px 12px rgba(0, 0, 0, .07); }
+.site-prose .reading-aid { margin-top: 0; }
+.site-toc {
+    position: sticky;
+    top: 92px;
+    max-height: calc(100vh - 118px);
+    overflow-y: auto;
+    padding: 4px 2px 14px;
+    font-size: .82rem;
+    scrollbar-width: thin;
+}
+.site-toc-title {
+    margin: 0 0 10px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.site-toc .toc-list a { padding: 5px 8px; border-radius: 6px; border-left: 2px solid transparent; }
+.site-toc .toc-list a.active { border-left-color: var(--primary-color); }
+.site-toc .toc-sublist { margin-left: 4px; padding-left: 8px; }
+.site-page-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 56px 0 8px;
+}
+.site-page-nav a {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    background: var(--panel-bg);
+}
+.site-page-nav a:hover { border-color: var(--primary-color); box-shadow: var(--hover-shadow); transform: translateY(-2px); text-decoration: none; }
+.site-page-nav .next { text-align: right; }
+.site-page-nav small { display: block; color: var(--muted-color); font-size: .72rem; }
+.site-page-nav strong { display: block; margin-top: 3px; color: var(--primary-color); font-size: .94rem; }
+.site-page-nav .next-only { grid-column: 2; }
+.site-footer {
+    width: min(1480px, 100%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 8px 16px;
+    color: var(--muted-color);
+    font-size: .74rem;
+}
+.site-raw-source { display: none; }
+body.site-body .reading-aid { display: none; }
+body.site-body.site-show-reading-aid .reading-aid { display: block; }
+body.site-code-wrap .highlight,
+body.site-code-wrap .highlight pre,
+body.site-code-wrap .site-prose pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: hidden;
+}
+html[data-site-motion="off"] { scroll-behavior: auto; }
+html[data-site-motion="off"] .site-sidebar,
+html[data-site-motion="off"] .site-workspace,
+html[data-site-motion="off"] .site-back-top,
+html[data-site-motion="off"] .site-path-card,
+html[data-site-motion="off"] .site-mobile-overlay { transition: none !important; }
+.site-back-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 240;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    color: #fff;
+    background: var(--primary-color);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .22);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.site-back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ---------- 站点首页 ---------- */
+.site-home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+    gap: clamp(38px, 6vw, 84px);
+    align-items: center;
+    padding: clamp(46px, 7vw, 84px) clamp(30px, 6vw, 86px) 54px;
+}
+.site-home-hero.no-sample { grid-template-columns: minmax(0, 1fr); }
+.site-home-hero.no-sample .site-home-copy { max-width: 920px; }
+.site-home-markdown { max-width: 980px; padding: clamp(34px, 6vw, 68px) clamp(28px, 7vw, 88px); }
+.site-home-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: var(--muted-color);
+    font-size: .78rem;
+    font-weight: 650;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+.site-home-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary-color); box-shadow: 0 0 0 4px var(--site-soft-blue); }
+.site-home-hero h1 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: var(--primary-color);
+    font-size: clamp(2.55rem, 5vw, 5rem);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+.site-home-description {
+    max-width: 620px;
+    margin: 24px 0 28px;
+    color: var(--muted-color);
+    font-size: clamp(1rem, 1.5vw, 1.13rem);
+    line-height: 1.8;
+    text-align: left;
+}
+.site-home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.site-primary-button,
+.site-quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 650;
+}
+.site-primary-button {
+    padding: 11px 20px;
+    border-radius: 9px;
+    color: #fff;
+    background: var(--secondary-color);
+    box-shadow: 0 5px 14px rgba(41, 128, 185, .22);
+}
+.site-primary-button:hover { color: #fff; background: var(--primary-color); text-decoration: none; transform: translateY(-1px); }
+.site-quiet-link { color: var(--muted-color); }
+.site-quiet-link:hover { color: var(--primary-color); text-decoration: none; }
+.site-sample {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--code-bg);
+    box-shadow: 0 16px 38px rgba(34, 78, 108, .12);
+}
+.site-sample-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--muted-color);
+    background: var(--panel-bg);
+    font: .72rem 'Fira Code', Consolas, monospace;
+}
+.site-sample-dots { display: inline-flex; gap: 5px; }
+.site-sample-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-color); }
+.site-sample-dots i:first-child { background: var(--primary-color); }
+.site-sample .code-container { margin: 0; border-radius: 0; box-shadow: none; }
+.site-sample .code-header { background: transparent; border-bottom: 1px solid var(--border-color); }
+.site-sample pre { border-left: none; }
+.site-sample-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 15px;
+    border-top: 1px solid var(--border-color);
+    background: var(--panel-bg);
+    color: var(--muted-color);
+    font-size: .78rem;
+}
+.site-sample-note a { color: var(--primary-color); text-decoration: none; font-weight: 650; }
+.site-home-section { padding: 32px clamp(30px, 6vw, 86px) 38px; border-top: 1px solid var(--border-color); }
+.site-home-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.site-home-section-head h2 { margin: 0; color: var(--text-color); font-size: 1.05rem; }
+.site-home-section-head span { color: var(--muted-color); font-size: .78rem; }
+.site-path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.site-path-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    color: inherit;
+    background: var(--panel-bg);
+    text-decoration: none;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.site-path-card:hover { border-color: var(--primary-color); box-shadow: var(--hover-shadow); transform: translateY(-3px); text-decoration: none; }
+.site-path-icon { color: var(--primary-color); font: 700 .82rem 'Fira Code', Consolas, monospace; }
+.site-path-card h3 { margin: 10px 0 6px; color: var(--primary-color); font-size: 1.02rem; }
+.site-path-card h3 a { color: inherit; text-decoration: none; }
+.site-path-card p { margin: 0 0 14px; color: var(--muted-color); font-size: .84rem; line-height: 1.65; text-align: left; }
+.site-path-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: auto; }
+.site-path-links a { color: var(--primary-color); font-size: .78rem; text-decoration: none; }
+.site-path-links a:hover { text-decoration: underline; }
+.site-home-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    background: var(--panel-bg);
+    text-decoration: none;
+    font-size: .84rem;
+    font-weight: 600;
+}
+.site-home-link:hover { color: var(--primary-color); border-color: var(--primary-color); text-decoration: none; }
+.site-home-link small { color: var(--muted-color); font-weight: 500; }
+
+@media (max-width: 1000px) {
+    .site-sidebar {
+        width: min(330px, 88vw);
+        transform: translateX(-103%);
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 18px 0 50px rgba(0, 0, 0, .2);
+    }
+    body.site-mobile-nav .site-sidebar { transform: translateX(0); opacity: 1; pointer-events: auto; }
+    .site-resize-handle { display: none; }
+    .site-workspace,
+    html[data-site-sidebar="collapsed"] .site-workspace { margin-left: 0; }
+    .site-mobile-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        display: block;
+        background: rgba(15, 26, 36, .42);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .2s ease, visibility .2s;
+    }
+    body.site-mobile-nav .site-mobile-overlay { opacity: 1; visibility: visible; }
+    .site-search { width: min(390px, 46vw); }
+    .site-doc-layout { grid-template-columns: minmax(0, 1fr); padding: 38px clamp(24px, 5vw, 52px) 54px; }
+    .site-doc-main { max-width: 900px; }
+    .site-toc { display: none; }
+    .site-home-hero { grid-template-columns: 1fr; }
+    .site-sample { max-width: 780px; }
+}
+@media (max-width: 720px) {
+    .site-topbar { gap: 5px; padding: 9px 10px; }
+    .site-breadcrumb > :not(.site-current):not(:last-child) { display: none; }
+    .site-breadcrumb .site-sep { display: none; }
+    .site-version { display: none; }
+    .site-variant-selectors { gap: 3px; }
+    .site-variant-control > span { display: none; }
+    .site-variant-control select { max-width: 88px; padding-left: 5px; }
+    .site-search { width: auto; flex: 1 1 auto; margin-left: 0; }
+    .site-search kbd { display: none; }
+    .site-search input { padding-right: 10px; }
+    .site-search-results { position: fixed; top: 58px; left: 10px; right: 10px; width: auto; }
+    .site-settings-panel { position: fixed; top: 58px; right: 10px; }
+    .site-main { padding: 8px 8px 0; }
+    .site-sheet { min-height: calc(100vh - 76px); border-radius: 13px; }
+    .site-doc-layout { padding: 28px 20px 44px; }
+    .site-doc-header h1 { font-size: 2.15rem; }
+    .site-page-nav { grid-template-columns: 1fr; }
+    .site-page-nav .next-only { grid-column: auto; }
+    .site-home-hero { padding: 38px 22px 36px; gap: 34px; }
+    .site-home-hero h1 { font-size: clamp(2.35rem, 13vw, 3.5rem); }
+    .site-home-section { padding: 26px 22px 30px; }
+    .site-path-grid { grid-template-columns: 1fr; }
+    .site-footer { padding-inline: 14px; flex-direction: column; align-items: flex-start; }
+    .site-back-top { right: 14px; bottom: 14px; }
+    .site-sample-note { align-items: flex-start; flex-direction: column; }
+    .site-sample .highlight { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .site-sidebar, .site-workspace, .site-back-top, .site-mobile-overlay { transition: none; }
+}
+'''
+
+SITE_JS = r'''
+(function () {
+    var root = document.documentElement;
+    var body = document.body;
+
+    // -------- 主题 --------
+    var themeBtn = document.getElementById('siteThemeToggle');
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('md2html-theme'); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initialTheme = root.getAttribute('data-theme');
+    var theme = savedTheme || ((initialTheme && initialTheme !== 'auto') ? initialTheme : (prefersDark ? 'dark' : 'light'));
+    function applyTheme(value) {
+        root.setAttribute('data-theme', value);
+        if (themeBtn) {
+            themeBtn.textContent = value === 'dark' ? '\u2600' : '\u263D';
+            themeBtn.setAttribute('aria-label', '__SITE_THEME_TITLE__');
+        }
+    }
+    applyTheme(theme);
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+        theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('md2html-theme', theme); } catch (e) {}
+        applyTheme(theme);
+    });
+
+    // -------- 站点设置：阅读辅助、代码换行、动效 --------
+    var settingsDefaults = { readingAid: false, codeWrap: false, motion: true };
+    var defaultsNode = document.getElementById('siteSettingsDefaults');
+    if (defaultsNode) {
+        try { settingsDefaults = JSON.parse(defaultsNode.textContent); } catch (e) {}
+    }
+    var siteSettings = {};
+    Object.keys(settingsDefaults).forEach(function (key) { siteSettings[key] = settingsDefaults[key]; });
+    try {
+        var savedSettings = JSON.parse(localStorage.getItem('md2html-site-settings') || 'null');
+        if (savedSettings && typeof savedSettings === 'object') {
+            Object.keys(siteSettings).forEach(function (key) {
+                if (typeof savedSettings[key] === 'boolean') siteSettings[key] = savedSettings[key];
+            });
+        }
+    } catch (e) {}
+    var settingsToggle = document.getElementById('siteSettingsToggle');
+    var settingsPanel = document.getElementById('siteSettingsPanel');
+    var settingsClose = document.getElementById('siteSettingsClose');
+    var settingsReset = document.getElementById('siteSettingsReset');
+    var settingInputs = Array.prototype.slice.call(document.querySelectorAll('[data-site-setting]'));
+    function saveSettings() {
+        try { localStorage.setItem('md2html-site-settings', JSON.stringify(siteSettings)); } catch (e) {}
+    }
+    function applySiteSettings() {
+        body.classList.toggle('site-show-reading-aid', siteSettings.readingAid === true);
+        body.classList.toggle('site-code-wrap', siteSettings.codeWrap === true);
+        root.setAttribute('data-site-motion', siteSettings.motion === false ? 'off' : 'on');
+        settingInputs.forEach(function (input) {
+            input.checked = siteSettings[input.getAttribute('data-site-setting')] === true;
+        });
+    }
+    function setSettingsPanel(open) {
+        if (!settingsPanel || !settingsToggle) return;
+        settingsPanel.hidden = !open;
+        settingsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            var first = settingsPanel.querySelector('input, button');
+            if (first) first.focus();
+        }
+    }
+    settingInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+            siteSettings[input.getAttribute('data-site-setting')] = input.checked;
+            saveSettings();
+            applySiteSettings();
+        });
+    });
+    if (settingsToggle) settingsToggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setSettingsPanel(settingsPanel ? settingsPanel.hidden : false);
+    });
+    if (settingsClose) settingsClose.addEventListener('click', function () { setSettingsPanel(false); });
+    if (settingsReset) settingsReset.addEventListener('click', function () {
+        siteSettings = {};
+        Object.keys(settingsDefaults).forEach(function (key) { siteSettings[key] = settingsDefaults[key]; });
+        try { localStorage.removeItem('md2html-site-settings'); } catch (e) {}
+        applySiteSettings();
+    });
+    document.addEventListener('click', function (event) {
+        if (settingsPanel && !settingsPanel.hidden && !settingsPanel.contains(event.target) &&
+            (!settingsToggle || !settingsToggle.contains(event.target))) {
+            setSettingsPanel(false);
+        }
+    });
+    applySiteSettings();
+
+    // -------- 侧栏：桌面折叠、移动抽屉、拖拽调宽 --------
+    var desktopQuery = window.matchMedia('(min-width: 1001px)');
+    var navToggle = document.getElementById('siteNavToggle');
+    var navOverlay = document.getElementById('siteMobileOverlay');
+    var resizeHandle = document.getElementById('siteResizeHandle');
+    var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: 268 };
+    try {
+        var storedSidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+        if (storedSidebar) {
+            sidebarState.collapsed = storedSidebar.collapsed === true;
+            if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(360, Math.max(220, storedSidebar.width));
+        }
+    } catch (e) {}
+    function saveSidebar() {
+        try { localStorage.setItem('md2html-site-sidebar', JSON.stringify(sidebarState)); } catch (e) {}
+    }
+    function applySidebar() {
+        var collapsed = desktopQuery.matches && sidebarState.collapsed;
+        root.setAttribute('data-site-sidebar', collapsed ? 'collapsed' : 'expanded');
+        root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
+        if (!desktopQuery.matches) {
+            collapsed = false;
+            root.setAttribute('data-site-sidebar', 'expanded');
+        }
+        if (navToggle) {
+            var expanded = desktopQuery.matches ? !collapsed : body.classList.contains('site-mobile-nav');
+            navToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            navToggle.setAttribute('aria-label', desktopQuery.matches
+                ? (collapsed ? '__SITE_EXPAND_NAV__' : '__SITE_COLLAPSE_NAV__')
+                : (body.classList.contains('site-mobile-nav') ? '__SITE_CLOSE_NAV__' : '__SITE_OPEN_NAV__'));
+        }
+    }
+    if (navToggle) navToggle.addEventListener('click', function () {
+        if (desktopQuery.matches) {
+            sidebarState.collapsed = !sidebarState.collapsed;
+            saveSidebar();
+        } else {
+            body.classList.toggle('site-mobile-nav');
+        }
+        applySidebar();
+    });
+    if (navOverlay) navOverlay.addEventListener('click', function () {
+        body.classList.remove('site-mobile-nav');
+        applySidebar();
+    });
+    if (resizeHandle) {
+        resizeHandle.addEventListener('pointerdown', function (event) {
+            if (!desktopQuery.matches) return;
+            event.preventDefault();
+            var startX = event.clientX;
+            var startWidth = sidebarState.width;
+            resizeHandle.setPointerCapture(event.pointerId);
+            function move(moveEvent) {
+                sidebarState.width = Math.min(360, Math.max(220, startWidth + moveEvent.clientX - startX));
+                root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
+            }
+            function finish() {
+                resizeHandle.removeEventListener('pointermove', move);
+                resizeHandle.removeEventListener('pointerup', finish);
+                resizeHandle.removeEventListener('pointercancel', finish);
+                saveSidebar();
+            }
+            resizeHandle.addEventListener('pointermove', move);
+            resizeHandle.addEventListener('pointerup', finish);
+            resizeHandle.addEventListener('pointercancel', finish);
+        });
+        resizeHandle.addEventListener('keydown', function (event) {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            sidebarState.width = Math.min(360, Math.max(220, sidebarState.width + (event.key === 'ArrowRight' ? 12 : -12)));
+            root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
+            resizeHandle.setAttribute('aria-valuenow', String(sidebarState.width));
+            saveSidebar();
+        });
+    }
+    function handleViewportChange() {
+        if (desktopQuery.matches) body.classList.remove('site-mobile-nav');
+        applySidebar();
+    }
+    applySidebar();
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleViewportChange);
+    else if (desktopQuery.addListener) desktopQuery.addListener(handleViewportChange);
+
+    // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
+    var tocState = {};
+    try { tocState = JSON.parse(localStorage.getItem('md2html-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
+    document.querySelectorAll('.site-toc .toc-caret[data-toc]').forEach(function (button) {
+        var slug = button.getAttribute('data-toc');
+        var item = button.closest('li');
+        if (tocState[slug]) item.classList.add('collapsed');
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            item.classList.toggle('collapsed');
+            tocState[slug] = item.classList.contains('collapsed');
+            try { localStorage.setItem('md2html-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
+        });
+    });
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.site-toc .toc-list a[data-target]'));
+    var tocTargets = tocLinks.map(function (link) { return document.getElementById(link.getAttribute('data-target')); });
+    var tocScroller = document.getElementById('siteToc');
+    function spyToc() {
+        if (!tocLinks.length) return;
+        var position = window.scrollY + 145;
+        var current = -1;
+        for (var i = 0; i < tocTargets.length; i++) {
+            var target = tocTargets[i];
+            if (target && target.offsetTop <= position) current = i;
+        }
+        tocLinks.forEach(function (link, index) { link.classList.toggle('active', index === current); });
+        if (current >= 0 && tocScroller) {
+            var active = tocLinks[current];
+            var linkRect = active.getBoundingClientRect();
+            var boxRect = tocScroller.getBoundingClientRect();
+            if (linkRect.top < boxRect.top + 8 || linkRect.bottom > boxRect.bottom - 8) {
+                tocScroller.scrollTop += linkRect.top - boxRect.top - tocScroller.clientHeight / 2 + linkRect.height / 2;
+            }
+        }
+    }
+    window.addEventListener('scroll', spyToc, { passive: true });
+    window.addEventListener('resize', spyToc);
+    spyToc();
+    tocLinks.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            var target = document.getElementById(link.getAttribute('data-target'));
+            if (!target) return;
+            event.preventDefault();
+            var top = target.getBoundingClientRect().top + window.scrollY - 86;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+            if (history.replaceState) history.replaceState(null, '', '#' + link.getAttribute('data-target'));
+        });
+    });
+
+    // -------- 阅读辅助 --------
+    var readingToggle = document.getElementById('readingAidToggle');
+    if (readingToggle) readingToggle.addEventListener('click', function () {
+        readingToggle.closest('.reading-aid').classList.toggle('open');
+    });
+
+    // -------- 复制与返回顶部 --------
+    function writeClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try {
+                if (document.execCommand('copy')) resolve();
+                else reject(new Error('copy failed'));
+            } catch (error) { reject(error); }
+            document.body.removeChild(area);
+        });
+    }
+    document.querySelectorAll('[data-copy-source]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var source = document.querySelector(button.getAttribute('data-copy-source'));
+            if (!source) return;
+            var oldLabel = button.textContent;
+            writeClipboard(source.textContent).then(function () {
+                button.textContent = '__SITE_COPIED__';
+                setTimeout(function () { button.textContent = oldLabel; }, 1800);
+            }).catch(function () {});
+        });
+    });
+    var backTop = document.getElementById('siteBackTop');
+    if (backTop) {
+        window.addEventListener('scroll', function () { backTop.classList.toggle('show', window.scrollY > 420); }, { passive: true });
+        backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    }
+
+    // -------- 全站搜索：按需加载分片索引、字段权重、键盘选择 --------
+    var search = document.getElementById('siteSearch');
+    var searchInput = document.getElementById('siteSearchInput');
+    var searchResults = document.getElementById('siteSearchResults');
+    var searchMetaUrl = window.MD2HTML_SEARCH_META_URL || '';
+    var searchItems = [];
+    var searchIndexPromise = null;
+    var activeResult = -1;
+    function closeSearch() {
+        if (!searchResults || !search) return;
+        searchResults.classList.remove('open');
+        searchResults.innerHTML = '';
+        activeResult = -1;
+    }
+    function snippet(text, query) {
+        text = text || '';
+        var lower = text.toLowerCase();
+        var at = lower.indexOf(query);
+        if (at < 0) return text.slice(0, 170) + (text.length > 170 ? '…' : '');
+        var start = Math.max(0, at - 55);
+        var end = Math.min(text.length, at + query.length + 120);
+        return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+    }
+    function resultHref(item) {
+        var route = item.route || '';
+        var anchor = item.anchor ? '#' + encodeURIComponent(item.anchor) : '';
+        return (body.getAttribute('data-root') || '') + route + 'index.html' + anchor;
+    }
+    function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+            var script = document.createElement('script');
+            script.src = src;
+            script.onload = resolve;
+            script.onerror = function () { reject(new Error('search resource failed')); };
+            document.head.appendChild(script);
+        });
+    }
+    function loadSearchIndex() {
+        if (searchIndexPromise) return searchIndexPromise;
+        if (!searchMetaUrl) return Promise.reject(new Error('search index is not configured'));
+        searchIndexPromise = loadScript(searchMetaUrl).then(function () {
+            var meta = window.MD2HTML_SEARCH_META || { shards: [] };
+            var rootPrefix = body.getAttribute('data-root') || '';
+            return Promise.all((meta.shards || []).map(function (path) {
+                return loadScript(rootPrefix + path);
+            })).then(function () {
+                window.MD2HTML_SEARCH_SHARDS = window.MD2HTML_SEARCH_SHARDS || [];
+                searchItems = [];
+                (window.MD2HTML_SEARCH_SHARDS || []).forEach(function (shard) {
+                    searchItems = searchItems.concat(shard);
+                });
+            });
+        }).catch(function (error) {
+            searchIndexPromise = null;
+            throw error;
+        });
+        return searchIndexPromise;
+    }
+    function fieldScore(value, query, weight, prefixWeight, prefixEnabled) {
+        var text = (value || '').toLowerCase();
+        if (!text || !query) return 0;
+        if (text === query) return weight * 2.2;
+        var at = text.indexOf(query);
+        if (at < 0) return 0;
+        if (at === 0 || text.indexOf(' ' + query) >= 0) return weight + (prefixEnabled ? prefixWeight : 0);
+        return weight;
+    }
+    function setActiveResult(index) {
+        var rows = searchResults.querySelectorAll('.site-search-result');
+        if (!rows.length) return;
+        activeResult = (index + rows.length) % rows.length;
+        rows.forEach(function (row, i) { row.classList.toggle('active', i === activeResult); });
+        rows[activeResult].scrollIntoView({ block: 'nearest' });
+    }
+    function renderSearch() {
+        if (!searchInput || !searchResults) return;
+        var rawQuery = searchInput.value.trim();
+        var query = rawQuery.toLowerCase();
+        searchResults.innerHTML = '';
+        activeResult = -1;
+        if (!query) {
+            searchResults.innerHTML = '<div class="site-search-summary">__SITE_SEARCH_HINT__</div>';
+            searchResults.classList.add('open');
+            return;
+        }
+        if (searchIndexPromise === null) {
+            searchResults.innerHTML = '<div class="site-search-empty">__SITE_SEARCH_LOADING__</div>';
+            searchResults.classList.add('open');
+            loadSearchIndex().then(function () {
+                if (searchInput.value.trim() === rawQuery) renderSearch();
+            }).catch(function () {
+                searchResults.innerHTML = '<div class="site-search-empty">__SITE_SEARCH_FAILED__</div>';
+                searchResults.classList.add('open');
+            });
+            return;
+        }
+        if (!searchItems.length && window.MD2HTML_SEARCH_SHARDS === undefined) return;
+        var meta = window.MD2HTML_SEARCH_META || {};
+        var weights = meta.weights || {};
+        var prefixEnabled = meta.prefix !== false;
+        var scored = [];
+        searchItems.forEach(function (item) {
+            var score =
+                fieldScore(item.title, query, weights.title || 8, weights.prefix || 3, prefixEnabled) +
+                fieldScore(item.page, query, weights.page || 4, weights.prefix || 3, prefixEnabled) +
+                fieldScore(item.group, query, weights.group || 2, weights.prefix || 3, prefixEnabled) +
+                fieldScore(item.description, query, weights.description || 2, weights.prefix || 3, prefixEnabled) +
+                fieldScore(item.text, query, weights.text || 1, weights.prefix || 3, prefixEnabled);
+            if (score > 0) scored.push({ item: item, score: score });
+        });
+        scored.sort(function (a, b) { return b.score - a.score; });
+        scored = scored.slice(0, 30);
+        if (!scored.length) {
+            searchResults.innerHTML = '<div class="site-search-empty">__SITE_SEARCH_EMPTY__</div>';
+            searchResults.classList.add('open');
+            return;
+        }
+        var summary = document.createElement('div');
+        summary.className = 'site-search-summary';
+        summary.textContent = scored.length + ' · ' + query;
+        searchResults.appendChild(summary);
+        scored.forEach(function (entry) {
+            var item = entry.item;
+            var link = document.createElement('a');
+            link.className = 'site-search-result';
+            link.href = resultHref(item);
+            var title = document.createElement('strong');
+            title.textContent = item.title || item.page || '';
+            var meta = document.createElement('small');
+            meta.textContent = [item.page, item.group].filter(Boolean).join(' · ');
+            var copy = document.createElement('span');
+            copy.textContent = snippet(item.text || item.description || '', query);
+            link.appendChild(title);
+            link.appendChild(meta);
+            link.appendChild(copy);
+            link.addEventListener('click', closeSearch);
+            searchResults.appendChild(link);
+        });
+        searchResults.classList.add('open');
+    }
+    if (search && searchInput && searchResults) {
+        searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) renderSearch(); });
+        searchInput.addEventListener('input', renderSearch);
+        searchInput.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowDown') { event.preventDefault(); setActiveResult(activeResult + 1); }
+            else if (event.key === 'ArrowUp') { event.preventDefault(); setActiveResult(activeResult - 1); }
+            else if (event.key === 'Enter' && activeResult >= 0) {
+                var row = searchResults.querySelectorAll('.site-search-result')[activeResult];
+                if (row) window.location.href = row.href;
+            } else if (event.key === 'Escape') {
+                searchInput.blur();
+                closeSearch();
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (!search.contains(event.target)) closeSearch();
+        });
+    }
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && settingsPanel && !settingsPanel.hidden) {
+            setSettingsPanel(false);
+            if (settingsToggle) settingsToggle.focus();
+        }
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            if (searchInput) { searchInput.focus(); searchInput.select(); }
+        }
+        if (event.key === 'Escape' && body.classList.contains('site-mobile-nav')) {
+            body.classList.remove('site-mobile-nav');
+            applySidebar();
+        }
+    });
+})();
+
+function copyCode(id, button) {
+    var code = document.getElementById(id);
+    if (!code) return;
+    var oldLabel = button.textContent;
+    var text = code.textContent;
+    function done() {
+        button.classList.add('copied');
+        button.textContent = '__SITE_COPIED__';
+        setTimeout(function () {
+            button.classList.remove('copied');
+            button.textContent = oldLabel || '__SITE_COPY__';
+        }, 1800);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+        return;
+    }
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { if (document.execCommand('copy')) done(); } catch (error) {}
+    document.body.removeChild(area);
+}
+function animateButton(button) { button.classList.add('hover'); }
+function resetButton(button) { button.classList.remove('hover'); }
+function animateFeature(item) { item.classList.add('hover'); }
+function resetFeature(item) { item.classList.remove('hover'); }
+'''
+
 HTML_TEMPLATE = '''<!DOCTYPE html>
 <html lang="__HTML_LANG__" data-theme="__THEME__">
 <head>
@@ -966,6 +2304,16 @@ def apply_vars(md_content, variables):
     return md_content
 
 
+def apply_vars_recursive(value, variables):
+    if isinstance(value, str):
+        return apply_vars(value, variables)
+    if isinstance(value, list):
+        return [apply_vars_recursive(item, variables) for item in value]
+    if isinstance(value, dict):
+        return {key: apply_vars_recursive(item, variables) for key, item in value.items()}
+    return value
+
+
 # ============================================================
 #  转换主流程
 # ============================================================
@@ -982,6 +2330,9 @@ def write_file(path, text):
         os.makedirs(d, exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
+    global GENERATED_TRACKER
+    if GENERATED_TRACKER is not None:
+        GENERATED_TRACKER.add(os.path.abspath(path))
 
 
 def write_raw_md(output_file, md_content):
@@ -1021,6 +2372,1785 @@ def build_search_items(soup, url, chapter, desc=''):
             'text': ' '.join(parts).strip() or h.get_text(' ', strip=True),
         })
     return items
+
+
+# ============================================================
+#  通用多页文档站
+# ============================================================
+SITE_TEMPLATE = '''<!DOCTYPE html>
+<html lang="__HTML_LANG__" data-theme="__THEME__" data-site-sidebar="expanded" data-site-motion="__SITE_MOTION__">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="__DESCRIPTION__">
+    <title>__TITLE__</title>
+__ICON__
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+__STYLE_ASSETS__
+</head>
+<body class="site-body __BODY_CLASSES__" data-root="__ROOT__" data-route="__ROUTE__">
+__SETTINGS_DEFAULTS__
+    <div class="site-app">
+__SIDEBAR__
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="__TOGGLE_NAV_LABEL__">&#9776;</button>
+                <div class="site-breadcrumb">
+__BREADCRUMB__
+                </div>
+__VARIANT_SELECTORS__
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="__SEARCH_PLACEHOLDER__" autocomplete="off" spellcheck="false" aria-label="__SEARCH_PLACEHOLDER__">
+                        <kbd>__SHORTCUT__</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="__THEME_TITLE__">&#9789;</button>
+__SETTINGS_MARKUP__
+            </header>
+            <main class="site-main">
+__CONTENT__
+            </main>
+            <footer class="site-footer">
+                <span>__FOOTER__</span>
+                <span>__BUILT__</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="__BACK_TO_TOP__" aria-label="__BACK_TO_TOP__">&#8593;</button>
+__RAW_SOURCE__
+__SCRIPT_ASSETS__
+</body>
+</html>
+'''
+
+
+def normalize_site_route(route):
+    route = str(route or '').strip().replace('\\', '/').strip('/')
+    if not route:
+        return ''
+    parts = route.split('/')
+    if any(not part or part in ('.', '..') or not re.match(r'^[\w.\-\u4e00-\u9fff]+$', part, re.UNICODE)
+           for part in parts):
+        raise ValueError("invalid site route: %s" % route)
+    return '/'.join(parts) + '/'
+
+
+def site_route_output(out_dir, route):
+    parts = [part for part in route.strip('/').split('/') if part]
+    return os.path.join(out_dir, *parts, 'index.html')
+
+
+def site_relative_url(from_route, to_route, filename='index.html'):
+    from_dir = from_route.strip('/') or '.'
+    target = (to_route.strip('/') + '/' if to_route.strip('/') else '') + filename
+    return posixpath.relpath(target, start=from_dir)
+
+
+def site_root_prefix(route):
+    depth = len([part for part in route.strip('/').split('/') if part])
+    return '../' * depth
+
+
+def is_external_url(value):
+    value = str(value or '').strip()
+    return not value or value.startswith(('#', '//')) or bool(re.match(r'^[a-zA-Z][a-zA-Z0-9+.\-]*:', value))
+
+
+SITE_COMPONENT_DEFAULTS = {
+    'sidebar': True,
+    'topbar': True,
+    'search': True,
+    'theme': True,
+    'settings': True,
+    'variant_switcher': True,
+    'toc': True,
+    'reading_aid': True,
+    'page_actions': True,
+    'page_navigation': True,
+    'footer': True,
+    'back_to_top': True,
+}
+
+SITE_SETTINGS_DEFAULTS = {
+    'reading_aid': False,
+    'code_wrap': False,
+    'motion': True,
+}
+
+
+def site_runtime_settings(config):
+    raw = config.get('settings') or {}
+    if not isinstance(raw, dict):
+        raise ValueError("settings must be an object")
+    result = dict(SITE_SETTINGS_DEFAULTS)
+    for key in SITE_SETTINGS_DEFAULTS:
+        if key in raw:
+            result[key] = bool(raw[key])
+    return result
+
+
+def site_markdown_config(config):
+    raw = config.get('markdown') or {}
+    if isinstance(raw, list):
+        extensions = ['tables'] + [str(item) for item in raw]
+        return list(dict.fromkeys(extensions)), {}
+    if not isinstance(raw, dict):
+        raise ValueError("markdown must be an object or array")
+    extensions = ['tables'] + [str(item) for item in (raw.get('extensions') or [])]
+    extensions = list(dict.fromkeys(extensions))
+    configs = raw.get('configs') or {}
+    if not isinstance(configs, dict):
+        raise ValueError("markdown.configs must be an object")
+    return extensions, configs
+
+
+def site_component_enabled(config, name):
+    components = config.get('components') or {}
+    return bool(components.get(name, SITE_COMPONENT_DEFAULTS[name]))
+
+
+def prepare_custom_web_assets(config, config_dir, out_dir):
+    """Copy caller-supplied CSS/JS and return [(kind, output-relative-path)]."""
+    result = []
+    for kind, key in (('style', 'styles'), ('script', 'scripts')):
+        for index, spec in enumerate(config.get(key, []) or []):
+            if isinstance(spec, str):
+                source_value = spec
+                destination_rel = '' if os.path.isabs(spec) else spec.replace('\\', '/').lstrip('/')
+                while destination_rel.startswith('./'):
+                    destination_rel = destination_rel[2:]
+            elif isinstance(spec, dict):
+                source_value = spec.get('source')
+                destination_rel = str(spec.get('dest') or '').replace('\\', '/').lstrip('/')
+            else:
+                raise ValueError("%s[%d] must be a path or an object" % (key, index))
+            if not source_value:
+                raise ValueError("%s[%d] requires source" % (key, index))
+            source = os.path.abspath(source_value if os.path.isabs(source_value)
+                                     else os.path.join(config_dir, source_value))
+            if not os.path.isfile(source):
+                raise FileNotFoundError("web asset not found: %s" % source_value)
+            if not destination_rel:
+                destination_rel = posixpath.join('assets', os.path.basename(source))
+            parts = destination_rel.split('/')
+            if any(part in ('', '.', '..') for part in parts):
+                raise ValueError("invalid web asset destination: %s" % destination_rel)
+            destination = os.path.join(out_dir, *parts)
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            shutil.copy2(source, destination)
+            record_generated_path(destination)
+            result.append((kind, destination_rel))
+    return result
+
+
+def site_extra_asset_links(web_assets, root, kind):
+    tags = []
+    for asset_kind, path in web_assets:
+        if asset_kind != kind:
+            continue
+        href = root + path
+        if kind == 'style':
+            tags.append('    <link rel="stylesheet" href="%s">' % escape_attr(href))
+        else:
+            tags.append('    <script src="%s"></script>' % escape_attr(href))
+    return '\n'.join(tags)
+
+
+def content_hash(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()[:10]
+
+
+def build_runtime_assets(out_dir):
+    css_text = CSS + '\n' + SITE_CSS
+    js_text = localized_site_js()
+    css_rel = 'assets/md2html/runtime-%s.css' % content_hash(css_text)
+    js_rel = 'assets/md2html/runtime-%s.js' % content_hash(js_text)
+    write_file(os.path.join(out_dir, *css_rel.split('/')), css_text)
+    write_file(os.path.join(out_dir, *js_rel.split('/')), js_text)
+    return {'css': css_rel, 'js': js_rel}
+
+
+def build_search_assets(out_dir, items, config):
+    search_cfg = ((config.get('build') or {}).get('search') or {})
+    shard_size = int(search_cfg.get('shard_size') or 200)
+    shard_size = max(1, shard_size)
+    weights = {
+        'title': 8,
+        'page': 4,
+        'group': 2,
+        'description': 2,
+        'text': 1,
+        'prefix': 3,
+    }
+    for key, value in (search_cfg.get('weights') or {}).items():
+        if key in weights:
+            weights[key] = max(0, float(value))
+    shard_paths = []
+    shard_dir = os.path.join(out_dir, 'search')
+    os.makedirs(shard_dir, exist_ok=True)
+    for index in range(0, len(items), shard_size):
+        shard = items[index:index + shard_size]
+        payload = json.dumps(shard, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        filename = 'shard-%03d-%s.js' % (index // shard_size, content_hash(payload))
+        script = (
+            '(window.MD2HTML_SEARCH_SHARDS=window.MD2HTML_SEARCH_SHARDS||[]).push(%s);\n'
+            % payload
+        )
+        write_file(os.path.join(shard_dir, filename), script)
+        shard_paths.append('search/' + filename)
+    meta_data = {
+        'shards': shard_paths,
+        'weights': weights,
+        'prefix': bool(search_cfg.get('prefix', True)),
+    }
+    meta_payload = json.dumps(meta_data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    meta_filename = 'meta-%s.js' % content_hash(meta_payload)
+    write_file(
+        os.path.join(shard_dir, meta_filename),
+        'window.MD2HTML_SEARCH_META=%s;\n' % meta_payload,
+    )
+    write_file(
+        os.path.join(out_dir, 'search.json'),
+        json.dumps(items, ensure_ascii=False, separators=(',', ':')),
+    )
+    return 'search/' + meta_filename
+
+
+def site_style_assets_html(runtime_assets, web_assets, root):
+    if runtime_assets:
+        parts = ['    <link rel="stylesheet" href="%s">' % escape_attr(root + runtime_assets['css'])]
+    else:
+        parts = ['    <style>\n' + CSS + '\n' + SITE_CSS + '\n    </style>']
+    extra = site_extra_asset_links(web_assets, root, 'style')
+    if extra:
+        parts.append(extra)
+    return '\n'.join(parts)
+
+
+def site_script_assets_html(runtime_assets, web_assets, root, search_meta_path=''):
+    parts = []
+    if search_meta_path:
+        parts.append(
+            '    <script>window.MD2HTML_SEARCH_META_URL=%s;</script>'
+            % json.dumps(root + search_meta_path)
+        )
+    if runtime_assets:
+        parts.append('    <script src="%s"></script>' % escape_attr(root + runtime_assets['js']))
+    else:
+        parts.append('    <script>\n' + localized_site_js() + '\n    </script>')
+    extra = site_extra_asset_links(web_assets, root, 'script')
+    if extra:
+        parts.append(extra)
+    return '\n'.join(parts)
+
+
+def load_custom_template(site, name, config_dir):
+    templates = site.get('templates') or {}
+    value = templates.get(name) if isinstance(templates, dict) else None
+    if not value:
+        return ''
+    path = value if os.path.isabs(value) else os.path.join(config_dir, value)
+    path = os.path.abspath(path)
+    if not os.path.isfile(path):
+        raise FileNotFoundError("template not found: %s" % value)
+    with open(path, 'r', encoding='utf-8-sig') as f:
+        return f.read()
+
+
+def apply_custom_template(template, values):
+    for key, value in values.items():
+        template = template.replace('{{' + key + '}}', str(value))
+    return template
+
+
+def resolve_site_href(value, current_route, page_routes, route_prefix=''):
+    value = str(value or '').strip()
+    if is_external_url(value):
+        return value or '#'
+    path, sep, fragment = value.partition('#')
+    route = normalize_site_route(path)
+    if route not in page_routes and route_prefix:
+        prefixed = normalize_site_route(route_prefix + route)
+        if prefixed in page_routes:
+            route = prefixed
+    if route in page_routes:
+        return site_relative_url(current_route, route) + (sep + fragment if sep else '')
+    return site_root_prefix(current_route) + value.lstrip('/')
+
+
+def record_generated_path(path):
+    if GENERATED_TRACKER is None:
+        return
+    absolute = os.path.abspath(path)
+    if os.path.isdir(absolute):
+        for current, _, files in os.walk(absolute):
+            for filename in files:
+                GENERATED_TRACKER.add(os.path.join(current, filename))
+    else:
+        GENERATED_TRACKER.add(absolute)
+
+
+def copy_site_asset(source, destination):
+    if os.path.abspath(source) == os.path.abspath(destination):
+        return
+    os.makedirs(os.path.dirname(destination), exist_ok=True)
+    if os.path.isdir(source):
+        shutil.copytree(source, destination, dirs_exist_ok=True)
+    else:
+        shutil.copy2(source, destination)
+    record_generated_path(destination)
+
+
+def prepare_site_assets(config, config_dir, out_dir):
+    """Copy declarative asset directories and return source-root mappings."""
+    mappings = []
+    for index, spec in enumerate(config.get('assets', []) or []):
+        if isinstance(spec, str):
+            source_rel = destination_rel = spec
+        elif isinstance(spec, dict):
+            source_rel = spec.get('source') or spec.get('from')
+            destination_rel = spec.get('dest') or spec.get('to') or source_rel
+        else:
+            raise ValueError("assets[%d] must be a path or an object" % index)
+        if not source_rel or not destination_rel:
+            raise ValueError("assets[%d] requires source and dest" % index)
+        destination_parts = destination_rel.replace('\\', '/').strip('/').split('/')
+        if not destination_parts or any(part in ('', '.', '..') for part in destination_parts):
+            raise ValueError("invalid asset destination: %s" % destination_rel)
+        source_abs = os.path.abspath(os.path.join(config_dir, source_rel))
+        if not os.path.exists(source_abs):
+            raise FileNotFoundError("asset path not found: %s" % source_rel)
+        destination_abs = os.path.abspath(os.path.join(out_dir, *destination_parts))
+        copy_site_asset(source_abs, destination_abs)
+        mappings.append((source_abs, '/'.join(destination_parts)))
+    return mappings
+
+
+def rewrite_site_markup(soup, page, page_source_map, asset_mappings, fallback_source_map=None):
+    """Rewrite manifest Markdown links and configured local assets."""
+    for tag in soup.find_all(['a', 'img', 'source']):
+        attr = 'href' if tag.name == 'a' else 'src'
+        if not tag.has_attr(attr):
+            continue
+        value = str(tag.get(attr) or '')
+        if not value or value.startswith('#') or value.startswith('//') or re.match(r'^[a-zA-Z][a-zA-Z0-9+.\-]*:', value):
+            continue
+        parsed = urllib.parse.urlsplit(value)
+        raw_path = urllib.parse.unquote(parsed.path)
+        if not raw_path:
+            continue
+        candidate = os.path.abspath(os.path.join(os.path.dirname(page['source_abs']), raw_path))
+        replacement = None
+
+        if tag.name == 'a' and os.path.splitext(candidate)[1].lower() in ('.md', '.markdown'):
+            target_route = page_source_map.get(os.path.normcase(candidate))
+            if target_route is None and fallback_source_map:
+                target_route = fallback_source_map.get(os.path.normcase(candidate))
+            if target_route is not None:
+                replacement = site_relative_url(page['route'], target_route)
+
+        if replacement is None:
+            for source_root, destination_root in asset_mappings:
+                try:
+                    inside = os.path.commonpath([os.path.normcase(candidate), os.path.normcase(source_root)])
+                except ValueError:
+                    continue
+                if inside != os.path.normcase(source_root):
+                    continue
+                relative = os.path.relpath(candidate, source_root).replace('\\', '/')
+                replacement = site_root_prefix(page['route']) + posixpath.join(destination_root, relative)
+                break
+
+        if replacement is not None:
+            tag[attr] = urllib.parse.urlunsplit(('', '', replacement, parsed.query, parsed.fragment))
+
+
+def _site_page(source_file, title, description, route, raw, group, order, kind='doc'):
+    return {
+        'source_abs': source_file,
+        'title': title,
+        'description': description or '',
+        'route': route,
+        'raw': raw,
+        'group_id': group['id'],
+        'group_title': group['title'],
+        'order': order,
+        'kind': kind,
+    }
+
+
+def load_site_model(config, config_dir, variables=None, route_prefix=''):
+    if not isinstance(config, dict):
+        raise ValueError("site configuration root must be an object")
+    prefix = normalize_site_route(route_prefix)
+    nav_config = config.get('nav') or []
+    if not nav_config and config.get('pages'):
+        if not isinstance(config['pages'], list):
+            raise ValueError("pages must be an array")
+        nav_config = [{
+            'id': 'pages',
+            'title': config.get('pages_title') or config.get('title') or 'Pages',
+            'items': config['pages'],
+        }]
+    if not isinstance(nav_config, list):
+        raise ValueError("nav must be an array")
+
+    pages = []
+    groups = []
+    page_source_map = {}
+    order = 0
+
+    def load_nav_node(item, path):
+        nonlocal order
+        if not isinstance(item, dict):
+            raise ValueError("%s must be an object" % path)
+        title = str(item.get('title') or '').strip()
+        explicit_children_cfg = item.get('children') or []
+        if not isinstance(explicit_children_cfg, list):
+            raise ValueError("%s.children must be an array" % path)
+
+        if item.get('href') and not item.get('source'):
+            children = [
+                load_nav_node(child, "%s.children[%d]" % (path, child_index))
+                for child_index, child in enumerate(explicit_children_cfg)
+            ]
+            return {
+                'title': title or str(item['href']),
+                'href': str(item['href']),
+                'external': True,
+                'children': children,
+            }
+        if not item.get('source'):
+            if not explicit_children_cfg:
+                raise ValueError("%s requires source, href, or children" % path)
+            if not title:
+                raise ValueError("%s requires a title" % path)
+            return {
+                'title': title,
+                'href': '',
+                'external': False,
+                'page': None,
+                'children': [
+                    load_nav_node(child, "%s.children[%d]" % (path, child_index))
+                    for child_index, child in enumerate(explicit_children_cfg)
+                ],
+            }
+
+        source_abs = os.path.abspath(os.path.join(config_dir, str(item['source'])))
+        if not os.path.isfile(source_abs):
+            raise FileNotFoundError("Markdown source not found: %s" % item['source'])
+        with open(source_abs, 'r', encoding='utf-8-sig') as f:
+            markdown_text = apply_vars(f.read(), variables)
+        base_title = title or extract_title(markdown_text, os.path.splitext(os.path.basename(source_abs))[0])
+        description = str(item.get('description') or '').strip()
+        raw_route = item.get('route') or os.path.splitext(os.path.basename(source_abs))[0] + '/'
+        base_route = normalize_site_route(prefix + str(raw_route))
+        preamble, chapters = parse_chapters(markdown_text)
+        explicit_children = [
+            load_nav_node(child, "%s.children[%d]" % (path, child_index))
+            for child_index, child in enumerate(explicit_children_cfg)
+        ]
+
+        if item.get('split_chapters') and chapters:
+            overview = _site_page(
+                source_abs, base_title, description, base_route, preamble, group, order, 'overview'
+            )
+            pages.append(overview)
+            page_source_map.setdefault(os.path.normcase(source_abs), base_route)
+            order += 1
+            chapter_nodes = []
+            for chapter_index, chapter in enumerate(chapters):
+                segment = chapter.get('slug') or str(chapter_index + 1)
+                chapter_route = normalize_site_route(base_route + segment + '/')
+                chapter_page = _site_page(
+                    source_abs,
+                    chapter['title'],
+                    chapter.get('desc', ''),
+                    chapter_route,
+                    chapter['content'],
+                    group,
+                    order,
+                    'chapter',
+                )
+                pages.append(chapter_page)
+                chapter_nodes.append({
+                    'title': chapter['title'],
+                    'page': chapter_page,
+                    'external': False,
+                    'children': [],
+                })
+                order += 1
+            return {
+                'title': base_title,
+                'page': overview,
+                'external': False,
+                'children': chapter_nodes + explicit_children,
+            }
+
+        page = _site_page(
+            source_abs, base_title, description, base_route, markdown_text, group, order
+        )
+        pages.append(page)
+        page_source_map.setdefault(os.path.normcase(source_abs), base_route)
+        order += 1
+        return {
+            'title': base_title,
+            'page': page,
+            'external': False,
+            'children': explicit_children,
+        }
+
+    for group_index, group_cfg in enumerate(nav_config):
+        if not isinstance(group_cfg, dict):
+            raise ValueError("nav[%d] must be an object" % group_index)
+        group = {
+            'id': str(group_cfg.get('id') or ('group-%d' % (group_index + 1))),
+            'title': str(group_cfg.get('title') or '').strip(),
+            'description': str(group_cfg.get('description') or '').strip(),
+            'items': [],
+        }
+        if not group['title']:
+            raise ValueError("nav[%d] requires a title" % group_index)
+        items = group_cfg.get('items') or []
+        if not isinstance(items, list):
+            raise ValueError("nav[%d].items must be an array" % group_index)
+        for item_index, item in enumerate(items):
+            group['items'].append(load_nav_node(item, "nav[%d].items[%d]" % (group_index, item_index)))
+        groups.append(group)
+
+    if not pages:
+        raise ValueError(t('site_no_pages'))
+    seen_routes = set()
+    for page in pages:
+        if page['route'] in ('', '/'):
+            raise ValueError("documentation pages cannot use the home route")
+        if page['route'] in seen_routes:
+            raise ValueError("duplicate site route: %s" % page['route'])
+        seen_routes.add(page['route'])
+    return pages, groups, page_source_map
+
+
+def load_site_content(config_path, variables=None):
+    config_path = os.path.abspath(config_path)
+    config_dir = os.path.dirname(config_path)
+    with open(config_path, 'r', encoding='utf-8-sig') as f:
+        config = json.load(f)
+    pages, groups, page_source_map = load_site_model(config, config_dir, variables)
+    return config, config_dir, pages, groups, page_source_map
+
+
+def build_site_sidebar(site, groups, current_route, page_routes, home_enabled=True, first_route=None,
+                       home_route='', home_active=None):
+    title = str(site.get('title') or 'Docs')
+    destination_route = home_route if home_enabled else (first_route or '')
+    brand_href = site_relative_url(current_route or '', destination_route, 'index.html')
+    if home_active is None:
+        home_active = home_enabled and current_route == home_route
+    mark = next((ch.upper() for ch in title if ch.isalnum()), 'D')
+    parts = [
+        '<aside class="site-sidebar" id="siteSidebar">',
+        '  <a class="site-brand" href="%s"><span class="site-brand-mark">%s</span>'
+        '<span class="site-brand-copy"><strong>%s</strong><small>%s</small></span></a>'
+        % (escape_attr(brand_href), escape_html(mark), escape_html(title), escape_html(t('site_home'))),
+        '  <div class="site-sidebar-scroll"><nav aria-label="%s">' % escape_attr(t('site_home')),
+    ]
+    if home_enabled:
+        parts.append(
+            '    <a class="site-nav-home" href="%s"%s><span>%s</span><span>&#8599;</span></a>'
+            % (escape_attr(brand_href), ' aria-current="page"' if home_active else '', escape_html(t('site_home')))
+        )
+
+    def render_nav_node(item, depth):
+        pad = '  ' * (depth + 2)
+        html = []
+        if item.get('external'):
+            html.append(
+                '%s<a class="site-nav-link site-nav-external" href="%s" target="_blank" rel="noreferrer">%s &#8599;</a>'
+                % (pad, escape_attr(item['href']), escape_html(item['title']))
+            )
+        elif item.get('page'):
+            page = item['page']
+            href = resolve_site_href(page['route'], current_route or '', page_routes)
+            active = current_route == page['route']
+            html.append(
+                '%s<a class="site-nav-link" href="%s"%s>%s</a>'
+                % (
+                    pad,
+                    escape_attr(href),
+                    ' aria-current="page"' if active else '',
+                    escape_html(item['title']),
+                )
+            )
+        else:
+            html.append('%s<div class="site-nav-section-label">%s</div>' % (pad, escape_html(item['title'])))
+        if item.get('children'):
+            html.append('%s<div class="site-nav-children">' % pad)
+            for child in item['children']:
+                html.append(render_nav_node(child, depth + 1))
+            html.append('%s</div>' % pad)
+        return ''.join(html)
+
+    for group in groups:
+        parts.append('    <section class="site-nav-group"><h2>%s</h2>' % escape_html(group['title']))
+        for item in group['items']:
+            parts.append(render_nav_node(item, 0))
+        parts.append('    </section>')
+    parts.append('  </nav></div>')
+    repo_url = site.get('repo_url')
+    if repo_url:
+        repo_label = site.get('repo_label') or t('site_repo')
+        parts.append(
+            '  <div class="site-sidebar-footer"><a class="site-repo-link" href="%s" target="_blank" rel="noreferrer">'
+            '<span>%s</span><span>&#8599;</span></a></div>'
+            % (escape_attr(repo_url), escape_html(repo_label))
+        )
+    parts.append(
+        '  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" '
+        'aria-label="%s" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div>'
+        % escape_attr(t('site_resize_nav'))
+    )
+    parts.append('</aside>')
+    return ''.join(parts)
+
+
+def build_site_breadcrumb(site, page=None, home_enabled=True, home_route=''):
+    title = str(site.get('title') or 'Docs')
+    if page is None:
+        current = '<span class="site-current">%s</span>' % escape_html(t('site_home'))
+        group = ''
+        root_brand = '<a href="%s">%s</a>' % (
+            escape_attr(site_relative_url(home_route, home_route, 'index.html')),
+            escape_html(title),
+        )
+    else:
+        group = '<span>%s</span><span class="site-sep">&#8250;</span>' % escape_html(page['group_title'])
+        current = '<span class="site-current">%s</span>' % escape_html(page['title'])
+        if home_enabled:
+            root_brand = '<a href="%s">%s</a>' % (
+                escape_attr(site_relative_url(page['route'], home_route, 'index.html')),
+                escape_html(title),
+            )
+        else:
+            root_brand = '<span>%s</span>' % escape_html(title)
+    version = str(site.get('version') or '').strip()
+    badge = '<span class="site-version">%s</span>' % escape_html(version) if version else ''
+    return (
+        '%s<span class="site-sep">&#8250;</span>%s%s%s'
+        % (
+            root_brand,
+            group,
+            current,
+            badge,
+        )
+    )
+
+
+def build_site_settings_markup(site):
+    if not site_component_enabled(site, 'settings'):
+        return ''
+    settings = site_runtime_settings(site)
+    rows = []
+    if site_component_enabled(site, 'reading_aid'):
+        rows.append((
+            'readingAid',
+            t('site_setting_reading'),
+            t('site_setting_reading_desc'),
+            settings['reading_aid'],
+        ))
+    rows.extend([
+        ('codeWrap', t('site_setting_wrap'), t('site_setting_wrap_desc'), settings['code_wrap']),
+        ('motion', t('site_setting_motion'), t('site_setting_motion_desc'), settings['motion']),
+    ])
+    row_html = []
+    for key, label, description, checked in rows:
+        row_html.append(
+            '<label class="site-setting-row"><span class="site-setting-copy"><strong>%s</strong>'
+            '<small>%s</small></span><input type="checkbox" data-site-setting="%s"%s></label>'
+            % (
+                escape_html(label),
+                escape_html(description),
+                escape_attr(key),
+                ' checked' if checked else '',
+            )
+        )
+    return (
+        '<div class="site-settings" id="siteSettings">'
+        '<button class="site-icon-button" id="siteSettingsToggle" type="button" '
+        'aria-controls="siteSettingsPanel" aria-expanded="false" '
+        'title="%s" aria-label="%s">&#9881;</button>'
+        '<div class="site-settings-panel" id="siteSettingsPanel" hidden>'
+        '<div class="site-settings-head"><strong>%s</strong>'
+        '<button class="site-settings-close" id="siteSettingsClose" type="button" '
+        'aria-label="%s">&#10005;</button></div>%s'
+        '<div class="site-settings-foot"><span class="site-settings-note">%s</span>'
+        '<button class="site-settings-reset" id="siteSettingsReset" type="button">%s</button></div>'
+        '</div></div>'
+        % (
+            escape_attr(t('site_settings')),
+            escape_attr(t('site_open_settings')),
+            escape_html(t('site_settings')),
+            escape_attr(t('site_close_settings')),
+            ''.join(row_html),
+            escape_html(t('site_setting_saved')),
+            escape_html(t('site_setting_reset')),
+        )
+    )
+
+
+def site_settings_defaults_markup(site):
+    settings = site_runtime_settings(site)
+    values = {
+        'readingAid': settings['reading_aid'],
+        'codeWrap': settings['code_wrap'],
+        'motion': settings['motion'],
+    }
+    return '<script type="application/json" id="siteSettingsDefaults">%s</script>' % json.dumps(
+        values, separators=(',', ':')
+    )
+
+
+def build_variant_selectors(site, current_route):
+    variants = site.get('_variants') or []
+    current = site.get('_variant_meta') or {}
+    if len(variants) < 2 or not site_component_enabled(site, 'variant_switcher'):
+        return ''
+    parts = []
+
+    def selector(field, label_field, title, other_field):
+        values = []
+        for variant in variants:
+            value = variant.get(field) or ''
+            if value and value not in values:
+                values.append(value)
+        if len(values) < 2 or not current.get(field):
+            return ''
+        options = []
+        for value in values:
+            target = None
+            for variant in variants:
+                if variant.get(field) == value and variant.get(other_field) == current.get(other_field):
+                    target = variant
+                    break
+            if target is None:
+                target = next((variant for variant in variants if variant.get(field) == value), None)
+            if target is None:
+                continue
+            target_route = target['home_route'] if target.get('home_enabled') else target['first_route']
+            href = site_relative_url(current_route, target_route, 'index.html')
+            selected = ' selected' if value == current.get(field) else ''
+            options.append(
+                '<option value="%s"%s>%s</option>'
+                % (escape_attr(href), selected, escape_html(target.get(label_field) or value))
+            )
+        if len(options) < 2:
+            return ''
+        return (
+            '<label class="site-variant-control"><span>%s</span>'
+            '<select aria-label="%s" onchange="if(this.value)window.location.href=this.value">%s</select></label>'
+            % (escape_html(title), escape_attr(title), ''.join(options))
+        )
+
+    locale_html = selector('locale', 'locale_label', t('site_variant_locale'), 'version')
+    version_html = selector('version', 'version_label', t('site_variant_version'), 'locale')
+    if locale_html:
+        parts.append(locale_html)
+    if version_html:
+        parts.append(version_html)
+    return '<div class="site-variant-selectors">%s</div>' % ''.join(parts)
+
+
+def build_site_topbar(site, breadcrumb, current_route='', variant_selectors=''):
+    parts = ['<header class="site-topbar">']
+    if site_component_enabled(site, 'sidebar'):
+        parts.append(
+            '  <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" '
+            'aria-expanded="true" aria-label="%s">&#9776;</button>' % escape_attr(t('site_collapse_nav'))
+        )
+    parts.append('  <div class="site-breadcrumb">%s</div>' % breadcrumb)
+    if variant_selectors:
+        parts.append(variant_selectors)
+    if site_component_enabled(site, 'search'):
+        parts.append(
+            '  <div class="site-search" id="siteSearch"><div class="site-search-input-wrap">'
+            '<input id="siteSearchInput" type="search" placeholder="%s" autocomplete="off" spellcheck="false" aria-label="%s">'
+            '<kbd>%s</kbd></div><div class="site-search-results" id="siteSearchResults" role="listbox"></div></div>'
+            % (
+                escape_attr(t('site_search')),
+                escape_attr(t('site_search')),
+                escape_html(t('site_search_shortcut')),
+            )
+        )
+    if site_component_enabled(site, 'theme'):
+        parts.append(
+            '  <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="%s">&#9789;</button>'
+            % escape_attr(t('theme_title'))
+        )
+    parts.append(build_site_settings_markup(site))
+    parts.append('</header>')
+    return ''.join(parts)
+
+
+def localized_site_js():
+    js = SITE_JS
+    values = {
+        '__SITE_THEME_TITLE__': t('theme_title'),
+        '__SITE_EXPAND_NAV__': t('site_expand_nav'),
+        '__SITE_COLLAPSE_NAV__': t('site_collapse_nav'),
+        '__SITE_OPEN_NAV__': t('site_open_nav'),
+        '__SITE_CLOSE_NAV__': t('site_close_nav'),
+        '__SITE_COPIED__': t('copied'),
+        '__SITE_COPY__': t('copy'),
+        '__SITE_SEARCH_HINT__': t('site_search_hint'),
+        '__SITE_SEARCH_LOADING__': t('search_loading'),
+        '__SITE_SEARCH_EMPTY__': t('search_empty'),
+        '__SITE_SEARCH_FAILED__': t('search_failed'),
+    }
+    for key, value in values.items():
+        js = js.replace(key, value)
+    return js
+
+
+def render_site_template(*, title, description, icon_html, html_lang, theme, root, route,
+                         sidebar, breadcrumb, content, footer, raw_source='', body_classes='',
+                         styles_html, scripts_html, settings_markup='', runtime_settings=None,
+                         settings_defaults_markup='', variant_selectors=''):
+    runtime_settings = runtime_settings or dict(SITE_SETTINGS_DEFAULTS)
+    html = SITE_TEMPLATE
+    replacements = {
+        '__HTML_LANG__': escape_attr(html_lang),
+        '__THEME__': escape_attr(theme),
+        '__SITE_MOTION__': 'on' if runtime_settings.get('motion', True) else 'off',
+        '__DESCRIPTION__': escape_attr(description),
+        '__TITLE__': escape_html(title),
+        '__ICON__': icon_html.rstrip(),
+        '__STYLE_ASSETS__': styles_html,
+        '__BODY_CLASSES__': escape_attr(body_classes),
+        '__SETTINGS_DEFAULTS__': settings_defaults_markup,
+        '__ROOT__': escape_attr(root),
+        '__ROUTE__': escape_attr(route),
+        '__SIDEBAR__': sidebar,
+        '__TOGGLE_NAV_LABEL__': escape_attr(t('site_collapse_nav')),
+        '__BREADCRUMB__': breadcrumb,
+        '__VARIANT_SELECTORS__': variant_selectors,
+        '__SEARCH_PLACEHOLDER__': escape_attr(t('site_search')),
+        '__SHORTCUT__': escape_html(t('site_search_shortcut')),
+        '__THEME_TITLE__': escape_attr(t('theme_title')),
+        '__SETTINGS_MARKUP__': settings_markup,
+        '__CONTENT__': content,
+        '__FOOTER__': footer,
+        '__BUILT__': escape_html(t('site_built')),
+        '__BACK_TO_TOP__': escape_attr(t('back_to_top')),
+        '__RAW_SOURCE__': raw_source,
+        '__SCRIPT_ASSETS__': scripts_html,
+    }
+    for key, value in replacements.items():
+        html = html.replace(key, str(value))
+    return html
+
+
+def strip_site_page_title(html_content):
+    """The site template renders the page title; drop a leading Markdown H1."""
+    soup = BeautifulSoup(html_content, 'html.parser')
+    first_heading = soup.find(['h1', 'h2', 'h3'])
+    if first_heading and first_heading.name == 'h1':
+        first_heading.decompose()
+    return str(soup)
+
+
+def build_site_page_nav(pages, index, current_route, page_routes):
+    parts = ['<nav class="site-page-nav" aria-label="Document navigation">']
+    if index > 0:
+        previous = pages[index - 1]
+        parts.append(
+            '<a class="prev" href="%s"><small>&#8592; %s</small><strong>%s</strong></a>'
+            % (
+                escape_attr(resolve_site_href(previous['route'], current_route, page_routes)),
+                escape_html(t('site_previous')),
+                escape_html(previous['title']),
+            )
+        )
+    if index + 1 < len(pages):
+        following = pages[index + 1]
+        cls = 'next' if index > 0 else 'next next-only'
+        parts.append(
+            '<a class="%s" href="%s"><small>%s &#8594;</small><strong>%s</strong></a>'
+            % (
+                cls,
+                escape_attr(resolve_site_href(following['route'], current_route, page_routes)),
+                escape_html(t('site_next')),
+                escape_html(following['title']),
+            )
+        )
+    parts.append('</nav>')
+    return ''.join(parts)
+
+
+def render_site_document(page, pages, page_index, site, groups, page_routes,
+                         page_source_map, asset_mappings, config_dir, out_dir, theme, toc_depth, icon_href,
+                         web_assets=None, home_enabled=True, runtime_assets=None, search_meta_path=''):
+    web_assets = web_assets or []
+    markdown_extensions, markdown_configs = site_markdown_config(site)
+    html_content = process_markdown(page['raw'], markdown_extensions, markdown_configs)
+    html_content = strip_site_page_title(html_content)
+    soup, toc_html = enhance_content(html_content, toc_depth=toc_depth)
+    rewrite_site_markup(
+        soup, page, page_source_map, asset_mappings, site.get('_global_source_map')
+    )
+
+    root = site_root_prefix(page['route'])
+    output_file = site_route_output(out_dir, page['route'])
+    out_page_dir = os.path.dirname(output_file)
+    os.makedirs(out_page_dir, exist_ok=True)
+    with open(os.path.join(out_page_dir, 'index.md'), 'w', encoding='utf-8') as f:
+        f.write(page['raw'])
+    record_generated_path(os.path.join(out_page_dir, 'index.md'))
+
+    desc_html = '<p class="site-doc-lead">%s</p>' % escape_html(page['description']) if page['description'] else ''
+    actions = ''
+    if site_component_enabled(site, 'page_actions'):
+        actions = (
+            '<div class="site-page-actions">'
+            '<button class="site-action" type="button" data-copy-source="#siteRawSource">%s</button>'
+            '<a class="site-action" href="index.md" download>%s</a></div>'
+            % (escape_html(t('site_copy_markdown')), escape_html(t('site_download_markdown')))
+        )
+    header = (
+        '<header class="site-doc-header">'
+        '<div class="site-doc-kicker"><span class="dot"></span>%s</div>'
+        '<h1>%s</h1>%s%s</header>'
+        % (
+            escape_html(page['group_title']),
+            escape_html(page['title']),
+            desc_html,
+            actions,
+        )
+    )
+    raw_source = '<pre class="site-raw-source" id="siteRawSource">%s</pre>' % escape_html(page['raw'])
+    reading_aid = build_reading_aid(page['raw']) if site_component_enabled(site, 'reading_aid') else ''
+    prevnext = build_site_page_nav(pages, page_index, page['route'], page_routes) if site_component_enabled(site, 'page_navigation') else ''
+    page_core = header + reading_aid + '<div class="site-prose">' + str(soup) + '</div>'
+    page_body = page_core + prevnext
+    toc = ''
+    if site_component_enabled(site, 'toc') and toc_html:
+        toc = '<aside class="site-toc" id="siteToc"><div class="site-toc-title">%s</div>%s</aside>' % (
+            escape_html(t('site_toc')), toc_html
+        )
+    docs_sheet = (
+        '<article class="site-sheet"><div class="site-doc-layout%s"><div class="site-doc-main">%s</div>%s</div></article>'
+        % ('' if toc else ' no-toc', page_body, toc)
+    )
+    home_route = site.get('_home_route', '')
+    sidebar = (build_site_sidebar(site, groups, page['route'], page_routes, home_enabled, pages[0]['route'],
+                                  home_route=home_route)
+               if site_component_enabled(site, 'sidebar') else '')
+    breadcrumb = build_site_breadcrumb(site, page, home_enabled, home_route)
+    variant_selectors = build_variant_selectors(site, page['route'])
+    topbar = (build_site_topbar(site, breadcrumb, page['route'], variant_selectors)
+              if site_component_enabled(site, 'topbar') else '')
+    footer = str(site.get('footer') or site.get('title') or 'Docs')
+    page_title = '%s · %s' % (page['title'], site.get('title') or 'Docs')
+    icon_html = build_icon_html((root + icon_href) if icon_href and not is_external_url(icon_href) else icon_href)
+    description = page['description'] or site.get('description') or page['title']
+    extra_styles_html = site_extra_asset_links(web_assets, root, 'style')
+    extra_scripts_html = site_extra_asset_links(web_assets, root, 'script')
+    styles_html = site_style_assets_html(runtime_assets, web_assets, root)
+    scripts_html = site_script_assets_html(runtime_assets, web_assets, root, search_meta_path)
+    search_tag = (
+        '<script>window.MD2HTML_SEARCH_META_URL=%s;</script>'
+        % json.dumps(root + search_meta_path)
+        if site_component_enabled(site, 'search') and search_meta_path else ''
+    )
+    runtime_settings = site_runtime_settings(site)
+    body_classes = []
+    if runtime_settings.get('reading_aid') and site_component_enabled(site, 'reading_aid'):
+        body_classes.append('site-show-reading-aid')
+    if runtime_settings.get('code_wrap'):
+        body_classes.append('site-code-wrap')
+    for component, class_name in (
+        ('sidebar', 'site-no-sidebar'),
+        ('topbar', 'site-no-topbar'),
+        ('search', 'site-no-search'),
+        ('theme', 'site-no-theme'),
+        ('footer', 'site-no-footer'),
+        ('back_to_top', 'site-no-backtop'),
+    ):
+        if not site_component_enabled(site, component):
+            body_classes.append(class_name)
+    settings_markup = build_site_settings_markup(site)
+    custom_template = load_custom_template(site, 'page', config_dir)
+    layout = str(site.get('layout') or ('custom' if custom_template else 'docs')).lower()
+    if layout not in ('docs', 'custom'):
+        raise ValueError("layout must be 'docs' or 'custom'")
+    if layout == 'custom':
+        if not custom_template:
+            raise ValueError("layout 'custom' requires templates.page")
+        styles = styles_html
+        scripts = site_settings_defaults_markup(site) + '\n' + scripts_html
+        values = {
+            'TITLE': page_title,
+            'PAGE_TITLE': page['title'],
+            'DESCRIPTION': description,
+            'HTML_LANG': site.get('_html_lang') or t('html_lang'),
+            'THEME': theme,
+            'ROOT': root,
+            'ROUTE': page['route'],
+            'BODY_CLASSES': ' '.join(['site-body'] + body_classes),
+            'ICON': icon_html.rstrip(),
+            'STYLES': styles,
+            'EXTRA_STYLES': extra_styles_html,
+            'SEARCH_SCRIPT': search_tag,
+            'SCRIPTS': scripts,
+            'EXTRA_SCRIPTS': extra_scripts_html,
+            'SIDEBAR': sidebar,
+            'TOPBAR': topbar,
+            'SETTINGS': settings_markup,
+            'SETTINGS_DEFAULTS': site_settings_defaults_markup(site),
+            'BREADCRUMB': breadcrumb,
+            'CONTENT': page_core,
+            'PAGE_BODY': page_core,
+            'PREVNEXT': prevnext,
+            'TOC': toc,
+            'RAW_SOURCE': raw_source,
+            'FOOTER': escape_html(footer) if site_component_enabled(site, 'footer') else '',
+        }
+        final_html = apply_custom_template(custom_template, values)
+    else:
+        final_html = render_site_template(
+            title=page_title,
+            description=description,
+            icon_html=icon_html,
+            html_lang=site.get('_html_lang') or t('html_lang'),
+            theme=theme,
+            root=root,
+            route=page['route'],
+            sidebar=sidebar,
+            breadcrumb=breadcrumb if site_component_enabled(site, 'topbar') else '',
+            content=docs_sheet,
+            footer=escape_html(footer),
+            raw_source=raw_source,
+            body_classes=' '.join(body_classes),
+            styles_html=styles_html,
+            scripts_html=scripts_html,
+            settings_markup=settings_markup if site_component_enabled(site, 'topbar') else '',
+            runtime_settings=runtime_settings,
+            settings_defaults_markup=site_settings_defaults_markup(site),
+            variant_selectors=variant_selectors if site_component_enabled(site, 'topbar') else '',
+        )
+    write_file(output_file, final_html)
+
+    search_items = build_search_items(soup, page['route'], page['title'], page['description'])
+    for item in search_items:
+        item['route'] = page['route']
+        item['page'] = page['title']
+        item['group'] = page['group_title']
+        item['description'] = page['description']
+        item['text'] = item.get('text', '')[:900]
+        item.pop('url', None)
+        item.pop('chapter', None)
+    return search_items, output_file
+
+
+def format_home_title(value):
+    lines = str(value or '').splitlines() or ['']
+    return '<br>'.join(escape_html(line) for line in lines)
+
+
+def build_home_sample(home, config_dir, page_routes, current_route='', route_prefix=''):
+    sample = home.get('sample')
+    if not sample or not isinstance(sample, dict):
+        return ''
+    code = sample.get('code')
+    if code is None and sample.get('source'):
+        source_path = os.path.abspath(os.path.join(config_dir, str(sample['source'])))
+        if not os.path.isfile(source_path):
+            raise FileNotFoundError("home sample source not found: %s" % sample['source'])
+        with open(source_path, 'r', encoding='utf-8-sig') as f:
+            code = f.read()
+    if code is None:
+        return ''
+    language = str(sample.get('language') or 'text')
+    highlighted = highlight_code(code, language)
+    code_html, _ = generate_code_html(language, highlighted, code)
+    note = '<span>%s</span>' % escape_html(sample.get('note') or '')
+    sample_link = sample.get('link') or {}
+    if isinstance(sample_link, dict) and sample_link.get('href'):
+        note += '<a href="%s">%s &#8594;</a>' % (
+            escape_attr(resolve_site_href(sample_link['href'], current_route, page_routes, route_prefix)),
+            escape_html(sample_link.get('label') or t('site_start')),
+        )
+    return (
+        '<div class="site-sample"><div class="site-sample-bar">'
+        '<span class="site-sample-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+        '<span>%s</span><span>%s</span></div>%s'
+        '<div class="site-sample-note">%s</div></div>'
+        % (
+            escape_html(sample.get('title') or 'example'),
+            escape_html(language),
+            code_html,
+            note,
+        )
+    )
+
+
+def build_home_paths(home, groups, page_routes, current_route='', route_prefix=''):
+    def first_page(node):
+        if node.get('page'):
+            return node['page']
+        for child in node.get('children') or []:
+            found = first_page(child)
+            if found:
+                return found
+        return None
+
+    configured = home.get('paths')
+    cards = []
+    if configured:
+        for index, path in enumerate(configured):
+            href = resolve_site_href(path.get('href') or '#', current_route, page_routes, route_prefix)
+            links = []
+            for link in path.get('links') or []:
+                link_href = resolve_site_href(link.get('href') or '#', current_route, page_routes, route_prefix)
+                links.append('<a href="%s">%s</a>' % (escape_attr(link_href), escape_html(link.get('label') or link.get('href') or '')))
+            cards.append(
+                '<article class="site-path-card"><span class="site-path-icon">%02d /</span>'
+                '<h3><a href="%s">%s &#8599;</a></h3><p>%s</p><div class="site-path-links">%s</div></article>'
+                % (
+                    index + 1,
+                    escape_attr(href),
+                    escape_html(path.get('title') or ''),
+                    escape_html(path.get('description') or ''),
+                    ''.join(links),
+                )
+            )
+        return ''.join(cards)
+
+    for index, group in enumerate(groups):
+        navigable = [item for item in group['items'] if first_page(item)]
+        if not navigable:
+            continue
+        first_href = resolve_site_href(first_page(navigable[0])['route'], current_route, page_routes, route_prefix)
+        links = []
+        for item in group['items'][:4]:
+            if item.get('external'):
+                item_href = item['href']
+            else:
+                target_page = first_page(item)
+                if not target_page:
+                    continue
+                item_href = resolve_site_href(target_page['route'], current_route, page_routes, route_prefix)
+            links.append('<a href="%s">%s</a>' % (escape_attr(item_href), escape_html(item['title'])))
+        description = group.get('description') or ('%d %s' % (len(navigable), t('site_pages')))
+        cards.append(
+            '<article class="site-path-card"><span class="site-path-icon">%02d /</span>'
+            '<h3><a href="%s">%s &#8599;</a></h3><p>%s</p><div class="site-path-links">%s</div></article>'
+            % (
+                index + 1,
+                escape_attr(first_href),
+                escape_html(group['title']),
+                escape_html(description),
+                ''.join(links),
+            )
+        )
+    return ''.join(cards)
+
+
+def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, theme, icon_href,
+                     page_source_map=None, asset_mappings=None, web_assets=None, toc_depth=3,
+                     runtime_assets=None, search_meta_path='', home_route=''):
+    web_assets = web_assets or []
+    home = site.get('home') if isinstance(site.get('home'), dict) else {}
+    title = str(site.get('title') or 'Docs')
+    site_description = str(site.get('description') or '')
+    hero_title = home.get('title') or title
+    eyebrow = home.get('eyebrow') or site.get('version') or site_description or 'Documentation'
+    description = home.get('description') or site_description
+    home_search_soup = None
+    root = site_root_prefix(home_route)
+    route_prefix = site.get('_route_prefix') or ''
+
+    if home.get('source'):
+        source_path = os.path.abspath(os.path.join(config_dir, str(home['source'])))
+        if not os.path.isfile(source_path):
+            raise FileNotFoundError("home Markdown source not found: %s" % home['source'])
+        with open(source_path, 'r', encoding='utf-8-sig') as f:
+            home_markdown = f.read()
+        markdown_extensions, markdown_configs = site_markdown_config(site)
+        home_html = process_markdown(home_markdown, markdown_extensions, markdown_configs)
+        home_soup, _ = enhance_content(home_html, toc_depth=toc_depth)
+        if page_source_map is not None and asset_mappings is not None:
+            home_page = {
+                'route': home_route,
+                'source_abs': source_path,
+            }
+            rewrite_site_markup(
+                home_soup, home_page, page_source_map, asset_mappings, site.get('_global_source_map')
+            )
+        sections = '<div class="site-home-markdown site-prose">%s</div>' % str(home_soup)
+        home_search_soup = home_soup
+    else:
+        primary_href = home.get('primary_href')
+        if not primary_href and pages:
+            primary_href = pages[0]['route']
+        secondary_href = home.get('secondary_href')
+        actions = ''
+        if primary_href:
+            actions += '<a class="site-primary-button" href="%s">%s &#8594;</a>' % (
+                escape_attr(resolve_site_href(primary_href, home_route, page_routes, route_prefix)),
+                escape_html(home.get('primary_label') or t('site_start')),
+            )
+        if secondary_href:
+            actions += '<a class="site-quiet-link" href="%s">%s &#8599;</a>' % (
+                escape_attr(resolve_site_href(secondary_href, home_route, page_routes, route_prefix)),
+                escape_html(home.get('secondary_label') or t('site_browse')),
+            )
+        sample = build_home_sample(home, config_dir, page_routes, home_route, route_prefix)
+        hero = (
+            '<section class="site-home-hero%s"><div class="site-home-copy">'
+            '<div class="site-home-eyebrow">%s</div><h1>%s</h1>'
+            '<p class="site-home-description">%s</p><div class="site-home-actions">%s</div>'
+            '</div>%s</section>'
+            % (
+                '' if sample else ' no-sample',
+                escape_html(eyebrow),
+                format_home_title(hero_title),
+                escape_html(description),
+                actions,
+                sample,
+            )
+        )
+        path_cards = build_home_paths(home, groups, page_routes, home_route, route_prefix)
+        sections = hero
+        if path_cards:
+            sections += (
+                '<section class="site-home-section"><div class="site-home-section-head">'
+                '<h2>%s</h2><span>%s</span></div><div class="site-path-grid">%s</div></section>'
+                % (escape_html(home.get('paths_title') or t('site_browse')), escape_html(t('site_sections')), path_cards)
+            )
+        home_links = home.get('links') or []
+        if home_links:
+            link_html = []
+            for link in home_links:
+                href = resolve_site_href(link.get('href') or '#', home_route, page_routes, route_prefix)
+                badge = '<small>%s</small>' % escape_html(link['badge']) if link.get('badge') else ''
+                link_html.append(
+                    '<a class="site-home-link" href="%s">%s%s<span>&#8594;</span></a>'
+                    % (escape_attr(href), escape_html(link.get('label') or link.get('href') or ''), badge)
+                )
+            sections += (
+                '<section class="site-home-section"><div class="site-home-links">%s</div></section>'
+                % ''.join(link_html)
+            )
+    sheet = '<article class="site-sheet">%s</article>' % sections
+    sidebar = (build_site_sidebar(site, groups, home_route, page_routes, True, pages[0]['route'],
+                                  home_route=home_route, home_active=True)
+               if site_component_enabled(site, 'sidebar') else '')
+    breadcrumb = build_site_breadcrumb(site, None, True, home_route)
+    variant_selectors = build_variant_selectors(site, home_route)
+    topbar = (build_site_topbar(site, breadcrumb, home_route, variant_selectors)
+              if site_component_enabled(site, 'topbar') else '')
+    footer = str(site.get('footer') or title)
+    icon_html = build_icon_html(icon_href if is_external_url(icon_href) else icon_href)
+    output_file = site_route_output(out_dir, home_route)
+    extra_styles_html = site_extra_asset_links(web_assets, root, 'style')
+    extra_scripts_html = site_extra_asset_links(web_assets, root, 'script')
+    styles_html = site_style_assets_html(runtime_assets, web_assets, root)
+    scripts_html = site_script_assets_html(runtime_assets, web_assets, root, search_meta_path)
+    search_tag = (
+        '<script>window.MD2HTML_SEARCH_META_URL=%s;</script>'
+        % json.dumps(root + search_meta_path)
+        if site_component_enabled(site, 'search') and search_meta_path else ''
+    )
+    runtime_settings = site_runtime_settings(site)
+    body_classes = []
+    if runtime_settings.get('reading_aid') and site_component_enabled(site, 'reading_aid'):
+        body_classes.append('site-show-reading-aid')
+    if runtime_settings.get('code_wrap'):
+        body_classes.append('site-code-wrap')
+    for component, class_name in (
+        ('sidebar', 'site-no-sidebar'),
+        ('topbar', 'site-no-topbar'),
+        ('search', 'site-no-search'),
+        ('theme', 'site-no-theme'),
+        ('footer', 'site-no-footer'),
+        ('back_to_top', 'site-no-backtop'),
+    ):
+        if not site_component_enabled(site, component):
+            body_classes.append(class_name)
+    settings_markup = build_site_settings_markup(site)
+    custom_template = load_custom_template(site, 'home', config_dir)
+    layout = str(site.get('layout') or ('custom' if custom_template else 'docs')).lower()
+    if layout not in ('docs', 'custom'):
+        raise ValueError("layout must be 'docs' or 'custom'")
+    if layout == 'custom':
+        if not custom_template:
+            raise ValueError("layout 'custom' requires templates.home")
+        styles = styles_html
+        scripts = site_settings_defaults_markup(site) + '\n' + scripts_html
+        values = {
+            'TITLE': title,
+            'PAGE_TITLE': title,
+            'DESCRIPTION': description,
+            'HTML_LANG': site.get('_html_lang') or t('html_lang'),
+            'THEME': theme,
+            'ROOT': root,
+            'ROUTE': home_route,
+            'BODY_CLASSES': ' '.join(['site-body'] + body_classes),
+            'ICON': icon_html.rstrip(),
+            'STYLES': styles,
+            'EXTRA_STYLES': extra_styles_html,
+            'SEARCH_SCRIPT': search_tag,
+            'SCRIPTS': scripts,
+            'EXTRA_SCRIPTS': extra_scripts_html,
+            'SIDEBAR': sidebar,
+            'TOPBAR': topbar,
+            'SETTINGS': settings_markup,
+            'SETTINGS_DEFAULTS': site_settings_defaults_markup(site),
+            'BREADCRUMB': breadcrumb,
+            'CONTENT': sections,
+            'HOME_CONTENT': sections,
+            'FOOTER': escape_html(footer) if site_component_enabled(site, 'footer') else '',
+        }
+        html = apply_custom_template(custom_template, values)
+    else:
+        html = render_site_template(
+            title=title,
+            description=description,
+            icon_html=icon_html,
+            html_lang=site.get('_html_lang') or t('html_lang'),
+            theme=theme,
+            root=root,
+            route=home_route,
+            sidebar=sidebar,
+            breadcrumb=breadcrumb if site_component_enabled(site, 'topbar') else '',
+            content=sheet,
+            footer=escape_html(footer),
+            raw_source='',
+            body_classes=' '.join(body_classes),
+            styles_html=styles_html,
+            scripts_html=scripts_html,
+            settings_markup=settings_markup if site_component_enabled(site, 'topbar') else '',
+            runtime_settings=runtime_settings,
+            settings_defaults_markup=site_settings_defaults_markup(site),
+            variant_selectors=variant_selectors if site_component_enabled(site, 'topbar') else '',
+        )
+    write_file(output_file, html)
+    homepage_item = {
+        'route': home_route,
+        'anchor': '',
+        'title': title,
+        'page': t('site_home'),
+        'group': '',
+        'description': description,
+        'text': description,
+    }
+    if home_search_soup is None:
+        return [homepage_item]
+    items = build_search_items(home_search_soup, home_route, title, description)
+    for item in items:
+        item['route'] = home_route
+        item['page'] = t('site_home')
+        item['group'] = ''
+        item['description'] = description
+        item['text'] = item.get('text', '')[:900]
+        item.pop('url', None)
+        item.pop('chapter', None)
+    return items or [homepage_item]
+
+
+def prepare_site_icon(icon, config_dir, out_dir):
+    if not icon:
+        return ''
+    if is_external_url(icon):
+        return icon
+    source = os.path.abspath(icon if os.path.isabs(icon) else os.path.join(config_dir, icon))
+    if not os.path.isfile(source):
+        raise FileNotFoundError("icon not found: %s" % icon)
+    destination_rel = posixpath.join('assets', os.path.basename(source))
+    destination = os.path.join(out_dir, 'assets', os.path.basename(source))
+    os.makedirs(os.path.dirname(destination), exist_ok=True)
+    shutil.copy2(source, destination)
+    record_generated_path(destination)
+    return destination_rel
+
+
+def snapshot_output_tree(out_dir):
+    result = {}
+    if not os.path.isdir(out_dir):
+        return result
+    for current, _, files in os.walk(out_dir):
+        for filename in files:
+            absolute = os.path.join(current, filename)
+            rel = os.path.relpath(absolute, out_dir).replace('\\', '/')
+            stat = os.stat(absolute)
+            result[rel] = (stat.st_size, stat.st_mtime_ns)
+    return result
+
+
+def validate_site_links(out_dir, generated_files):
+    issues = []
+    anchor_cache = {}
+
+    def anchors_for(path):
+        if path not in anchor_cache:
+            if path.lower().endswith(('.html', '.htm')):
+                try:
+                    with open(path, 'r', encoding='utf-8') as f:
+                        soup = BeautifulSoup(f.read(), 'html.parser')
+                    anchor_cache[path] = {
+                        node.get('id') for node in soup.find_all(id=True)
+                    } | {
+                        node.get('name') for node in soup.find_all('a', attrs={'name': True})
+                    }
+                except Exception:
+                    anchor_cache[path] = set()
+            else:
+                anchor_cache[path] = set()
+        return anchor_cache[path]
+
+    for rel in sorted(generated_files):
+        if not rel.lower().endswith(('.html', '.htm')):
+            continue
+        html_path = os.path.join(out_dir, *rel.split('/'))
+        if not os.path.isfile(html_path):
+            continue
+        with open(html_path, 'r', encoding='utf-8') as f:
+            soup = BeautifulSoup(f.read(), 'html.parser')
+        for tag in soup.find_all(['a', 'img', 'script', 'link', 'source']):
+            attr = 'href' if tag.name in ('a', 'link') else 'src'
+            value = tag.get(attr)
+            if not value or value.startswith(('#', '//')) or re.match(r'^[a-zA-Z][a-zA-Z0-9+.\-]*:', value):
+                continue
+            parsed = urllib.parse.urlsplit(value)
+            raw_path = urllib.parse.unquote(parsed.path)
+            if not raw_path:
+                target_path = html_path
+            elif raw_path.startswith('/'):
+                target_path = os.path.abspath(os.path.join(out_dir, raw_path.lstrip('/')))
+            else:
+                target_path = os.path.abspath(os.path.join(os.path.dirname(html_path), raw_path))
+            if os.path.isdir(target_path):
+                target_path = os.path.join(target_path, 'index.html')
+            if not target_path.startswith(os.path.abspath(out_dir) + os.sep) and target_path != os.path.abspath(out_dir):
+                issues.append((rel, value, 'outside output directory'))
+                continue
+            if not os.path.exists(target_path):
+                issues.append((rel, value, 'missing target'))
+                continue
+            if parsed.fragment and target_path.lower().endswith(('.html', '.htm')):
+                fragment = urllib.parse.unquote(parsed.fragment)
+                if fragment not in anchors_for(target_path):
+                    issues.append((rel, value, 'missing anchor #%s' % fragment))
+    return issues
+
+
+def load_build_manifest(out_dir):
+    path = os.path.join(out_dir, '.md2html-manifest.json')
+    if not os.path.isfile(path):
+        return set()
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        files = data.get('files') or []
+        return {
+            item.replace('\\', '/') for item in files
+            if isinstance(item, str) and not item.startswith(('/', '..')) and '..' not in item.split('/')
+        }
+    except Exception:
+        return set()
+
+
+def clean_stale_generated_files(out_dir, previous, current):
+    stale = sorted(previous - current, key=lambda value: value.count('/'), reverse=True)
+    removed = 0
+    for rel in stale:
+        target = os.path.abspath(os.path.join(out_dir, *rel.split('/')))
+        if not target.startswith(os.path.abspath(out_dir) + os.sep) or not os.path.isfile(target):
+            continue
+        os.remove(target)
+        removed += 1
+        parent = os.path.dirname(target)
+        root = os.path.abspath(out_dir)
+        while parent.startswith(root + os.sep):
+            try:
+                os.rmdir(parent)
+            except OSError:
+                break
+            parent = os.path.dirname(parent)
+    return removed
+
+
+def resolved_build_settings(config, *, toc_depth=None, theme=None, lang=None, strict=None,
+                            check=False, clean=None, shared_runtime=None):
+    build = config.get('build') if isinstance(config.get('build'), dict) else {}
+    result = {
+        'toc_depth': int(toc_depth if toc_depth is not None else build.get('toc_depth', config.get('toc_depth', 3))),
+        'theme': theme or build.get('theme') or config.get('theme') or 'light',
+        'lang': lang or build.get('lang') or 'zh',
+        'strict': bool(strict if strict is not None else (build.get('strict', False) or check)),
+        'clean': bool(clean if clean is not None else build.get('clean', True)),
+        'shared_runtime': bool(shared_runtime if shared_runtime is not None else build.get('shared_runtime', True)),
+    }
+    if result['theme'] not in ('light', 'dark', 'auto'):
+        raise ValueError("site theme must be light, dark or auto")
+    if result['lang'] not in ('zh', 'en'):
+        raise ValueError("build.lang must be zh or en")
+    return result
+
+
+def prepare_site_variants(config, config_dir, variables=None):
+    variant_configs = config.get('variants')
+    if not variant_configs:
+        return [{
+            'config': copy.deepcopy(config),
+            'meta': {
+                'id': 'default',
+                'label': config.get('title') or 'Docs',
+                'locale': config.get('locale') or '',
+                'locale_label': config.get('locale_label') or '',
+                'version': config.get('version') or '',
+                'version_label': config.get('version_label') or config.get('version') or '',
+                'route_prefix': '',
+                'home_route': '',
+            },
+        }]
+    if not isinstance(variant_configs, list):
+        raise ValueError("variants must be an array")
+    control_keys = {
+        'id', 'label', 'locale', 'locale_label', 'version', 'version_label',
+        'route_prefix', 'prefix', 'ui_lang', 'lang',
+    }
+    result = []
+    for index, variant in enumerate(variant_configs):
+        if not isinstance(variant, dict):
+            raise ValueError("variants[%d] must be an object" % index)
+        merged = copy.deepcopy(config)
+        merged.pop('variants', None)
+        for key, value in variant.items():
+            if key not in control_keys:
+                merged[key] = copy.deepcopy(value)
+        if 'pages' in variant and 'nav' not in variant:
+            merged.pop('nav', None)
+        if 'nav' in variant and 'pages' not in variant:
+            merged.pop('pages', None)
+        prefix = normalize_site_route(variant.get('route_prefix') or variant.get('prefix') or '')
+        variant_id = str(variant.get('id') or ('variant-%d' % (index + 1)))
+        locale = str(variant.get('locale') or variant.get('lang') or '')
+        version = str(variant.get('version') or '')
+        ui_lang = str(variant.get('ui_lang') or '')
+        if not ui_lang and locale:
+            ui_lang = 'zh' if locale.lower().startswith('zh') else 'en'
+        merged['_variant_lang'] = ui_lang
+        merged['_html_lang'] = str(variant.get('lang') or merged.get('_variant_lang') or merged.get('html_lang') or '')
+        result.append({
+            'config': merged,
+            'meta': {
+                'id': variant_id,
+                'label': str(variant.get('label') or locale or version or variant_id),
+                'locale': locale,
+                'locale_label': str(variant.get('locale_label') or locale),
+                'version': version,
+                'version_label': str(variant.get('version_label') or version),
+                'route_prefix': prefix,
+                'home_route': prefix,
+            },
+        })
+    return result
+
+
+def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None, strict=None,
+               check=False, clean=None, shared_runtime=None, variables=None, icon=None):
+    config_path = os.path.abspath(config_path)
+    config_dir = os.path.dirname(config_path)
+    with open(config_path, 'r', encoding='utf-8-sig') as f:
+        raw_config = json.load(f)
+    if not isinstance(raw_config, dict):
+        raise ValueError("site configuration root must be an object")
+    configured_variables = ((raw_config.get('build') or {}).get('variables') if isinstance(raw_config.get('build'), dict) else None) \
+        or raw_config.get('variables') or {}
+    if not isinstance(configured_variables, dict):
+        raise ValueError("variables must be an object")
+    variables = dict(configured_variables, **(variables or {}))
+    raw_config = apply_vars_recursive(raw_config, variables)
+    build = resolved_build_settings(
+        raw_config, toc_depth=toc_depth, theme=theme, lang=lang, strict=strict,
+        check=check, clean=clean, shared_runtime=shared_runtime,
+    )
+    set_lang(build['lang'])
+    if out_dir is None:
+        out_dir = (raw_config.get('build') or {}).get('out_dir') or raw_config.get('out_dir') \
+            or os.path.join(config_dir, 'site')
+    out_dir = os.path.abspath(out_dir)
+    os.makedirs(out_dir, exist_ok=True)
+    global GENERATED_TRACKER
+    GENERATED_TRACKER = set()
+    previous_generated = load_build_manifest(out_dir)
+
+    variants = prepare_site_variants(raw_config, config_dir, variables)
+    prepared = []
+    all_variant_meta = []
+    for variant in variants:
+        site = variant['config']
+        pages, groups, source_map = load_site_model(
+            site, config_dir, variables, route_prefix=variant['meta']['route_prefix']
+        )
+        variant['pages'] = pages
+        variant['groups'] = groups
+        variant['source_map'] = source_map
+        variant['meta']['home_route'] = variant['meta']['route_prefix']
+        variant['meta']['home_enabled'] = isinstance(site.get('home'), dict)
+        variant['meta']['first_route'] = pages[0]['route']
+        all_variant_meta.append(variant['meta'])
+        prepared.append(variant)
+
+    global_source_map = {}
+    for variant in prepared:
+        for source_key, route in variant['source_map'].items():
+            global_source_map.setdefault(source_key, route)
+
+    shared_site = raw_config
+    asset_mappings = prepare_site_assets(raw_config, config_dir, out_dir)
+    web_assets = prepare_custom_web_assets(raw_config, config_dir, out_dir)
+    icon_value = icon or raw_config.get('icon') or ''
+    if icon and not is_external_url(icon):
+        icon = os.path.abspath(icon)
+    icon_href = prepare_site_icon(icon_value, config_dir, out_dir)
+    runtime_assets_by_lang = {}
+    if build['shared_runtime']:
+        variant_langs = {
+            item['config'].get('_variant_lang') or build['lang'] for item in prepared
+        }
+        for runtime_lang in variant_langs:
+            runtime_lang = runtime_lang if runtime_lang in ('zh', 'en') else build['lang']
+            set_lang(runtime_lang)
+            runtime_assets_by_lang[runtime_lang] = build_runtime_assets(out_dir)
+        set_lang(build['lang'])
+
+    all_search_items = []
+    page_count = 0
+    for variant in prepared:
+        site = variant['config']
+        meta = variant['meta']
+        variant_ui_lang = site.get('_variant_lang') or build['lang']
+        if variant_ui_lang not in ('zh', 'en'):
+            variant_ui_lang = 'en' if str(site.get('_html_lang') or '').lower().startswith('en') else 'zh'
+        set_lang(variant_ui_lang)
+        runtime_assets = runtime_assets_by_lang.get(variant_ui_lang)
+        site_theme = theme or site.get('theme') or build['theme']
+        site['layout'] = str(site.get('layout') or ('custom' if (site.get('templates') or {}) else 'docs')).lower()
+        site['_home_route'] = meta['home_route']
+        site['_route_prefix'] = meta['route_prefix']
+        site['_variants'] = all_variant_meta
+        site['_variant_meta'] = meta
+        site['_global_source_map'] = global_source_map
+        site['_html_lang'] = site.get('_html_lang') or t('html_lang')
+        pages = variant['pages']
+        groups = variant['groups']
+        page_routes = {page['route'] for page in pages}
+        search_meta_path = 'search/meta-pending.js' if site_component_enabled(site, 'search') else ''
+        if meta['home_enabled']:
+            all_search_items.extend(render_site_home(
+                site, config_dir, pages, groups, page_routes, out_dir, site_theme, icon_href,
+                variant['source_map'], asset_mappings, web_assets, build['toc_depth'],
+                runtime_assets, search_meta_path, meta['home_route'],
+            ))
+            page_count += 1
+        for index, page in enumerate(pages):
+            items, _ = render_site_document(
+                page, pages, index, site, groups, page_routes, variant['source_map'],
+                asset_mappings, config_dir, out_dir, site_theme, build['toc_depth'], icon_href,
+                web_assets, meta['home_enabled'], runtime_assets, search_meta_path,
+            )
+            all_search_items.extend(items)
+            page_count += 1
+    # Build one combined search index after all language/version variants are rendered.
+    search_needed = any(site_component_enabled(item['config'], 'search') for item in prepared)
+    if search_needed:
+        search_meta_path = build_search_assets(out_dir, all_search_items, raw_config)
+        # Variant pages need the final content-addressed metadata path.
+        meta_stub = search_meta_path
+        for variant in prepared:
+            site = variant['config']
+            if not site_component_enabled(site, 'search'):
+                continue
+            variant_ui_lang = site.get('_variant_lang') or build['lang']
+            if variant_ui_lang not in ('zh', 'en'):
+                variant_ui_lang = 'en' if str(site.get('_html_lang') or '').lower().startswith('en') else 'zh'
+            set_lang(variant_ui_lang)
+            runtime_assets = runtime_assets_by_lang.get(variant_ui_lang)
+            pages = variant['pages']
+            meta = variant['meta']
+            page_routes = {page['route'] for page in pages}
+            site_theme = theme or site.get('theme') or build['theme']
+            site['_home_route'] = meta['home_route']
+            site['_route_prefix'] = meta['route_prefix']
+            site['_variants'] = all_variant_meta
+            site['_variant_meta'] = meta
+            site['_global_source_map'] = global_source_map
+            site['_html_lang'] = site.get('_html_lang') or t('html_lang')
+            if meta['home_enabled']:
+                render_site_home(
+                    site, config_dir, pages, variant['groups'], page_routes, out_dir,
+                    site_theme, icon_href, variant['source_map'], asset_mappings, web_assets,
+                    build['toc_depth'], runtime_assets, meta_stub, meta['home_route'],
+                )
+            for index, page in enumerate(pages):
+                render_site_document(
+                    page, pages, index, site, variant['groups'], page_routes,
+                    variant['source_map'], asset_mappings, config_dir, out_dir,
+                    site_theme, build['toc_depth'], icon_href, web_assets,
+                    meta['home_enabled'], runtime_assets, meta_stub,
+                )
+    # GitHub Pages runs Jekyll by default; this output is already complete static HTML.
+    write_file(os.path.join(out_dir, '.nojekyll'), '')
+    generated = {
+        os.path.relpath(path, out_dir).replace('\\', '/')
+        for path in GENERATED_TRACKER
+        if os.path.exists(path) and os.path.abspath(path) != os.path.abspath(os.path.join(out_dir, '.md2html-manifest.json'))
+    }
+    removed = 0
+    if build['clean']:
+        removed = clean_stale_generated_files(out_dir, previous_generated, generated)
+        legacy_search_bundle = os.path.join(out_dir, 'search-index.js')
+        if os.path.isfile(legacy_search_bundle) and 'search-index.js' not in generated:
+            os.remove(legacy_search_bundle)
+            removed += 1
+        if removed:
+            print(t('site_clean_removed', n=removed))
+    issues = validate_site_links(out_dir, generated)
+    if issues:
+        for source, value, reason in issues:
+            print("link check: %s -> %s (%s)" % (source, value, reason), file=sys.stderr)
+        print(t('site_validate_failed', n=len(issues)), file=sys.stderr)
+        if build['strict']:
+            GENERATED_TRACKER = None
+            raise ValueError(t('site_validate_failed', n=len(issues)))
+    write_file(
+        os.path.join(out_dir, '.md2html-manifest.json'),
+        json.dumps({'version': 1, 'files': sorted(generated)}, ensure_ascii=False, indent=2),
+    )
+    set_lang(build['lang'])
+    GENERATED_TRACKER = None
+    print(t('site_done', n=page_count, out=out_dir))
+    return out_dir
 
 
 def convert_single(md_content, output_file, toc_depth, theme, icon=None):
@@ -1131,13 +4261,27 @@ def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light", lang="zh",
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Markdown转HTML工具 - 代码高亮、自定义区块、自动大纲、章节分页与文件跳转',
-        epilog='示例: python mdapi2html.py input.md output.html')
+        description='Markdown转HTML工具 - 代码高亮、自定义区块、章节分页与多页文档站构建',
+        epilog='示例: python mdapi2html.py input.md output.html  |  '
+               'python mdapi2html.py --site site.json --outdir dist')
     parser.add_argument('input', nargs='?', help='输入 Markdown 文件或目录')
     parser.add_argument('output', nargs='?', help='输出 HTML 文件（目录模式可用 --outdir）')
-    parser.add_argument('--toc-depth', type=int, default=3, help='大纲提取层级，默认 3（h1-h3）')
-    parser.add_argument('--theme', choices=['light', 'dark', 'auto'], default='light', help='默认主题，默认 light')
-    parser.add_argument('--lang', choices=['zh', 'en'], default='zh', help='界面语言 / UI language: zh | en（默认 zh）')
+    parser.add_argument('--site', metavar='SITE_JSON',
+                        help='从 JSON 清单构建可组合的多页文档站；布局、部件和模板由调用者选择')
+    parser.add_argument('--toc-depth', type=int, default=None,
+                        help='大纲提取层级；普通模式默认 3，站点模式优先读取 build.toc_depth')
+    parser.add_argument('--theme', choices=['light', 'dark', 'auto'], default=None,
+                        help='默认主题；普通模式默认 light，站点模式优先读取配置')
+    parser.add_argument('--lang', choices=['zh', 'en'], default=None,
+                        help='界面语言 / UI language；普通模式默认 zh，站点模式读取 build.lang')
+    parser.add_argument('--strict', action=argparse.BooleanOptionalAction, default=None,
+                        help='严格校验本地链接、资源和锚点，发现问题时构建失败')
+    parser.add_argument('--check', action='store_true',
+                        help='构建并执行严格静态检查（等同 --strict）')
+    parser.add_argument('--clean', action=argparse.BooleanOptionalAction, default=None,
+                        help='清理上次构建清单中已不再生成的旧文件')
+    parser.add_argument('--shared-runtime', action=argparse.BooleanOptionalAction, default=None,
+                        help='将站点公共 CSS/JS 输出为带内容哈希的共享文件')
     parser.add_argument('--all', action='store_true', help='批量转换目录下所有 .md')
     parser.add_argument('--outdir', default=None, help='批量模式输出目录')
     parser.add_argument('--var', action='append', default=[], metavar='KEY=VALUE',
@@ -1153,7 +4297,19 @@ def main():
         key, value = item.split('=', 1)
         variables[key.strip()] = value
 
-    set_lang(args.lang)
+    set_lang(args.lang or 'zh')
+
+    if args.site:
+        site_output = args.outdir or args.output
+        try:
+            build_site(args.site, out_dir=site_output, toc_depth=args.toc_depth,
+                       theme=args.theme, lang=args.lang, strict=args.strict, check=args.check,
+                       clean=args.clean, shared_runtime=args.shared_runtime,
+                       variables=variables, icon=args.icon)
+        except Exception as e:
+            print(t('site_error', e=e), file=sys.stderr)
+            sys.exit(1)
+        return
 
     input_file = args.input
     output_file = args.output
@@ -1167,16 +4323,18 @@ def main():
         print(t('err_no_input', f=input_file))
         sys.exit(1)
 
-    theme = args.theme   # 'auto' 透传：由页面 JS 按系统偏好处理；light/dark 显式固定
+    theme = args.theme or 'light'   # 'auto' 透传：由页面 JS 按系统偏好处理
+    normal_toc_depth = args.toc_depth if args.toc_depth is not None else 3
+    normal_lang = args.lang or 'zh'
     if args.all or os.path.isdir(input_file):
         out_dir = args.outdir or (output_file if output_file and not output_file.lower().endswith('.html') else None)
-        convert_all(input_file, out_dir=out_dir, toc_depth=args.toc_depth, theme=theme,
-                    lang=args.lang, variables=variables, icon=args.icon)
+        convert_all(input_file, out_dir=out_dir, toc_depth=normal_toc_depth, theme=theme,
+                    lang=normal_lang, variables=variables, icon=args.icon)
     else:
         if not output_file:
             output_file = os.path.splitext(input_file)[0] + '.html'
-        convert_file(input_file, output_file, toc_depth=args.toc_depth, theme=theme,
-                     lang=args.lang, variables=variables, icon=args.icon)
+        convert_file(input_file, output_file, toc_depth=normal_toc_depth, theme=theme,
+                     lang=normal_lang, variables=variables, icon=args.icon)
 
 
 if __name__ == "__main__":
