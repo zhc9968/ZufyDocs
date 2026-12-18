@@ -2008,7 +2008,7 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
 }
 .site-toc-indicator {
     position: absolute;
-    left: 4px;
+    left: 0;
     top: 0;
     z-index: 3;
     width: 3px;
@@ -2022,7 +2022,7 @@ body.site-toc-collapsed .site-toc-indicator { display: none; }
 .site-search-results { position: absolute; }
 .site-search-list-indicator {
     position: absolute;
-    left: 4px;
+    left: 0;
     z-index: 2;
     width: 3px;
     height: 0;
@@ -2035,7 +2035,7 @@ body.site-toc-collapsed .site-toc-indicator { display: none; }
 .site-sidebar-scroll > nav { position: relative; }
 .site-nav-indicator {
     position: absolute;
-    left: 4px;
+    left: 0;
     top: 0;
     z-index: 3;
     width: 3px;
@@ -2659,7 +2659,7 @@ SITE_JS = r'''
         if (!link) return null;
         return {
             top: link.offsetTop + link.offsetHeight * 0.2,
-            left: link.offsetLeft + 4,
+            left: link.offsetLeft,
             height: link.offsetHeight * 0.6
         };
     }
@@ -2763,7 +2763,7 @@ SITE_JS = r'''
             tocIndicator.style.opacity = '0';
             return;
         }
-        tocIndicator.style.left = (link.offsetLeft + 4) + 'px';
+        tocIndicator.style.left = link.offsetLeft + 'px';
         tocIndicator.style.height = (link.offsetHeight * 0.6) + 'px';
         tocIndicator.style.opacity = '1';
         animateListIndicator(tocIndicator, link.offsetTop + link.offsetHeight * 0.2, animate === true);
@@ -2932,7 +2932,7 @@ SITE_JS = r'''
         var targetTop = row.offsetTop + row.offsetHeight * 0.2;
         var shouldAnimate = indicator.style.opacity === '1' && !!indicator._indicatorMotion;
         indicator.style.height = (row.offsetHeight * 0.6) + 'px';
-        indicator.style.left = '4px';
+        indicator.style.left = '0px';
         indicator.style.opacity = '1';
         animateListIndicator(indicator, targetTop, shouldAnimate);
     }
