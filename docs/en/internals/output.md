@@ -2,11 +2,11 @@
 
 ## Generated files
 
-Every route writes `index.html` and raw `index.md`. Site roots also contain `.nojekyll`, `.lumora-manifest.json`, `search.json`, content-hashed runtime assets, and search shards.
+Every route writes `index.html` and raw `index.md`. Site roots also contain `.nojekyll`, `.zufydocs-manifest.json`, `search.json`, content-hashed runtime assets, and search shards.
 
 ## Tracking
 
-All writes and asset copies register their absolute paths in a build-local tracker. At the end, the tracker becomes the sorted relative file list in `.lumora-manifest.json`.
+All writes and asset copies register their absolute paths in a build-local tracker. At the end, the tracker becomes the sorted relative file list in `.zufydocs-manifest.json`.
 
 ## Cleanup
 

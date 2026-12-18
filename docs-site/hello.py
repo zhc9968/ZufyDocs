@@ -1,6 +1,6 @@
-import lumora
+import zufydocs
 
-lumora.build_site(
+zufydocs.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,

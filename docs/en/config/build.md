@@ -2,7 +2,7 @@
 
 ## Build fields
 
-`out_dir` chooses the config default output. `theme`, `lang`, and `toc_depth` set rendering defaults. `strict` fails on broken local references. `clean` removes stale manifest-owned files. `shared_runtime` publishes content-hashed CSS and JavaScript under `assets/lumora/`.
+`out_dir` chooses the config default output. `theme`, `lang`, and `toc_depth` set rendering defaults. `strict` fails on broken local references. `clean` removes stale manifest-owned files. `shared_runtime` publishes content-hashed CSS and JavaScript under `assets/zufydocs/`.
 
 `default_locale` (default `en`) is the fallback when browser languages match no variant. `auto_locale` (default `true`) redirects an implicit default-prefix route to the matching language on first load. A saved choice from the flag menu wins; explicit prefixes such as `/en/` never redirect.
 

@@ -3,8 +3,8 @@
 ## 命令行形式
 
 ```text
-python lumora.py input.md output.html [options]
-python lumora.py --site site.json --outdir dist/ [options]
+python zufydocs.py input.md output.html [options]
+python zufydocs.py --site site.json --outdir dist/ [options]
 ```
 
 ## 转换参数
@@ -38,9 +38,9 @@ python lumora.py --site site.json --outdir dist/ [options]
 ## Python 调用
 
 ```python
-import lumora
+import zufydocs
 
-Lumora.convert_file(
+ZufyDocs.convert_file(
     "guide.md",
     "guide.html",
     toc_depth=3,
@@ -49,7 +49,7 @@ Lumora.convert_file(
     variables={"VERSION": "1.0"},
 )
 
-lumora.build_site(
+zufydocs.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,

@@ -1,4 +1,4 @@
-# Lumora
+# ZufyDocs
 
 > 一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。
 
@@ -6,11 +6,11 @@
 
 把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
 
-**在线文档（推荐阅读）：** <https://zhc9968.github.io/lumora/>
+**在线文档（推荐阅读）：** <https://zhc9968.github.io/zufydocs/>
 
-- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：<https://zhc9968.github.io/lumora/api/>）
+- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：<https://zhc9968.github.io/zufydocs/api/>）
 
-- 仓库：GitHub <https://github.com/zhc9968/lumora> · Gitee <https://gitee.com/zhc9968/lumora>
+- 仓库：GitHub <https://github.com/zhc9968/zufydocs> · Gitee <https://gitee.com/zhc9968/zufydocs>
 - 许可证：MIT
 
 ## 特性
@@ -37,7 +37,7 @@ pip install markdown pygments beautifulsoup4
 转换单个文件：
 
 ```bash
-python lumora.py input.md output.html
+python zufydocs.py input.md output.html
 ```
 
 输出的 `output.html` 已包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
@@ -60,7 +60,7 @@ python lumora.py input.md output.html
 正文……
 ```
 
-执行 `python lumora.py guide.md guide.html` 会生成：
+执行 `python zufydocs.py guide.md guide.html` 会生成：
 
 ```text
 guide.html       # 索引页：前言 + 章节预览卡片
@@ -93,7 +93,7 @@ docs/
 ```
 
 ```bash
-python lumora.py --all docs/ --outdir site/
+python zufydocs.py --all docs/ --outdir site/
 ```
 
 所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。
@@ -103,7 +103,7 @@ python lumora.py --all docs/ --outdir site/
 `--all` 适合批量转换若干独立单页。`--site` 的职责是读取调用者提供的页面、路由、资源和可选布局，不会要求 API 文档必须长成某个固定样子：
 
 ```bash
-python lumora.py --site site.json --outdir dist/
+python zufydocs.py --site site.json --outdir dist/
 ```
 
 清单示例：
@@ -192,11 +192,11 @@ python lumora.py --site site.json --outdir dist/
 
 文档不需要分组时，可省略 `nav`，直接提供 `"pages": [...]`；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。
 
-导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.lumora-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
+导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.zufydocs-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
 
 页面级布局参数放在 `ui.layout` 与 `ui.spacing`：侧栏宽度范围、顶栏高度、画布/正文最大宽度、页内目录宽度和折叠宽度、主区域及文档/首页四周间距都可由调用者设置。列表行高、指示器、圆角、颜色、控件尺寸与动画属于内置的 ZufyUI 风格，不混入页面布局配置。
 
-`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/lumora/runtime-<hash>.css|js`，避免每一页重复内嵌。
+`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/zufydocs/runtime-<hash>.css|js`，避免每一页重复内嵌。
 
 `layout: "docs"` 只是可选的布局预设。`components` 可逐项选择 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`；未指定的组件保持该预设的默认值。不提供 `home` 时不会擅自生成首页；若需要完全自定义首页内容，可写 `"home": { "source": "docs/home.md" }`，它会按普通 Markdown 转换，而不是套 Hero 模板。
 
@@ -258,8 +258,8 @@ python lumora.py --site site.json --outdir dist/
 ## 项目结构
 
 ```text
-Lumora/
-├── lumora.py     # 主程序（单文件）
+ZufyDocs/
+├── zufydocs.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
 ├── README.html       # 由本工具生成的文档（中文）

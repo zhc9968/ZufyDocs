@@ -79,7 +79,7 @@ I18N = {
         'site_start': '开始阅读',
         'site_browse': '按主题浏览',
         'site_sections': '从概念到实现',
-        'site_built': '由 Lumora 生成',
+        'site_built': '由 ZufyDocs 生成',
         'site_error': '站点构建失败: {e}',
         'site_done': '站点构建完成: {n} 个页面 -> {out}',
         'site_no_pages': '站点配置中没有任何文档页面',
@@ -156,7 +156,7 @@ I18N = {
         'site_start': 'Start reading',
         'site_browse': 'Browse by topic',
         'site_sections': 'From concepts to implementation',
-        'site_built': 'Generated with Lumora',
+        'site_built': 'Generated with ZufyDocs',
         'site_error': 'Site build failed: {e}',
         'site_done': 'Site generated: {n} page(s) -> {out}',
         'site_no_pages': 'The site configuration contains no documentation pages',
@@ -749,7 +749,7 @@ JS = r'''
     // -------- 主题切换 --------
     var themeBtn = document.getElementById('themeToggle');
     var saved = null;
-    try { saved = localStorage.getItem('lumora-theme'); } catch (e) {}
+    try { saved = localStorage.getItem('zufydocs-theme'); } catch (e) {}
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     var initial = root.getAttribute('data-theme');
     var theme = saved || ((initial && initial !== 'auto') ? initial : (prefersDark ? 'dark' : 'light'));
@@ -760,7 +760,7 @@ JS = r'''
     applyTheme(theme);
     if (themeBtn) themeBtn.addEventListener('click', function () {
         theme = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
-        try { localStorage.setItem('lumora-theme', theme); } catch (e) {}
+        try { localStorage.setItem('zufydocs-theme', theme); } catch (e) {}
         applyTheme(theme);
     });
 
@@ -768,10 +768,10 @@ JS = r'''
     var collapseBtn = document.getElementById('tocCollapse');
     var showBtn = document.getElementById('tocToggle');
     var collapsed = false;
-    try { collapsed = localStorage.getItem('lumora-sidebar-collapsed') === '1'; } catch (e) {}
+    try { collapsed = localStorage.getItem('zufydocs-sidebar-collapsed') === '1'; } catch (e) {}
     function applyCollapse(c) {
         document.body.classList.toggle('toc-collapsed', c);
-        try { localStorage.setItem('lumora-sidebar-collapsed', c ? '1' : '0'); } catch (e) {}
+        try { localStorage.setItem('zufydocs-sidebar-collapsed', c ? '1' : '0'); } catch (e) {}
     }
     applyCollapse(collapsed);
     if (collapseBtn) collapseBtn.addEventListener('click', function () { applyCollapse(true); });
@@ -779,7 +779,7 @@ JS = r'''
 
     // -------- 大纲逐级折叠（记忆） --------
     var tocState = {};
-    try { tocState = JSON.parse(localStorage.getItem('lumora-toc-state') || '{}'); } catch (e) { tocState = {}; }
+    try { tocState = JSON.parse(localStorage.getItem('zufydocs-toc-state') || '{}'); } catch (e) { tocState = {}; }
     document.querySelectorAll('.toc-caret[data-toc]').forEach(function (btn) {
         var slug = btn.getAttribute('data-toc');
         var li = btn.closest('li');
@@ -788,7 +788,7 @@ JS = r'''
             e.preventDefault(); e.stopPropagation();
             li.classList.toggle('collapsed');
             tocState[slug] = li.classList.contains('collapsed');
-            try { localStorage.setItem('lumora-toc-state', JSON.stringify(tocState)); } catch (err) {}
+            try { localStorage.setItem('zufydocs-toc-state', JSON.stringify(tocState)); } catch (err) {}
         });
     });
 
@@ -2427,14 +2427,14 @@ SITE_JS = r'''
 (function () {
     var root = document.documentElement;
     var body = document.body;
-    var siteUi = window.LUMORA_UI || {
+    var siteUi = window.ZUFYDOCS_UI || {
         layout: { sidebarWidth: 268, sidebarMinWidth: 220, sidebarMaxWidth: 360 }
     };
 
     // -------- 主题 --------
     var themeBtn = document.getElementById('siteThemeToggle');
     var savedTheme = null;
-    try { savedTheme = localStorage.getItem('lumora-theme'); } catch (e) {}
+    try { savedTheme = localStorage.getItem('zufydocs-theme'); } catch (e) {}
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     var initialTheme = root.getAttribute('data-theme');
     var theme = savedTheme || ((initialTheme && initialTheme !== 'auto') ? initialTheme : (prefersDark ? 'dark' : 'light'));
@@ -2448,7 +2448,7 @@ SITE_JS = r'''
     applyTheme(theme);
     if (themeBtn) themeBtn.addEventListener('click', function () {
         theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('lumora-theme', theme); } catch (e) {}
+        try { localStorage.setItem('zufydocs-theme', theme); } catch (e) {}
         applyTheme(theme);
     });
 
@@ -2461,7 +2461,7 @@ SITE_JS = r'''
     var siteSettings = {};
     Object.keys(settingsDefaults).forEach(function (key) { siteSettings[key] = settingsDefaults[key]; });
     try {
-        var savedSettings = JSON.parse(localStorage.getItem('lumora-site-settings') || 'null');
+        var savedSettings = JSON.parse(localStorage.getItem('zufydocs-site-settings') || 'null');
         if (savedSettings && typeof savedSettings === 'object') {
             Object.keys(siteSettings).forEach(function (key) {
                 if (typeof savedSettings[key] === 'boolean') siteSettings[key] = savedSettings[key];
@@ -2474,7 +2474,7 @@ SITE_JS = r'''
     var settingsReset = document.getElementById('siteSettingsReset');
     var settingInputs = Array.prototype.slice.call(document.querySelectorAll('[data-site-setting]'));
     function saveSettings() {
-        try { localStorage.setItem('lumora-site-settings', JSON.stringify(siteSettings)); } catch (e) {}
+        try { localStorage.setItem('zufydocs-site-settings', JSON.stringify(siteSettings)); } catch (e) {}
     }
     function applySiteSettings() {
         body.classList.toggle('site-show-reading-aid', siteSettings.readingAid === true);
@@ -2508,7 +2508,7 @@ SITE_JS = r'''
     if (settingsReset) settingsReset.addEventListener('click', function () {
         siteSettings = {};
         Object.keys(settingsDefaults).forEach(function (key) { siteSettings[key] = settingsDefaults[key]; });
-        try { localStorage.removeItem('lumora-site-settings'); } catch (e) {}
+        try { localStorage.removeItem('zufydocs-site-settings'); } catch (e) {}
         applySiteSettings();
     });
     document.addEventListener('click', function (event) {
@@ -2548,7 +2548,7 @@ SITE_JS = r'''
         });
         localeMenu.querySelectorAll('.site-locale-option').forEach(function (option) {
             option.addEventListener('click', function () {
-                try { localStorage.setItem('lumora-site-locale', option.getAttribute('data-locale')); } catch (e) {}
+                try { localStorage.setItem('zufydocs-site-locale', option.getAttribute('data-locale')); } catch (e) {}
                 window.location.href = option.getAttribute('data-href');
             });
         });
@@ -2564,14 +2564,14 @@ SITE_JS = r'''
     var resizeHandle = document.getElementById('siteResizeHandle');
     var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: siteUi.layout.sidebarWidth };
     try {
-        var storedSidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
+        var storedSidebar = JSON.parse(localStorage.getItem('zufydocs-site-sidebar') || 'null');
         if (storedSidebar) {
             sidebarState.collapsed = storedSidebar.collapsed === true;
             if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, storedSidebar.width));
         }
     } catch (e) {}
     function saveSidebar() {
-        try { localStorage.setItem('lumora-site-sidebar', JSON.stringify(sidebarState)); } catch (e) {}
+        try { localStorage.setItem('zufydocs-site-sidebar', JSON.stringify(sidebarState)); } catch (e) {}
     }
     function applySidebar() {
         var collapsed = desktopQuery.matches && sidebarState.collapsed;
@@ -2646,11 +2646,11 @@ SITE_JS = r'''
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-sidebar .site-nav-home, .site-sidebar .site-nav-link'));
     function saveNavScroll() {
         if (!navScroller) return;
-        try { sessionStorage.setItem('lumora-nav-scroll', String(navScroller.scrollTop)); } catch (e) {}
+        try { sessionStorage.setItem('zufydocs-nav-scroll', String(navScroller.scrollTop)); } catch (e) {}
     }
     if (navScroller) {
         var savedNavScroll = NaN;
-        try { savedNavScroll = Number(sessionStorage.getItem('lumora-nav-scroll')); } catch (e) {}
+        try { savedNavScroll = Number(sessionStorage.getItem('zufydocs-nav-scroll')); } catch (e) {}
         if (Number.isFinite(savedNavScroll) && savedNavScroll >= 0) {
             navScroller.scrollTop = savedNavScroll;
             requestAnimationFrame(function () { navScroller.scrollTop = savedNavScroll; });
@@ -2701,7 +2701,7 @@ SITE_JS = r'''
     var currentNavGeometry = navIndicatorGeometry(activeNavLink);
     if (navIndicator && currentNavGeometry) {
         var previousNavGeometry = null;
-        try { previousNavGeometry = JSON.parse(sessionStorage.getItem('lumora-nav-indicator') || 'null'); } catch (e) {}
+        try { previousNavGeometry = JSON.parse(sessionStorage.getItem('zufydocs-nav-indicator') || 'null'); } catch (e) {}
         if (previousNavGeometry && Number.isFinite(previousNavGeometry.top)) {
             navIndicator.style.left = previousNavGeometry.left + 'px';
             navIndicator.style.height = previousNavGeometry.height + 'px';
@@ -2716,7 +2716,7 @@ SITE_JS = r'''
                 var next = navIndicatorGeometry(link);
                 if (next && link.hasAttribute('href')) {
                     try {
-                        sessionStorage.setItem('lumora-nav-indicator', JSON.stringify(currentNavGeometry || next));
+                        sessionStorage.setItem('zufydocs-nav-indicator', JSON.stringify(currentNavGeometry || next));
                         saveNavScroll();
                     } catch (e) {}
                 }
@@ -2727,12 +2727,12 @@ SITE_JS = r'''
     // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
     var tocCollapse = document.getElementById('siteTocCollapse');
     var tocCollapsed = false;
-    try { tocCollapsed = localStorage.getItem('lumora-site-toc-collapsed') === '1'; } catch (e) {}
+    try { tocCollapsed = localStorage.getItem('zufydocs-site-toc-collapsed') === '1'; } catch (e) {}
     function applyTocCollapsed(value) {
         tocCollapsed = value === true;
         body.classList.toggle('site-toc-collapsed', tocCollapsed);
         if (tocCollapse) tocCollapse.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
-        try { localStorage.setItem('lumora-site-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (e) {}
+        try { localStorage.setItem('zufydocs-site-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (e) {}
     }
     applyTocCollapsed(tocCollapsed);
     if (tocCollapse) tocCollapse.addEventListener('click', function () {
@@ -2740,7 +2740,7 @@ SITE_JS = r'''
         requestAnimationFrame(refreshTocLayout);
     });
     var tocState = {};
-    try { tocState = JSON.parse(localStorage.getItem('lumora-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
+    try { tocState = JSON.parse(localStorage.getItem('zufydocs-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
     document.querySelectorAll('.site-toc .toc-caret[data-toc]').forEach(function (button) {
         var slug = button.getAttribute('data-toc');
         var item = button.closest('li');
@@ -2750,7 +2750,7 @@ SITE_JS = r'''
             event.stopPropagation();
             item.classList.toggle('collapsed');
             tocState[slug] = item.classList.contains('collapsed');
-            try { localStorage.setItem('lumora-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
+            try { localStorage.setItem('zufydocs-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
             requestAnimationFrame(refreshTocLayout);
         });
     });
@@ -2855,11 +2855,11 @@ SITE_JS = r'''
     var search = document.getElementById('siteSearch');
     var searchInput = document.getElementById('siteSearchInput');
     var searchResults = document.getElementById('siteSearchResults');
-    var searchMetaUrl = window.LUMORA_SEARCH_META_URL || '';
+    var searchMetaUrl = window.ZUFYDOCS_SEARCH_META_URL || '';
     var searchItems = [];
     var searchIndexPromise = null;
     var searchIndexReady = false;
-    var searchCachePrefix = 'lumora-search-v1:';
+    var searchCachePrefix = 'zufydocs-search-v1:';
     var activeResult = -1;
     function closeSearch() {
         if (!searchResults || !search) return;
@@ -2894,7 +2894,7 @@ SITE_JS = r'''
         if (searchIndexPromise) return searchIndexPromise;
         if (!searchMetaUrl) return Promise.reject(new Error('search index is not configured'));
         searchIndexPromise = loadScript(searchMetaUrl).then(function () {
-            var meta = window.LUMORA_SEARCH_META || { shards: [] };
+            var meta = window.ZUFYDOCS_SEARCH_META || { shards: [] };
             var rootPrefix = body.getAttribute('data-root') || '';
             var shardPaths = meta.shards || [];
             var version = meta.version || shardPaths.join('|');
@@ -2911,13 +2911,13 @@ SITE_JS = r'''
                     missing.push(path);
                 }
             });
-            window.LUMORA_SEARCH_SHARDS = [];
+            window.ZUFYDOCS_SEARCH_SHARDS = [];
             return Promise.all(missing.map(function (path) {
                 return loadScript(rootPrefix + path);
             })).then(function () {
-                window.LUMORA_SEARCH_SHARDS = window.LUMORA_SEARCH_SHARDS || [];
+                window.ZUFYDOCS_SEARCH_SHARDS = window.ZUFYDOCS_SEARCH_SHARDS || [];
                 var loaded = {};
-                window.LUMORA_SEARCH_SHARDS.forEach(function (entry) {
+                window.ZUFYDOCS_SEARCH_SHARDS.forEach(function (entry) {
                     if (entry && entry.path && Array.isArray(entry.items)) {
                         loaded[entry.path] = entry.items;
                         try {
@@ -3006,7 +3006,7 @@ SITE_JS = r'''
             searchResults.classList.add('open');
             return;
         }
-        var meta = window.LUMORA_SEARCH_META || {};
+        var meta = window.ZUFYDOCS_SEARCH_META || {};
         var weights = meta.weights || {};
         var prefixEnabled = meta.prefix !== false;
         var scored = [];
@@ -3338,14 +3338,14 @@ __UI_CONFIG__
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.ZUFYDOCS_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('lumora-theme');
+                var theme = localStorage.getItem('zufydocs-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('zufydocs-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -3538,7 +3538,7 @@ def site_ui_style_markup(site):
 
 
 def site_ui_script_markup(site):
-    return '<script>window.LUMORA_UI=%s;</script>' % json.dumps(
+    return '<script>window.ZUFYDOCS_UI=%s;</script>' % json.dumps(
         site_ui_config(site), ensure_ascii=False, separators=(',', ':')
     )
 
@@ -3628,8 +3628,8 @@ def content_hash(text):
 def build_runtime_assets(out_dir):
     css_text = CSS + '\n' + SITE_CSS
     js_text = localized_site_js()
-    css_rel = 'assets/lumora/runtime-%s.css' % content_hash(css_text)
-    js_rel = 'assets/lumora/runtime-%s.js' % content_hash(js_text)
+    css_rel = 'assets/zufydocs/runtime-%s.css' % content_hash(css_text)
+    js_rel = 'assets/zufydocs/runtime-%s.js' % content_hash(js_text)
     write_file(os.path.join(out_dir, *css_rel.split('/')), css_text)
     write_file(os.path.join(out_dir, *js_rel.split('/')), js_text)
     return {'css': css_rel, 'js': js_rel}
@@ -3664,7 +3664,7 @@ def build_search_assets(out_dir, items, config):
             separators=(',', ':'),
         ).replace('</', '<\\/')
         script = (
-            '(window.LUMORA_SEARCH_SHARDS=window.LUMORA_SEARCH_SHARDS||[]).push(%s);\n'
+            '(window.ZUFYDOCS_SEARCH_SHARDS=window.ZUFYDOCS_SEARCH_SHARDS||[]).push(%s);\n'
             % entry_payload
         )
         write_file(os.path.join(shard_dir, filename), script)
@@ -3681,7 +3681,7 @@ def build_search_assets(out_dir, items, config):
     meta_filename = 'meta-%s.js' % content_hash(meta_payload)
     write_file(
         os.path.join(shard_dir, meta_filename),
-        'window.LUMORA_SEARCH_META=%s;\n' % meta_payload,
+        'window.ZUFYDOCS_SEARCH_META=%s;\n' % meta_payload,
     )
     write_file(
         os.path.join(out_dir, 'search.json'),
@@ -3707,7 +3707,7 @@ def site_script_assets_html(runtime_assets, web_assets, root, search_meta_path='
     parts = []
     if search_meta_path:
         parts.append(
-            '    <script>window.LUMORA_SEARCH_META_URL=%s;</script>'
+            '    <script>window.ZUFYDOCS_SEARCH_META_URL=%s;</script>'
             % json.dumps(root + search_meta_path)
         )
     if runtime_assets:
@@ -4328,7 +4328,7 @@ def build_locale_boot_markup(site, current_route):
     }
     return (
         '<script>(function(){var d=%s;try{'
-        'var saved=localStorage.getItem("lumora-site-locale");'
+        'var saved=localStorage.getItem("zufydocs-site-locale");'
         'var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);'
         'var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();'
         'var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();'
@@ -4554,7 +4554,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
     styles_html = site_style_assets_html(runtime_assets, web_assets, root, site_ui_style_markup(site))
     scripts_html = site_script_assets_html(runtime_assets, web_assets, root, search_meta_path)
     search_tag = (
-        '<script>window.LUMORA_SEARCH_META_URL=%s;</script>'
+        '<script>window.ZUFYDOCS_SEARCH_META_URL=%s;</script>'
         % json.dumps(root + search_meta_path)
         if site_component_enabled(site, 'search') and search_meta_path else ''
     )
@@ -4861,7 +4861,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
     styles_html = site_style_assets_html(runtime_assets, web_assets, root, site_ui_style_markup(site))
     scripts_html = site_script_assets_html(runtime_assets, web_assets, root, search_meta_path)
     search_tag = (
-        '<script>window.LUMORA_SEARCH_META_URL=%s;</script>'
+        '<script>window.ZUFYDOCS_SEARCH_META_URL=%s;</script>'
         % json.dumps(root + search_meta_path)
         if site_component_enabled(site, 'search') and search_meta_path else ''
     )
@@ -5053,7 +5053,7 @@ def validate_site_links(out_dir, generated_files):
 
 
 def load_build_manifest(out_dir):
-    path = os.path.join(out_dir, '.lumora-manifest.json')
+    path = os.path.join(out_dir, '.zufydocs-manifest.json')
     if not os.path.isfile(path):
         return set()
     try:
@@ -5342,7 +5342,7 @@ def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None,
     generated = {
         os.path.relpath(path, out_dir).replace('\\', '/')
         for path in GENERATED_TRACKER
-        if os.path.exists(path) and os.path.abspath(path) != os.path.abspath(os.path.join(out_dir, '.lumora-manifest.json'))
+        if os.path.exists(path) and os.path.abspath(path) != os.path.abspath(os.path.join(out_dir, '.zufydocs-manifest.json'))
     }
     removed = 0
     if build['clean']:
@@ -5362,7 +5362,7 @@ def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None,
             GENERATED_TRACKER = None
             raise ValueError(t('site_validate_failed', n=len(issues)))
     write_file(
-        os.path.join(out_dir, '.lumora-manifest.json'),
+        os.path.join(out_dir, '.zufydocs-manifest.json'),
         json.dumps({'version': 1, 'files': sorted(generated)}, ensure_ascii=False, indent=2),
     )
     set_lang(build['lang'])
@@ -5480,8 +5480,8 @@ def convert_all(input_dir, out_dir=None, toc_depth=3, theme="light", lang="zh",
 def main():
     parser = argparse.ArgumentParser(
         description='Markdown转HTML工具 - 代码高亮、自定义区块、章节分页与多页文档站构建',
-        epilog='示例: python lumora.py input.md output.html  |  '
-               'python lumora.py --site site.json --outdir dist')
+        epilog='示例: python zufydocs.py input.md output.html  |  '
+               'python zufydocs.py --site site.json --outdir dist')
     parser.add_argument('input', nargs='?', help='输入 Markdown 文件或目录')
     parser.add_argument('output', nargs='?', help='输出 HTML 文件（目录模式可用 --outdir）')
     parser.add_argument('--site', metavar='SITE_JSON',
@@ -5533,7 +5533,7 @@ def main():
     output_file = args.output
     if not input_file:
         print(t('prompt_input'))
-        print("用法: python lumora.py [输入文件] [输出文件]")
+        print("用法: python zufydocs.py [输入文件] [输出文件]")
         input_file = input("输入文件路径(如: input.md): ").strip()
         output_file = input("输出文件路径(如: output.html): ").strip()
 

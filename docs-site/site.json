@@ -1,9 +1,9 @@
 {
-  "title": "Lumora",
+  "title": "ZufyDocs",
   "description": "单文件 Markdown 转 HTML 与多页静态文档站生成器。",
   "version": "v2.0",
   "icon": "icon.svg",
-  "repo_url": "https://github.com/zhc9968/lumora",
+  "repo_url": "https://github.com/zhc9968/zufydocs",
   "repo_label": "GitHub 仓库",
   "layout": "docs",
   "theme": "light",
@@ -88,11 +88,11 @@
     "links": [
       {
         "label": "GitHub",
-        "href": "https://github.com/zhc9968/lumora"
+        "href": "https://github.com/zhc9968/zufydocs"
       },
       {
         "label": "Gitee",
-        "href": "https://gitee.com/zhc9968/lumora"
+        "href": "https://gitee.com/zhc9968/zufydocs"
       }
     ]
   },
@@ -218,7 +218,7 @@
       "prefix": "en/",
       "lang": "en",
       "ui_lang": "en",
-      "title": "Lumora",
+      "title": "ZufyDocs",
       "description": "A single-file Markdown-to-HTML converter and composable static documentation-site generator.",
       "repo_label": "GitHub repository",
       "home": {
@@ -243,11 +243,11 @@
         "links": [
           {
             "label": "GitHub",
-            "href": "https://github.com/zhc9968/lumora"
+            "href": "https://github.com/zhc9968/zufydocs"
           },
           {
             "label": "Gitee",
-            "href": "https://gitee.com/zhc9968/lumora"
+            "href": "https://gitee.com/zhc9968/zufydocs"
           }
         ]
       },
