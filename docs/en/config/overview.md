@@ -14,6 +14,10 @@ Any config string may contain `{{KEY}}`. Values come from `build.variables` and 
 
 An asset entry may be a path or an object with `source` and `dest`. Directories copy recursively. Local Markdown resources under a declared source directory are rewritten from the input tree to the output path.
 
+## Site icon
+
+`icon` accepts a local file or URL. Local files are copied to output `assets/`, and every page receives the correct relative `<link rel="icon">` based on its route depth. `--icon PATH` overrides the config. SVG, PNG, and ICO files are supported.
+
 ## Minimal manifest
 
 ```json

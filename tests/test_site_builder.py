@@ -347,6 +347,7 @@ class SiteBuilderTests(unittest.TestCase):
                 "configs": {},
             }
             config["settings"] = {"reading_aid": False, "code_wrap": False, "motion": True}
+            config["icon"] = "assets/demo.svg"
             config["nav"][0]["items"][0]["children"] = [{
                 "title": "进阶",
                 "children": [{
@@ -369,6 +370,9 @@ class SiteBuilderTests(unittest.TestCase):
             self.assertIsNotNone(soup.select_one(".footnote"))
             self.assertIsNotNone(soup.select_one("dl"))
             self.assertTrue(soup.select_one("#custom-id"))
+            self.assertTrue(any(node.get("rel") == ["icon"] and
+                                (node.get("href") or "").endswith("assets/demo.svg")
+                                for node in soup.find_all("link")))
             self.assertIsNone(soup.select_one(".site-doc-layout > style"))
             self.assertTrue(any((node.get("href") or "").startswith("../../assets/md2html/runtime-")
                                 and (node.get("href") or "").endswith(".css") for node in soup.find_all("link")))

@@ -2,6 +2,7 @@
   "title": "md2html",
   "description": "单文件 Markdown 转 HTML 与多页静态文档站生成器。",
   "version": "v2.0",
+  "icon": "icon.svg",
   "repo_url": "https://github.com/zhc9968/md2html",
   "repo_label": "GitHub 仓库",
   "layout": "docs",

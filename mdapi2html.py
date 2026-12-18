@@ -3751,7 +3751,9 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
     topbar = (build_site_topbar(site, breadcrumb, home_route, variant_selectors)
               if site_component_enabled(site, 'topbar') else '')
     footer = str(site.get('footer') or title)
-    icon_html = build_icon_html(icon_href if is_external_url(icon_href) else icon_href)
+    icon_html = build_icon_html(
+        icon_href if is_external_url(icon_href) else (root + icon_href)
+    )
     output_file = site_route_output(out_dir, home_route)
     extra_styles_html = site_extra_asset_links(web_assets, root, 'style')
     extra_scripts_html = site_extra_asset_links(web_assets, root, 'script')
