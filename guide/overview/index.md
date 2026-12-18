@@ -6,11 +6,11 @@
 
 把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
 
-**在线文档（推荐阅读）：** <https://zhc9968.github.io/zufydocs/>
+**在线文档（推荐阅读）：** <https://zhc9968.github.io/ZufyDocs/>
 
-- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：<https://zhc9968.github.io/zufydocs/api/>）
+- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：<https://zhc9968.github.io/ZufyDocs/api/>）
 
-- 仓库：GitHub <https://github.com/zhc9968/zufydocs> · Gitee <https://gitee.com/zhc9968/zufydocs>
+- 仓库：GitHub <https://github.com/zhc9968/ZufyDocs> · Gitee <https://gitee.com/zhc9968/ZufyDocs>
 - 许可证：MIT
 
 ## 特性
