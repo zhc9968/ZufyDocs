@@ -26,7 +26,7 @@
         })();
     </script>
 <script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/guide/quick-start/index.html"}};try{var saved=localStorage.getItem("md2html-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/md2html/runtime-7554d86efe.css">
+    <link rel="stylesheet" href="../../assets/md2html/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="guide/quick-start/">
@@ -125,22 +125,22 @@ python mdapi2html.py --site site.json --outdir dist --check
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-c6b1ec4a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-60df065a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-c6b1ec4a" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-60df065a" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <p>转换器本身只有 <code>mdapi2html.py</code> 一个 Python 文件，生成结果不依赖 Python 运行环境。</p>
 <h2 id="转换一个文件">转换一个文件</h2>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-c3840246', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-556193e2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-c3840246" style="display: none;">python mdapi2html.py input.md output.html</pre>
+<pre id="code-556193e2" style="display: none;">python mdapi2html.py input.md output.html</pre>
 </div>
 <p>输出 HTML 内联 CSS、JavaScript 与高亮样式，可以直接双击打开。写法 <code>[API](api.md#类型)</code> 会自动改写成 <code>api.html#类型</code>。</p>
 <h2 id="拆分一篇长文档">拆分一篇长文档</h2>
@@ -148,7 +148,7 @@ python mdapi2html.py --site site.json --outdir dist --check
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-618c5f81', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-da432444', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># 项目文档</span>
 
@@ -158,7 +158,7 @@ python mdapi2html.py --site site.json --outdir dist --check
 <span class="gu">###chapter: 配置 | 所有字段说明 | configuration</span>
 <span class="gu">## 字段</span>
 </pre></div>
-<pre id="code-618c5f81" style="display: none;"># 项目文档
+<pre id="code-da432444" style="display: none;"># 项目文档
 
 ###chapter: 开始 | 安装与第一个示例 | start
 ## 安装
@@ -169,11 +169,11 @@ python mdapi2html.py --site site.json --outdir dist --check
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-fed99ab3', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-8ce93505', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>manual.md<span class="w"> </span>manual.html
 </pre></div>
-<pre id="code-fed99ab3" style="display: none;">python mdapi2html.py manual.md manual.html</pre>
+<pre id="code-8ce93505" style="display: none;">python mdapi2html.py manual.md manual.html</pre>
 </div>
 <p>生成 <code>manual.html</code> 索引页和 <code>manual.start.html</code>、<code>manual.configuration.html</code> 等章节页。第三段 slug 省略时使用 <code>1</code>、<code>2</code>。</p>
 <h2 id="构建完整站点">构建完整站点</h2>
@@ -181,7 +181,7 @@ python mdapi2html.py --site site.json --outdir dist --check
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-15e99acd', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-5ce26eb2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Docs"</span><span class="p">,</span>
@@ -195,7 +195,7 @@ python mdapi2html.py --site site.json --outdir dist --check
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-15e99acd" style="display: none;">{
+<pre id="code-5ce26eb2" style="display: none;">{
   "title": "My Docs",
   "nav": [
     {
@@ -211,11 +211,11 @@ python mdapi2html.py --site site.json --outdir dist --check
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-332a20a4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-be4a2700', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist<span class="w"> </span>--check
 </pre></div>
-<pre id="code-332a20a4" style="display: none;">python mdapi2html.py --site site.json --outdir dist --check</pre>
+<pre id="code-be4a2700" style="display: none;">python mdapi2html.py --site site.json --outdir dist --check</pre>
 </div>
 <p>每个路由生成 <code>route/index.html</code> 和原始 Markdown 副本。站点模式默认生成共享哈希 CSS/JS、分片搜索和构建清单。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../overview/index.html"><small>&#8592; 上一篇</small><strong>完整说明</strong></a><a class="next" href="../cli/index.html"><small>下一篇 &#8594;</small><strong>命令行与 Python</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="安装依赖"><div class="toc-row"><a href="#安装依赖" data-target="安装依赖">安装依赖</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="转换一个文件"><div class="toc-row"><a href="#转换一个文件" data-target="转换一个文件">转换一个文件</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="拆分一篇长文档"><div class="toc-row"><a href="#拆分一篇长文档" data-target="拆分一篇长文档">拆分一篇长文档</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="构建完整站点"><div class="toc-row"><a href="#构建完整站点" data-target="构建完整站点">构建完整站点</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
@@ -294,6 +294,6 @@ python mdapi2html.py --site site.json --outdir dist --check
 
 </pre>
     <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-08beca7f71.js";</script>
-    <script src="../../assets/md2html/runtime-e54adac8d0.js"></script>
+    <script src="../../assets/md2html/runtime-a2ebd69cbd.js"></script>
 </body>
 </html>

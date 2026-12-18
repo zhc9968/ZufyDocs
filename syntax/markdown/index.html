@@ -26,7 +26,7 @@
         })();
     </script>
 <script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/syntax/markdown/index.html"}};try{var saved=localStorage.getItem("md2html-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/md2html/runtime-7554d86efe.css">
+    <link rel="stylesheet" href="../../assets/md2html/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="syntax/markdown/">
@@ -128,11 +128,11 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-d6010dce', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-74b466fa', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>###chapter: 标题 | 摘要 | route-slug
 </pre></div>
-<pre id="code-d6010dce" style="display: none;">###chapter: 标题 | 摘要 | route-slug</pre>
+<pre id="code-74b466fa" style="display: none;">###chapter: 标题 | 摘要 | route-slug</pre>
 </div>
 <p>标题和摘要可省略尾部字段；slug 只能包含字母、数字、点、下划线和短横线。旧的双段写法保持兼容。</p>
 <h2 id="围栏代码块">围栏代码块</h2>
@@ -140,11 +140,11 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">python</span>
-<button class="copy-btn" onclick="copyCode('code-359f5b55', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-c63953bd', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
 </pre></div>
-<pre id="code-359f5b55" style="display: none;">print("hello")</pre>
+<pre id="code-c63953bd" style="display: none;">print("hello")</pre>
 </div>
 <p>转换器先抽取围栏代码，交给 Pygments 高亮，再放回 Markdown 流中。代码块得到语言标签、复制按钮、隐藏纯文本副本；未识别的语言按 <code>text</code> 处理。</p>
 <h2 id="语义区块">语义区块</h2>
@@ -152,13 +152,13 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-9610ac3a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-bf2a55d9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 这是推荐写法。
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-9610ac3a" style="display: none;"><div class="green">
+<pre id="code-bf2a55d9" style="display: none;"><div class="green">
 <p>这是推荐写法。</p>
 </div></pre>
 </div>
@@ -167,7 +167,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-50d3d03a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-62ed3b4d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_list_start</span>
 <span class="gu">###block_item_start</span>
@@ -180,7 +180,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <span class="gu">###block_item_end</span>
 <span class="gu">###block_list_end</span>
 </pre></div>
-<pre id="code-50d3d03a" style="display: none;"><div class="feature-list">
+<pre id="code-62ed3b4d" style="display: none;"><div class="feature-list">
 <div class="feature-item" onmouseout="resetFeature(this)" onmouseover="animateFeature(this)">
 <h3 id="功能一">功能一</h3>
 <p>说明文字。</p>
@@ -280,6 +280,6 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 
 </pre>
     <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-08beca7f71.js";</script>
-    <script src="../../assets/md2html/runtime-e54adac8d0.js"></script>
+    <script src="../../assets/md2html/runtime-a2ebd69cbd.js"></script>
 </body>
 </html>
