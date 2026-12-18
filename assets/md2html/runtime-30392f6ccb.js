@@ -14,7 +14,7 @@
         root.setAttribute('data-theme', value);
         if (themeBtn) {
             themeBtn.textContent = value === 'dark' ? '\u2600' : '\u263D';
-            themeBtn.setAttribute('aria-label', 'Toggle theme (light / dark)');
+            themeBtn.setAttribute('aria-label', '切换主题（浅色/深色）');
         }
     }
     applyTheme(theme);
@@ -91,6 +91,35 @@
     });
     applySiteSettings();
 
+    // -------- 语言选择：国旗菜单与本地偏好 --------
+    var localePicker = document.getElementById('siteLocalePicker');
+    var localeButton = document.getElementById('siteLocaleButton');
+    var localeMenu = document.getElementById('siteLocaleMenu');
+    function setLocaleMenu(open) {
+        if (!localeButton || !localeMenu) return;
+        localeMenu.hidden = !open;
+        localeButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            var option = localeMenu.querySelector('.site-locale-option');
+            if (option) option.focus();
+        }
+    }
+    if (localeButton && localeMenu) {
+        localeButton.addEventListener('click', function (event) {
+            event.stopPropagation();
+            setLocaleMenu(localeMenu.hidden);
+        });
+        localeMenu.querySelectorAll('.site-locale-option').forEach(function (option) {
+            option.addEventListener('click', function () {
+                try { localStorage.setItem('md2html-site-locale', option.getAttribute('data-locale')); } catch (e) {}
+                window.location.href = option.getAttribute('data-href');
+            });
+        });
+        document.addEventListener('click', function (event) {
+            if (!localePicker.contains(event.target)) setLocaleMenu(false);
+        });
+    }
+
     // -------- 侧栏：桌面折叠、移动抽屉、拖拽调宽 --------
     var desktopQuery = window.matchMedia('(min-width: 1001px)');
     var navToggle = document.getElementById('siteNavToggle');
@@ -119,8 +148,8 @@
             var expanded = desktopQuery.matches ? !collapsed : body.classList.contains('site-mobile-nav');
             navToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
             navToggle.setAttribute('aria-label', desktopQuery.matches
-                ? (collapsed ? 'Expand sidebar' : 'Collapse sidebar')
-                : (body.classList.contains('site-mobile-nav') ? 'Close navigation' : 'Open navigation'));
+                ? (collapsed ? '展开侧边栏' : '收起侧边栏')
+                : (body.classList.contains('site-mobile-nav') ? '关闭导航' : '打开导航'));
         }
     }
     if (navToggle) navToggle.addEventListener('click', function () {
@@ -175,6 +204,19 @@
     else if (desktopQuery.addListener) desktopQuery.addListener(handleViewportChange);
 
     // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
+    var tocCollapse = document.getElementById('siteTocCollapse');
+    var tocCollapsed = false;
+    try { tocCollapsed = localStorage.getItem('md2html-site-toc-collapsed') === '1'; } catch (e) {}
+    function applyTocCollapsed(value) {
+        tocCollapsed = value === true;
+        body.classList.toggle('site-toc-collapsed', tocCollapsed);
+        if (tocCollapse) tocCollapse.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+        try { localStorage.setItem('md2html-site-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (e) {}
+    }
+    applyTocCollapsed(tocCollapsed);
+    if (tocCollapse) tocCollapse.addEventListener('click', function () {
+        applyTocCollapsed(!tocCollapsed);
+    });
     var tocState = {};
     try { tocState = JSON.parse(localStorage.getItem('md2html-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
     document.querySelectorAll('.site-toc .toc-caret[data-toc]').forEach(function (button) {
@@ -253,7 +295,7 @@
             if (!source) return;
             var oldLabel = button.textContent;
             writeClipboard(source.textContent).then(function () {
-                button.textContent = 'Copied!';
+                button.textContent = '已复制!';
                 setTimeout(function () { button.textContent = oldLabel; }, 1800);
             }).catch(function () {});
         });
@@ -345,17 +387,17 @@
         searchResults.innerHTML = '';
         activeResult = -1;
         if (!query) {
-            searchResults.innerHTML = '<div class="site-search-summary">Type to search every page</div>';
+            searchResults.innerHTML = '<div class="site-search-summary">输入关键字，搜索全部页面</div>';
             searchResults.classList.add('open');
             return;
         }
         if (searchIndexPromise === null) {
-            searchResults.innerHTML = '<div class="site-search-empty">Loading search index…</div>';
+            searchResults.innerHTML = '<div class="site-search-empty">正在加载搜索索引…</div>';
             searchResults.classList.add('open');
             loadSearchIndex().then(function () {
                 if (searchInput.value.trim() === rawQuery) renderSearch();
             }).catch(function () {
-                searchResults.innerHTML = '<div class="site-search-empty">Failed to load the search index</div>';
+                searchResults.innerHTML = '<div class="site-search-empty">搜索索引加载失败</div>';
                 searchResults.classList.add('open');
             });
             return;
@@ -377,7 +419,7 @@
         scored.sort(function (a, b) { return b.score - a.score; });
         scored = scored.slice(0, 30);
         if (!scored.length) {
-            searchResults.innerHTML = '<div class="site-search-empty">No matches</div>';
+            searchResults.innerHTML = '<div class="site-search-empty">没有匹配项</div>';
             searchResults.classList.add('open');
             return;
         }
@@ -423,6 +465,10 @@
         });
     }
     document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && localeMenu && !localeMenu.hidden) {
+            setLocaleMenu(false);
+            if (localeButton) localeButton.focus();
+        }
         if (event.key === 'Escape' && settingsPanel && !settingsPanel.hidden) {
             setSettingsPanel(false);
             if (settingsToggle) settingsToggle.focus();
@@ -445,10 +491,10 @@ function copyCode(id, button) {
     var text = code.textContent;
     function done() {
         button.classList.add('copied');
-        button.textContent = 'Copied!';
+        button.textContent = '已复制!';
         setTimeout(function () {
             button.classList.remove('copied');
-            button.textContent = oldLabel || 'Copy';
+            button.textContent = oldLabel || '复制';
         }, 1800);
     }
     if (navigator.clipboard && window.isSecureContext) {
