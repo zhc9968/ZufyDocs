@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安装、第一次转换与第一次建站。">
+    <title>快速开始 · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../" data-route="guide/quick-start/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../overview/index.html">完整说明</a>    <a class="site-nav-link" href="index.html" aria-current="page">快速开始</a>    <a class="site-nav-link" href="../cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>开始使用</span><span class="site-sep">&#8250;</span><span class="site-current">快速开始</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>语言</span><select aria-label="语言" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html" selected>简体中文</option><option value="../../en/index.html">English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>开始使用</div><h1>快速开始</h1><p class="site-doc-lead">安装、第一次转换与第一次建站。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># 快速开始
+
+`mdapi2html.py` 有两种入口：直接转换 Markdown，或者读取 JSON 清单构建完整静态站。先选最小路径，再按需要启用章节、主题、搜索和模板。
+
+## 安装依赖
+
+```bash
+pip install markdown pygments beautifulsoup4
+```
+
+转换器本身只有 `mdapi2html.py` 一个 Python 文件，生成结果不依赖 Python 运行环境。
+
+## 转换一个文件
+
+```bash
+python mdapi2html.py input.md output.html
+```
+
+输出 HTML 内联 CSS、JavaScript 与高亮样式，可以直接双击打开。写法 `[API](api.md#类型)` 会自动改写成 `api.html#类型`。
+
+## 拆分一篇长文档
+
+在标题之间插入章节指令：
+
+```markdown
+# 项目文档
+
+###chapter: 开始 | 安装与第一个示例 | start
+## 安装
+
+###chapter: 配置 | 所有字段说明 | configuration
+## 字段
+```
+
+```bash
+python mdapi2html.py manual.md manual.html
+```
+
+生成 `manual.html` 索引页和 `manual.start.html`、`manual.configuration.html` 等章节页。第三段 slug 省略时使用 `1`、`2`。
+
+## 构建完整站点
+
+准备 `site.json`：
+
+```json
+{
+  "title": "My Docs",
+  "nav": [
+    {
+      "title": "开始",
+      "items": [
+        { "title": "安装", "source": "docs/install.md", "route": "guide/install/" }
+      ]
+    }
+  ]
+}
+```
+
+执行：
+
+```bash
+python mdapi2html.py --site site.json --outdir dist --check
+```
+
+每个路由生成 `route/index.html` 和原始 Markdown 副本。站点模式默认生成共享哈希 CSS/JS、分片搜索和构建清单。
+
+</pre></div></div><div class="site-prose">
+<p><code>mdapi2html.py</code> 有两种入口：直接转换 Markdown，或者读取 JSON 清单构建完整静态站。先选最小路径，再按需要启用章节、主题、搜索和模板。</p>
+<h2 id="安装依赖">安装依赖</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-302df146', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
+</pre></div>
+<pre id="code-302df146" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+</div>
+<p>转换器本身只有 <code>mdapi2html.py</code> 一个 Python 文件，生成结果不依赖 Python 运行环境。</p>
+<h2 id="转换一个文件">转换一个文件</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-2d27486f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
+</pre></div>
+<pre id="code-2d27486f" style="display: none;">python mdapi2html.py input.md output.html</pre>
+</div>
+<p>输出 HTML 内联 CSS、JavaScript 与高亮样式，可以直接双击打开。写法 <code>[API](api.md#类型)</code> 会自动改写成 <code>api.html#类型</code>。</p>
+<h2 id="拆分一篇长文档">拆分一篇长文档</h2>
+<p>在标题之间插入章节指令：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">markdown</span>
+<button class="copy-btn" onclick="copyCode('code-ffc8f8ba', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="gh"># 项目文档</span>
+
+<span class="gu">###chapter: 开始 | 安装与第一个示例 | start</span>
+<span class="gu">## 安装</span>
+
+<span class="gu">###chapter: 配置 | 所有字段说明 | configuration</span>
+<span class="gu">## 字段</span>
+</pre></div>
+<pre id="code-ffc8f8ba" style="display: none;"># 项目文档
+
+###chapter: 开始 | 安装与第一个示例 | start
+## 安装
+
+###chapter: 配置 | 所有字段说明 | configuration
+## 字段</pre>
+</div>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-dd5884bb', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>manual.md<span class="w"> </span>manual.html
+</pre></div>
+<pre id="code-dd5884bb" style="display: none;">python mdapi2html.py manual.md manual.html</pre>
+</div>
+<p>生成 <code>manual.html</code> 索引页和 <code>manual.start.html</code>、<code>manual.configuration.html</code> 等章节页。第三段 slug 省略时使用 <code>1</code>、<code>2</code>。</p>
+<h2 id="构建完整站点">构建完整站点</h2>
+<p>准备 <code>site.json</code>：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-b346de90', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Docs"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"开始"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"安装"</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/install.md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guide/install/"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-b346de90" style="display: none;">{
+  "title": "My Docs",
+  "nav": [
+    {
+      "title": "开始",
+      "items": [
+        { "title": "安装", "source": "docs/install.md", "route": "guide/install/" }
+      ]
+    }
+  ]
+}</pre>
+</div>
+<p>执行：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-08c5c1c3', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist<span class="w"> </span>--check
+</pre></div>
+<pre id="code-08c5c1c3" style="display: none;">python mdapi2html.py --site site.json --outdir dist --check</pre>
+</div>
+<p>每个路由生成 <code>route/index.html</code> 和原始 Markdown 副本。站点模式默认生成共享哈希 CSS/JS、分片搜索和构建清单。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../overview/index.html"><small>&#8592; 上一篇</small><strong>完整说明</strong></a><a class="next" href="../cli/index.html"><small>下一篇 &#8594;</small><strong>命令行与 Python</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="安装依赖"><div class="toc-row"><a href="#安装依赖" data-target="安装依赖">安装依赖</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="转换一个文件"><div class="toc-row"><a href="#转换一个文件" data-target="转换一个文件">转换一个文件</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="拆分一篇长文档"><div class="toc-row"><a href="#拆分一篇长文档" data-target="拆分一篇长文档">拆分一篇长文档</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="构建完整站点"><div class="toc-row"><a href="#构建完整站点" data-target="构建完整站点">构建完整站点</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>由 md2html 生成</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># 快速开始
+
+`mdapi2html.py` 有两种入口：直接转换 Markdown，或者读取 JSON 清单构建完整静态站。先选最小路径，再按需要启用章节、主题、搜索和模板。
+
+## 安装依赖
+
+```bash
+pip install markdown pygments beautifulsoup4
+```
+
+转换器本身只有 `mdapi2html.py` 一个 Python 文件，生成结果不依赖 Python 运行环境。
+
+## 转换一个文件
+
+```bash
+python mdapi2html.py input.md output.html
+```
+
+输出 HTML 内联 CSS、JavaScript 与高亮样式，可以直接双击打开。写法 `[API](api.md#类型)` 会自动改写成 `api.html#类型`。
+
+## 拆分一篇长文档
+
+在标题之间插入章节指令：
+
+```markdown
+# 项目文档
+
+###chapter: 开始 | 安装与第一个示例 | start
+## 安装
+
+###chapter: 配置 | 所有字段说明 | configuration
+## 字段
+```
+
+```bash
+python mdapi2html.py manual.md manual.html
+```
+
+生成 `manual.html` 索引页和 `manual.start.html`、`manual.configuration.html` 等章节页。第三段 slug 省略时使用 `1`、`2`。
+
+## 构建完整站点
+
+准备 `site.json`：
+
+```json
+{
+  "title": "My Docs",
+  "nav": [
+    {
+      "title": "开始",
+      "items": [
+        { "title": "安装", "source": "docs/install.md", "route": "guide/install/" }
+      ]
+    }
+  ]
+}
+```
+
+执行：
+
+```bash
+python mdapi2html.py --site site.json --outdir dist --check
+```
+
+每个路由生成 `route/index.html` 和原始 Markdown 副本。站点模式默认生成共享哈希 CSS/JS、分片搜索和构建清单。
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
+</body>
+</html>

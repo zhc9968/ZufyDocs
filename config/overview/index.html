@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="顶层字段、变量和资源映射。">
+    <title>配置结构总览 · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../" data-route="config/overview/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="index.html" aria-current="page">配置结构总览</a>    <a class="site-nav-link" href="../build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>配置手册</span><span class="site-sep">&#8250;</span><span class="site-current">配置结构总览</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>语言</span><select aria-label="语言" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html" selected>简体中文</option><option value="../../en/index.html">English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>配置手册</div><h1>配置结构总览</h1><p class="site-doc-lead">顶层字段、变量和资源映射。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># 配置结构总览
+
+站点清单是 UTF-8 JSON。所有相对路径以 `site.json` 所在目录为基准。
+
+## 顶层字段
+
+| 字段 | 类型 | 用途 |
+| --- | --- | --- |
+| `title` / `description` | string | 站点名、默认描述 |
+| `version` | string | 顶栏版本徽标与首页链接 |
+| `layout` | string | `docs` 预设或 `custom` |
+| `build` | object | 构建、搜索、检查与清理 |
+| `settings` | object | 浏览器端设置默认值 |
+| `markdown` | object | Python-Markdown 扩展 |
+| `components` | object | `docs` 预设的组件开关 |
+| `assets` | array | 静态资源复制映射 |
+| `styles` / `scripts` | array | 调用者 CSS / JS |
+| `templates` | object | 自定义页面与首页模板 |
+| `home` | object | 首页内容；省略则不生成首页 |
+| `nav` / `pages` | array | 分组导航或平铺页面 |
+| `variants` | array | 语言、版本或独立子站 |
+
+## 占位符变量
+
+任何配置字符串都可以写 `{{KEY}}`：
+
+```json
+{
+  "version": "v{{VERSION}}",
+  "title": "{{PRODUCT}} Docs"
+}
+```
+
+通过 `build.variables` 或 `--var KEY=VALUE` 提供值。Markdown 内容应用同一套变量。配置先替换变量，再解析路径和源文件。
+
+## 资源映射
+
+`assets` 的每一项可以是字符串或对象：
+
+```json
+{
+  "assets": [
+    "images",
+    { "source": "diagrams", "dest": "pictures/diagrams" },
+    { "source": "LICENSE", "dest": "LICENSE" }
+  ]
+}
+```
+
+目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。
+
+## 最小站点
+
+只提供标题和一个页面也能构建：
+
+```json
+{
+  "title": "Docs",
+  "pages": [
+    { "title": "Intro", "source": "intro.md", "route": "intro/" }
+  ]
+}
+```
+
+没有 `home` 时不会创建根 `index.html`；没有 `variants` 时按单站点处理。
+
+</pre></div></div><div class="site-prose">
+<p>站点清单是 UTF-8 JSON。所有相对路径以 <code>site.json</code> 所在目录为基准。</p>
+<h2 id="顶层字段">顶层字段</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code> / <code>description</code></td>
+<td>string</td>
+<td>站点名、默认描述</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>顶栏版本徽标与首页链接</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>string</td>
+<td><code>docs</code> 预设或 <code>custom</code></td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>object</td>
+<td>构建、搜索、检查与清理</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>object</td>
+<td>浏览器端设置默认值</td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td>object</td>
+<td>Python-Markdown 扩展</td>
+</tr>
+<tr>
+<td><code>components</code></td>
+<td>object</td>
+<td><code>docs</code> 预设的组件开关</td>
+</tr>
+<tr>
+<td><code>assets</code></td>
+<td>array</td>
+<td>静态资源复制映射</td>
+</tr>
+<tr>
+<td><code>styles</code> / <code>scripts</code></td>
+<td>array</td>
+<td>调用者 CSS / JS</td>
+</tr>
+<tr>
+<td><code>templates</code></td>
+<td>object</td>
+<td>自定义页面与首页模板</td>
+</tr>
+<tr>
+<td><code>home</code></td>
+<td>object</td>
+<td>首页内容；省略则不生成首页</td>
+</tr>
+<tr>
+<td><code>nav</code> / <code>pages</code></td>
+<td>array</td>
+<td>分组导航或平铺页面</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>array</td>
+<td>语言、版本或独立子站</td>
+</tr>
+</tbody>
+</table>
+<h2 id="占位符变量">占位符变量</h2>
+<p>任何配置字符串都可以写 <code>{{KEY}}</code>：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-00a3989d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v{{VERSION}}"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{PRODUCT}} Docs"</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-00a3989d" style="display: none;">{
+  "version": "v{{VERSION}}",
+  "title": "{{PRODUCT}} Docs"
+}</pre>
+</div>
+<p>通过 <code>build.variables</code> 或 <code>--var KEY=VALUE</code> 提供值。Markdown 内容应用同一套变量。配置先替换变量，再解析路径和源文件。</p>
+<h2 id="资源映射">资源映射</h2>
+<p><code>assets</code> 的每一项可以是字符串或对象：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-9f62a914', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"assets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"images"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diagrams"</span><span class="p">,</span><span class="w"> </span><span class="nt">"dest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pictures/diagrams"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LICENSE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"dest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LICENSE"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-9f62a914" style="display: none;">{
+  "assets": [
+    "images",
+    { "source": "diagrams", "dest": "pictures/diagrams" },
+    { "source": "LICENSE", "dest": "LICENSE" }
+  ]
+}</pre>
+</div>
+<p>目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。</p>
+<h2 id="最小站点">最小站点</h2>
+<p>只提供标题和一个页面也能构建：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-cbb8d4f5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Docs"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"pages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Intro"</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"intro.md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"intro/"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-cbb8d4f5" style="display: none;">{
+  "title": "Docs",
+  "pages": [
+    { "title": "Intro", "source": "intro.md", "route": "intro/" }
+  ]
+}</pre>
+</div>
+<p>没有 <code>home</code> 时不会创建根 <code>index.html</code>；没有 <code>variants</code> 时按单站点处理。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; 上一篇</small><strong>命令行与 Python</strong></a><a class="next" href="../build/index.html"><small>下一篇 &#8594;</small><strong>构建、设置与搜索</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="顶层字段"><div class="toc-row"><a href="#顶层字段" data-target="顶层字段">顶层字段</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="占位符变量"><div class="toc-row"><a href="#占位符变量" data-target="占位符变量">占位符变量</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="资源映射"><div class="toc-row"><a href="#资源映射" data-target="资源映射">资源映射</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="最小站点"><div class="toc-row"><a href="#最小站点" data-target="最小站点">最小站点</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>由 md2html 生成</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># 配置结构总览
+
+站点清单是 UTF-8 JSON。所有相对路径以 `site.json` 所在目录为基准。
+
+## 顶层字段
+
+| 字段 | 类型 | 用途 |
+| --- | --- | --- |
+| `title` / `description` | string | 站点名、默认描述 |
+| `version` | string | 顶栏版本徽标与首页链接 |
+| `layout` | string | `docs` 预设或 `custom` |
+| `build` | object | 构建、搜索、检查与清理 |
+| `settings` | object | 浏览器端设置默认值 |
+| `markdown` | object | Python-Markdown 扩展 |
+| `components` | object | `docs` 预设的组件开关 |
+| `assets` | array | 静态资源复制映射 |
+| `styles` / `scripts` | array | 调用者 CSS / JS |
+| `templates` | object | 自定义页面与首页模板 |
+| `home` | object | 首页内容；省略则不生成首页 |
+| `nav` / `pages` | array | 分组导航或平铺页面 |
+| `variants` | array | 语言、版本或独立子站 |
+
+## 占位符变量
+
+任何配置字符串都可以写 `{{KEY}}`：
+
+```json
+{
+  "version": "v{{VERSION}}",
+  "title": "{{PRODUCT}} Docs"
+}
+```
+
+通过 `build.variables` 或 `--var KEY=VALUE` 提供值。Markdown 内容应用同一套变量。配置先替换变量，再解析路径和源文件。
+
+## 资源映射
+
+`assets` 的每一项可以是字符串或对象：
+
+```json
+{
+  "assets": [
+    "images",
+    { "source": "diagrams", "dest": "pictures/diagrams" },
+    { "source": "LICENSE", "dest": "LICENSE" }
+  ]
+}
+```
+
+目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。
+
+## 最小站点
+
+只提供标题和一个页面也能构建：
+
+```json
+{
+  "title": "Docs",
+  "pages": [
+    { "title": "Intro", "source": "intro.md", "route": "intro/" }
+  ]
+}
+```
+
+没有 `home` 时不会创建根 `index.html`；没有 `variants` 时按单站点处理。
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recursive trees, chapter slugs, and landing pages.">
+    <title>Pages, navigation, and home · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../../" data-route="en/config/navigation/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation">    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="index.html" aria-current="page">Pages, navigation, and home</a>    <a class="site-nav-link" href="../variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Configuration</span><span class="site-sep">&#8250;</span><span class="site-current">Pages, navigation, and home</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>Language</span><select aria-label="Language" onchange="if(this.value)window.location.href=this.value"><option value="../../../index.html">简体中文</option><option value="../../index.html" selected>English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search docs">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="Toggle theme (light / dark)">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="Site settings" aria-label="Open site settings">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>Site settings</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="Close site settings">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>Show reading aid</strong><small>Adds the raw Markdown reading entry to each page</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Wrap code lines</strong><small>Wrap long code lines instead of scrolling horizontally</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Enable interface motion</strong><small>Turns off sidebar, card, and smooth-scroll transitions</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">Settings are saved in this browser</span><button class="site-settings-reset" id="siteSettingsReset" type="button">Restore defaults</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>Configuration</div><h1>Pages, navigation, and home</h1><p class="site-doc-lead">Recursive trees, chapter slugs, and landing pages.</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">Copy Markdown</button><a class="site-action" href="index.md" download>Download Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> Reading aid · View raw Markdown</button><div class="reading-aid-body"><pre># Pages, navigation, and home
+
+## Navigation tree
+
+Each group has `title`, optional `description`, and `items`. A page item supplies `title`, `description`, `source`, and `route`. The page is written to `route/index.html` with `index.md` beside it.
+
+Items may contain `children` recursively. A node with only `children` becomes a section label and creates no page. External nodes use `href` and may also contain children.
+
+## Chapter splitting
+
+Set `"split_chapters": true` on a page source. The overview uses the base route; each `###chapter:` becomes a child route using its optional slug or a numeric segment. Explicit children are appended after chapter children.
+
+## Flat pages
+
+Replace `nav` with `"pages": [...]` when grouping is unnecessary.
+
+## Home
+
+Hero mode accepts `eyebrow`, `title`, `description`, `primary_href`, `secondary_href`, `sample`, `paths`, and `links`. A route target automatically receives the current variant prefix.
+
+For arbitrary Markdown, use `"home": { "source": "docs/home.md" }`. The Markdown is rendered directly without the Hero wrapper. Omitting `home` creates no root page.
+
+</pre></div></div><div class="site-prose">
+<h2 id="navigation-tree">Navigation tree</h2>
+<p>Each group has <code>title</code>, optional <code>description</code>, and <code>items</code>. A page item supplies <code>title</code>, <code>description</code>, <code>source</code>, and <code>route</code>. The page is written to <code>route/index.html</code> with <code>index.md</code> beside it.</p>
+<p>Items may contain <code>children</code> recursively. A node with only <code>children</code> becomes a section label and creates no page. External nodes use <code>href</code> and may also contain children.</p>
+<h2 id="chapter-splitting">Chapter splitting</h2>
+<p>Set <code>"split_chapters": true</code> on a page source. The overview uses the base route; each <code>###chapter:</code> becomes a child route using its optional slug or a numeric segment. Explicit children are appended after chapter children.</p>
+<h2 id="flat-pages">Flat pages</h2>
+<p>Replace <code>nav</code> with <code>"pages": [...]</code> when grouping is unnecessary.</p>
+<h2 id="home">Home</h2>
+<p>Hero mode accepts <code>eyebrow</code>, <code>title</code>, <code>description</code>, <code>primary_href</code>, <code>secondary_href</code>, <code>sample</code>, <code>paths</code>, and <code>links</code>. A route target automatically receives the current variant prefix.</p>
+<p>For arbitrary Markdown, use <code>"home": { "source": "docs/home.md" }</code>. The Markdown is rendered directly without the Hero wrapper. Omitting <code>home</code> creates no root page.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../build/index.html"><small>&#8592; Previous</small><strong>Build, settings, and search</strong></a><a class="next" href="../variants/index.html"><small>Next &#8594;</small><strong>Locales, versions, and templates</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item" data-toc="navigation-tree"><div class="toc-row"><a href="#navigation-tree" data-target="navigation-tree">Navigation tree</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="chapter-splitting"><div class="toc-row"><a href="#chapter-splitting" data-target="chapter-splitting">Chapter splitting</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="flat-pages"><div class="toc-row"><a href="#flat-pages" data-target="flat-pages">Flat pages</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="home"><div class="toc-row"><a href="#home" data-target="home">Home</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>Generated with md2html</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># Pages, navigation, and home
+
+## Navigation tree
+
+Each group has `title`, optional `description`, and `items`. A page item supplies `title`, `description`, `source`, and `route`. The page is written to `route/index.html` with `index.md` beside it.
+
+Items may contain `children` recursively. A node with only `children` becomes a section label and creates no page. External nodes use `href` and may also contain children.
+
+## Chapter splitting
+
+Set `"split_chapters": true` on a page source. The overview uses the base route; each `###chapter:` becomes a child route using its optional slug or a numeric segment. Explicit children are appended after chapter children.
+
+## Flat pages
+
+Replace `nav` with `"pages": [...]` when grouping is unnecessary.
+
+## Home
+
+Hero mode accepts `eyebrow`, `title`, `description`, `primary_href`, `secondary_href`, `sample`, `paths`, and `links`. A route target automatically receives the current variant prefix.
+
+For arbitrary Markdown, use `"home": { "source": "docs/home.md" }`. The Markdown is rendered directly without the Hero wrapper. Omitting `home` creates no root page.
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../../assets/md2html/runtime-cc4c4c5c00.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Variant、两遍渲染、路由与搜索生成。">
+    <title>站点构建流程 · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../" data-route="internals/site-build/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="index.html" aria-current="page">站点构建流程</a>    <a class="site-nav-link" href="../output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>实现说明</span><span class="site-sep">&#8250;</span><span class="site-current">站点构建流程</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>语言</span><select aria-label="语言" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html" selected>简体中文</option><option value="../../en/index.html">English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>实现说明</div><h1>站点构建流程</h1><p class="site-doc-lead">Variant、两遍渲染、路由与搜索生成。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># 站点构建流程
+
+## 配置解析
+
+`build_site()` 先读取 JSON，合并 `build.variables` 与 `--var`，递归替换配置字符串，再解析 `build` 默认值。显式命令行参数覆盖主题、语言、目录、严格检查、清理和共享运行时。
+
+## Variant 展开
+
+`prepare_site_variants()` 为每个 variant 复制顶层配置并应用覆盖字段。随后 `load_site_model()` 把 `nav` / `pages` 递归展开，读取 Markdown，生成页面对象、分组树和源文件路由表。
+
+## 两遍渲染
+
+首遍渲染得到每个标题的搜索条目，并写出页面作为内容预览。全部 variant 完成后生成内容寻址的搜索元数据和分片；随后第二遍只更新指向最终搜索元数据的页面。所有页面共用按界面语言生成的运行时 CSS/JS。
+
+## 资源与路由
+
+每个页面的 `route` 决定输出目录深度，`site_root_prefix()` 计算返回输出根的 `../` 数量。导航、资源、原始 Markdown 和搜索链接都相对当前页面生成，因此同一份构建可放在域名根或任意子目录。
+
+## 搜索生成
+
+搜索条目按 `build.search.shard_size` 切片。每片写入独立 JavaScript，元文件记录分片路径、前缀开关和字段权重。浏览器首次输入时才动态加载所有分片，评分函数分别检查标题、页面、分组、摘要和正文。
+
+## 网页运行时
+
+共享运行时包含侧栏折叠与拖拽调宽、主题切换、站点设置、目录滚动高亮、代码复制、搜索懒加载和返回顶部。设置保存在 `localStorage`；动效开关通过根节点 `data-site-motion` 关闭全部过渡与动画。
+
+</pre></div></div><div class="site-prose">
+<h2 id="配置解析">配置解析</h2>
+<p><code>build_site()</code> 先读取 JSON，合并 <code>build.variables</code> 与 <code>--var</code>，递归替换配置字符串，再解析 <code>build</code> 默认值。显式命令行参数覆盖主题、语言、目录、严格检查、清理和共享运行时。</p>
+<h2 id="variant-展开">Variant 展开</h2>
+<p><code>prepare_site_variants()</code> 为每个 variant 复制顶层配置并应用覆盖字段。随后 <code>load_site_model()</code> 把 <code>nav</code> / <code>pages</code> 递归展开，读取 Markdown，生成页面对象、分组树和源文件路由表。</p>
+<h2 id="两遍渲染">两遍渲染</h2>
+<p>首遍渲染得到每个标题的搜索条目，并写出页面作为内容预览。全部 variant 完成后生成内容寻址的搜索元数据和分片；随后第二遍只更新指向最终搜索元数据的页面。所有页面共用按界面语言生成的运行时 CSS/JS。</p>
+<h2 id="资源与路由">资源与路由</h2>
+<p>每个页面的 <code>route</code> 决定输出目录深度，<code>site_root_prefix()</code> 计算返回输出根的 <code>../</code> 数量。导航、资源、原始 Markdown 和搜索链接都相对当前页面生成，因此同一份构建可放在域名根或任意子目录。</p>
+<h2 id="搜索生成">搜索生成</h2>
+<p>搜索条目按 <code>build.search.shard_size</code> 切片。每片写入独立 JavaScript，元文件记录分片路径、前缀开关和字段权重。浏览器首次输入时才动态加载所有分片，评分函数分别检查标题、页面、分组、摘要和正文。</p>
+<h2 id="网页运行时">网页运行时</h2>
+<p>共享运行时包含侧栏折叠与拖拽调宽、主题切换、站点设置、目录滚动高亮、代码复制、搜索懒加载和返回顶部。设置保存在 <code>localStorage</code>；动效开关通过根节点 <code>data-site-motion</code> 关闭全部过渡与动画。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../pipeline/index.html"><small>&#8592; 上一篇</small><strong>转换流水线</strong></a><a class="next" href="../output/index.html"><small>下一篇 &#8594;</small><strong>输出、校验与清理</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="配置解析"><div class="toc-row"><a href="#配置解析" data-target="配置解析">配置解析</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="variant-展开"><div class="toc-row"><a href="#variant-展开" data-target="variant-展开">Variant 展开</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="两遍渲染"><div class="toc-row"><a href="#两遍渲染" data-target="两遍渲染">两遍渲染</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="资源与路由"><div class="toc-row"><a href="#资源与路由" data-target="资源与路由">资源与路由</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="搜索生成"><div class="toc-row"><a href="#搜索生成" data-target="搜索生成">搜索生成</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="网页运行时"><div class="toc-row"><a href="#网页运行时" data-target="网页运行时">网页运行时</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>由 md2html 生成</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># 站点构建流程
+
+## 配置解析
+
+`build_site()` 先读取 JSON，合并 `build.variables` 与 `--var`，递归替换配置字符串，再解析 `build` 默认值。显式命令行参数覆盖主题、语言、目录、严格检查、清理和共享运行时。
+
+## Variant 展开
+
+`prepare_site_variants()` 为每个 variant 复制顶层配置并应用覆盖字段。随后 `load_site_model()` 把 `nav` / `pages` 递归展开，读取 Markdown，生成页面对象、分组树和源文件路由表。
+
+## 两遍渲染
+
+首遍渲染得到每个标题的搜索条目，并写出页面作为内容预览。全部 variant 完成后生成内容寻址的搜索元数据和分片；随后第二遍只更新指向最终搜索元数据的页面。所有页面共用按界面语言生成的运行时 CSS/JS。
+
+## 资源与路由
+
+每个页面的 `route` 决定输出目录深度，`site_root_prefix()` 计算返回输出根的 `../` 数量。导航、资源、原始 Markdown 和搜索链接都相对当前页面生成，因此同一份构建可放在域名根或任意子目录。
+
+## 搜索生成
+
+搜索条目按 `build.search.shard_size` 切片。每片写入独立 JavaScript，元文件记录分片路径、前缀开关和字段权重。浏览器首次输入时才动态加载所有分片，评分函数分别检查标题、页面、分组、摘要和正文。
+
+## 网页运行时
+
+共享运行时包含侧栏折叠与拖拽调宽、主题切换、站点设置、目录滚动高亮、代码复制、搜索懒加载和返回顶部。设置保存在 `localStorage`；动效开关通过根节点 `data-site-motion` 关闭全部过渡与动画。
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
+</body>
+</html>

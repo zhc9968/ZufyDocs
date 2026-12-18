@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="设计变量、渐变态和动效开关。">
+    <title>视觉与 Fluent 动效 · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../" data-route="internals/design/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="index.html" aria-current="page">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>实现说明</span><span class="site-sep">&#8250;</span><span class="site-current">视觉与 Fluent 动效</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>语言</span><select aria-label="语言" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html" selected>简体中文</option><option value="../../en/index.html">English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>实现说明</div><h1>视觉与 Fluent 动效</h1><p class="site-doc-lead">设计变量、渐变态和动效开关。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># 视觉与 Fluent 动效
+
+## 设计目标
+
+内置 `docs` 预设保留原有蓝色主色、字体梯度和代码块语言，同时把交互状态统一成 Fluent 风格：亚克力表面、细描边、柔和阴影、清晰焦点环，以及短而连续的缓动。
+
+## 颜色与表面
+
+浅色主题使用半透明白色表面，深色主题切换为深蓝灰表面。顶栏与侧栏使用 `backdrop-filter` 形成亚克力层，内容画布保持更实的底色以保证长文可读性。
+
+主按钮、普通按钮、导航项和卡片共享 `--site-soft-blue` 与 `--site-hover-overlay`。悬停不跳变颜色，而是移动渐变背景的位置。
+
+## 缓动
+
+核心变量：
+
+```css
+--fluent-ease: cubic-bezier(.1, .9, .2, 1);
+--fluent-fast: 140ms;
+--fluent-normal: 200ms;
+```
+
+颜色、描边和阴影使用快速时长；渐变背景位置和布局宽度使用常规时长。主题切换、侧栏展开、代码复制、搜索和设置面板都复用这组变量。
+
+## 悬停与按压
+
+按钮、导航、卡片和分页入口在悬停时不改变几何位置，不设置向上 `translateY`。状态变化来自渐变、描边、阴影和亮度。悬浮面板只做 4px 以内的淡入缩放，内容画布从 99.5% 缩放到 100% 并淡入。
+
+点击区域保留 `:focus-visible` 的 2px 主色外环，键盘导航与鼠标悬停具有不同但协调的反馈。
+
+## 动效开关
+
+`settings.motion` 决定根节点初始 `data-site-motion`。用户关闭后，运行时根节点落入 `off` 状态，CSS 统一关闭整个站点的动画、过渡与平滑滚动；重新开启立即恢复，不需要重新构建。
+
+系统 `prefers-reduced-motion` 与浏览器端动效开关相互独立，均能关闭非必要运动。
+
+</pre></div></div><div class="site-prose">
+<h2 id="设计目标">设计目标</h2>
+<p>内置 <code>docs</code> 预设保留原有蓝色主色、字体梯度和代码块语言，同时把交互状态统一成 Fluent 风格：亚克力表面、细描边、柔和阴影、清晰焦点环，以及短而连续的缓动。</p>
+<h2 id="颜色与表面">颜色与表面</h2>
+<p>浅色主题使用半透明白色表面，深色主题切换为深蓝灰表面。顶栏与侧栏使用 <code>backdrop-filter</code> 形成亚克力层，内容画布保持更实的底色以保证长文可读性。</p>
+<p>主按钮、普通按钮、导航项和卡片共享 <code>--site-soft-blue</code> 与 <code>--site-hover-overlay</code>。悬停不跳变颜色，而是移动渐变背景的位置。</p>
+<h2 id="缓动">缓动</h2>
+<p>核心变量：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">css</span>
+<button class="copy-btn" onclick="copyCode('code-68935fc9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="nt">--fluent-ease</span><span class="o">:</span><span class="w"> </span><span class="nt">cubic-bezier</span><span class="o">(</span><span class="p">.</span><span class="nc">1</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">9</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">2</span><span class="o">,</span><span class="w"> </span><span class="nt">1</span><span class="o">);</span>
+<span class="nt">--fluent-fast</span><span class="o">:</span><span class="w"> </span><span class="nt">140ms</span><span class="o">;</span>
+<span class="nt">--fluent-normal</span><span class="o">:</span><span class="w"> </span><span class="nt">200ms</span><span class="o">;</span>
+</pre></div>
+<pre id="code-68935fc9" style="display: none;">--fluent-ease: cubic-bezier(.1, .9, .2, 1);
+--fluent-fast: 140ms;
+--fluent-normal: 200ms;</pre>
+</div>
+<p>颜色、描边和阴影使用快速时长；渐变背景位置和布局宽度使用常规时长。主题切换、侧栏展开、代码复制、搜索和设置面板都复用这组变量。</p>
+<h2 id="悬停与按压">悬停与按压</h2>
+<p>按钮、导航、卡片和分页入口在悬停时不改变几何位置，不设置向上 <code>translateY</code>。状态变化来自渐变、描边、阴影和亮度。悬浮面板只做 4px 以内的淡入缩放，内容画布从 99.5% 缩放到 100% 并淡入。</p>
+<p>点击区域保留 <code>:focus-visible</code> 的 2px 主色外环，键盘导航与鼠标悬停具有不同但协调的反馈。</p>
+<h2 id="动效开关">动效开关</h2>
+<p><code>settings.motion</code> 决定根节点初始 <code>data-site-motion</code>。用户关闭后，运行时根节点落入 <code>off</code> 状态，CSS 统一关闭整个站点的动画、过渡与平滑滚动；重新开启立即恢复，不需要重新构建。</p>
+<p>系统 <code>prefers-reduced-motion</code> 与浏览器端动效开关相互独立，均能关闭非必要运动。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../output/index.html"><small>&#8592; 上一篇</small><strong>输出、校验与清理</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="设计目标"><div class="toc-row"><a href="#设计目标" data-target="设计目标">设计目标</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="颜色与表面"><div class="toc-row"><a href="#颜色与表面" data-target="颜色与表面">颜色与表面</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="缓动"><div class="toc-row"><a href="#缓动" data-target="缓动">缓动</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="悬停与按压"><div class="toc-row"><a href="#悬停与按压" data-target="悬停与按压">悬停与按压</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="动效开关"><div class="toc-row"><a href="#动效开关" data-target="动效开关">动效开关</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>由 md2html 生成</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># 视觉与 Fluent 动效
+
+## 设计目标
+
+内置 `docs` 预设保留原有蓝色主色、字体梯度和代码块语言，同时把交互状态统一成 Fluent 风格：亚克力表面、细描边、柔和阴影、清晰焦点环，以及短而连续的缓动。
+
+## 颜色与表面
+
+浅色主题使用半透明白色表面，深色主题切换为深蓝灰表面。顶栏与侧栏使用 `backdrop-filter` 形成亚克力层，内容画布保持更实的底色以保证长文可读性。
+
+主按钮、普通按钮、导航项和卡片共享 `--site-soft-blue` 与 `--site-hover-overlay`。悬停不跳变颜色，而是移动渐变背景的位置。
+
+## 缓动
+
+核心变量：
+
+```css
+--fluent-ease: cubic-bezier(.1, .9, .2, 1);
+--fluent-fast: 140ms;
+--fluent-normal: 200ms;
+```
+
+颜色、描边和阴影使用快速时长；渐变背景位置和布局宽度使用常规时长。主题切换、侧栏展开、代码复制、搜索和设置面板都复用这组变量。
+
+## 悬停与按压
+
+按钮、导航、卡片和分页入口在悬停时不改变几何位置，不设置向上 `translateY`。状态变化来自渐变、描边、阴影和亮度。悬浮面板只做 4px 以内的淡入缩放，内容画布从 99.5% 缩放到 100% 并淡入。
+
+点击区域保留 `:focus-visible` 的 2px 主色外环，键盘导航与鼠标悬停具有不同但协调的反馈。
+
+## 动效开关
+
+`settings.motion` 决定根节点初始 `data-site-motion`。用户关闭后，运行时根节点落入 `off` 状态，CSS 统一关闭整个站点的动画、过渡与平滑滚动；重新开启立即恢复，不需要重新构建。
+
+系统 `prefers-reduced-motion` 与浏览器端动效开关相互独立，均能关闭非必要运动。
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
+</body>
+</html>

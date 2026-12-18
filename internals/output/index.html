@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="构建清单、安全删除和引用检查。">
+    <title>输出、校验与清理 · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../" data-route="internals/output/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="index.html" aria-current="page">输出、校验与清理</a>    <a class="site-nav-link" href="../design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>实现说明</span><span class="site-sep">&#8250;</span><span class="site-current">输出、校验与清理</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>语言</span><select aria-label="语言" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html" selected>简体中文</option><option value="../../en/index.html">English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>实现说明</div><h1>输出、校验与清理</h1><p class="site-doc-lead">构建清单、安全删除和引用检查。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># 输出、校验与清理
+
+## 输出文件
+
+每个文档路由生成 `index.html` 和 `index.md`。站点根还包含 `.nojekyll`、`.md2html-manifest.json`、合并搜索 `search.json`、哈希运行时和搜索分片。配置声明的资源、样式、脚本与图标一并复制。
+
+## 文件跟踪
+
+生成器在构建开始时创建内存跟踪集合。正文写入、Markdown 副本、资源复制、图标与运行时写入都会登记绝对路径。构建结束时把仍在磁盘上的跟踪文件转成相对路径并排序，写入 `.md2html-manifest.json`。
+
+## 旧文件清理
+
+清理阶段读取上一次清单，计算 `旧集 - 本次集`。只删除这个差值中的文件，并向上尝试删除空目录。调用者在输出目录放置、且从未出现在清单里的文件不会被删除。
+
+## 本地引用检查
+
+校验器遍历本次生成的 HTML，读取 `a`、`img`、`script`、`link` 和 `source`。外部协议、`data:`、`//` 与纯锚点跳过；其余目标按页面目录解析。目录目标补 `index.html`，越出输出目录的路径直接报错。
+
+如果 URL 带片段且目标是 HTML，校验器缓存目标文件所有 `id` 与 `a[name]`，确认片段存在。默认模式打印警告；`strict` 或 `--check` 使构建失败。
+
+## 共享运行时
+
+`build_runtime_assets()` 把基础 CSS 与站点 CSS 合并、把当前语言的运行时 JS 本地化，再分别用 SHA-256 前 10 位生成文件名。内容变化会得到新文件名，未变化时浏览器可长期复用缓存。
+
+## 安全边界
+
+清理只接受清单中的相对路径，并验证删除目标位于输出目录内。Variant 前缀、页面路由、模板路径和资源目标都会拒绝空段、`.`、`..` 或非法字符，避免把构建写到目标目录之外。
+
+</pre></div></div><div class="site-prose">
+<h2 id="输出文件">输出文件</h2>
+<p>每个文档路由生成 <code>index.html</code> 和 <code>index.md</code>。站点根还包含 <code>.nojekyll</code>、<code>.md2html-manifest.json</code>、合并搜索 <code>search.json</code>、哈希运行时和搜索分片。配置声明的资源、样式、脚本与图标一并复制。</p>
+<h2 id="文件跟踪">文件跟踪</h2>
+<p>生成器在构建开始时创建内存跟踪集合。正文写入、Markdown 副本、资源复制、图标与运行时写入都会登记绝对路径。构建结束时把仍在磁盘上的跟踪文件转成相对路径并排序，写入 <code>.md2html-manifest.json</code>。</p>
+<h2 id="旧文件清理">旧文件清理</h2>
+<p>清理阶段读取上一次清单，计算 <code>旧集 - 本次集</code>。只删除这个差值中的文件，并向上尝试删除空目录。调用者在输出目录放置、且从未出现在清单里的文件不会被删除。</p>
+<h2 id="本地引用检查">本地引用检查</h2>
+<p>校验器遍历本次生成的 HTML，读取 <code>a</code>、<code>img</code>、<code>script</code>、<code>link</code> 和 <code>source</code>。外部协议、<code>data:</code>、<code>//</code> 与纯锚点跳过；其余目标按页面目录解析。目录目标补 <code>index.html</code>，越出输出目录的路径直接报错。</p>
+<p>如果 URL 带片段且目标是 HTML，校验器缓存目标文件所有 <code>id</code> 与 <code>a[name]</code>，确认片段存在。默认模式打印警告；<code>strict</code> 或 <code>--check</code> 使构建失败。</p>
+<h2 id="共享运行时">共享运行时</h2>
+<p><code>build_runtime_assets()</code> 把基础 CSS 与站点 CSS 合并、把当前语言的运行时 JS 本地化，再分别用 SHA-256 前 10 位生成文件名。内容变化会得到新文件名，未变化时浏览器可长期复用缓存。</p>
+<h2 id="安全边界">安全边界</h2>
+<p>清理只接受清单中的相对路径，并验证删除目标位于输出目录内。Variant 前缀、页面路由、模板路径和资源目标都会拒绝空段、<code>.</code>、<code>..</code> 或非法字符，避免把构建写到目标目录之外。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../site-build/index.html"><small>&#8592; 上一篇</small><strong>站点构建流程</strong></a><a class="next" href="../design/index.html"><small>下一篇 &#8594;</small><strong>视觉与 Fluent 动效</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="输出文件"><div class="toc-row"><a href="#输出文件" data-target="输出文件">输出文件</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="文件跟踪"><div class="toc-row"><a href="#文件跟踪" data-target="文件跟踪">文件跟踪</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="旧文件清理"><div class="toc-row"><a href="#旧文件清理" data-target="旧文件清理">旧文件清理</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="本地引用检查"><div class="toc-row"><a href="#本地引用检查" data-target="本地引用检查">本地引用检查</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="共享运行时"><div class="toc-row"><a href="#共享运行时" data-target="共享运行时">共享运行时</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="安全边界"><div class="toc-row"><a href="#安全边界" data-target="安全边界">安全边界</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>由 md2html 生成</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># 输出、校验与清理
+
+## 输出文件
+
+每个文档路由生成 `index.html` 和 `index.md`。站点根还包含 `.nojekyll`、`.md2html-manifest.json`、合并搜索 `search.json`、哈希运行时和搜索分片。配置声明的资源、样式、脚本与图标一并复制。
+
+## 文件跟踪
+
+生成器在构建开始时创建内存跟踪集合。正文写入、Markdown 副本、资源复制、图标与运行时写入都会登记绝对路径。构建结束时把仍在磁盘上的跟踪文件转成相对路径并排序，写入 `.md2html-manifest.json`。
+
+## 旧文件清理
+
+清理阶段读取上一次清单，计算 `旧集 - 本次集`。只删除这个差值中的文件，并向上尝试删除空目录。调用者在输出目录放置、且从未出现在清单里的文件不会被删除。
+
+## 本地引用检查
+
+校验器遍历本次生成的 HTML，读取 `a`、`img`、`script`、`link` 和 `source`。外部协议、`data:`、`//` 与纯锚点跳过；其余目标按页面目录解析。目录目标补 `index.html`，越出输出目录的路径直接报错。
+
+如果 URL 带片段且目标是 HTML，校验器缓存目标文件所有 `id` 与 `a[name]`，确认片段存在。默认模式打印警告；`strict` 或 `--check` 使构建失败。
+
+## 共享运行时
+
+`build_runtime_assets()` 把基础 CSS 与站点 CSS 合并、把当前语言的运行时 JS 本地化，再分别用 SHA-256 前 10 位生成文件名。内容变化会得到新文件名，未变化时浏览器可长期复用缓存。
+
+## 安全边界
+
+清理只接受清单中的相对路径，并验证删除目标位于输出目录内。Variant 前缀、页面路由、模板路径和资源目标都会拒绝空段、`.`、`..` 或非法字符，避免把构建写到目标目录之外。
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
+</body>
+</html>

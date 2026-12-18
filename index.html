@@ -23,12 +23,12 @@
             } catch (e) {}
         })();
     </script>
-    <link rel="stylesheet" href="assets/md2html/runtime-1ecd4be2e2.css">
+    <link rel="stylesheet" href="assets/md2html/runtime-c5a025e59f.css">
 </head>
 <body class="site-body " data-root="" data-route="">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="index.html" aria-current="page"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="guide/overview/index.html">完整说明</a>    </section>    <section class="site-nav-group"><h2>参考</h2>    <a class="site-nav-link" href="api/index.html">API 与配置参考</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="index.html" aria-current="page"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="api/index.html">参考手册总览</a>    <a class="site-nav-link" href="internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
@@ -52,7 +52,7 @@
 <div class="code-container">
     <div class="code-header">
         <span class="code-language">python</span>
-        <button class="copy-btn" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)" onclick="copyCode('code-cb11cbe4', this)">复制</button>
+        <button class="copy-btn" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)" onclick="copyCode('code-ba4136a1', this)">复制</button>
     </div>
     <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mdapi2html</span>
 
@@ -63,7 +63,7 @@
 <span class="p">)</span>
 </pre></div>
 
-    <pre id="code-cb11cbe4" style="display: none;">import mdapi2html
+    <pre id="code-ba4136a1" style="display: none;">import mdapi2html
 
 mdapi2html.build_site(
     "docs-site/site.json",
@@ -72,7 +72,7 @@ mdapi2html.build_site(
 )
 </pre>
 </div>
-    <div class="site-sample-note"><span>一个命令生成完整静态站。</span><a href="api/index.html">配置参考 &#8594;</a></div></div></section><section class="site-home-section"><div class="site-home-section-head"><h2>按任务开始</h2><span>从概念到实现</span></div><div class="site-path-grid"><article class="site-path-card"><span class="site-path-icon">01 /</span><h3><a href="guide/overview/index.html">开始使用 &#8599;</a></h3><p>功能、安装、命令和转换规则。</p><div class="site-path-links"><a href="guide/overview/index.html">完整说明</a></div></article><article class="site-path-card"><span class="site-path-icon">02 /</span><h3><a href="api/index.html">参考 &#8599;</a></h3><p>CLI、Python 入口与 JSON 配置模型。</p><div class="site-path-links"><a href="api/index.html">API 与配置参考</a></div></article></div></section><section class="site-home-section"><div class="site-home-links"><a class="site-home-link" href="https://github.com/zhc9968/md2html">GitHub<span>&#8594;</span></a><a class="site-home-link" href="https://gitee.com/zhc9968/md2html">Gitee<span>&#8594;</span></a></div></section></article>
+    <div class="site-sample-note"><span>一个命令生成完整静态站。</span><a href="api/index.html">配置参考 &#8594;</a></div></div></section><section class="site-home-section"><div class="site-home-section-head"><h2>按任务开始</h2><span>从概念到实现</span></div><div class="site-path-grid"><article class="site-path-card"><span class="site-path-icon">01 /</span><h3><a href="guide/overview/index.html">开始使用 &#8599;</a></h3><p>先完成一次转换，再了解所有命令入口。</p><div class="site-path-links"><a href="guide/overview/index.html">完整说明</a><a href="guide/quick-start/index.html">快速开始</a><a href="guide/cli/index.html">命令行与 Python</a></div></article><article class="site-path-card"><span class="site-path-icon">02 /</span><h3><a href="config/overview/index.html">配置手册 &#8599;</a></h3><p>按字段层次理解站点配置。</p><div class="site-path-links"><a href="config/overview/index.html">配置结构总览</a><a href="config/build/index.html">构建、设置与搜索</a><a href="config/navigation/index.html">页面、导航与首页</a><a href="config/variants/index.html">多语言、版本与模板</a></div></article><article class="site-path-card"><span class="site-path-icon">03 /</span><h3><a href="syntax/markdown/index.html">语法手册 &#8599;</a></h3><p>每一种 Markdown 语法的写法与结果。</p><div class="site-path-links"><a href="syntax/markdown/index.html">Markdown 完整语法</a></div></article><article class="site-path-card"><span class="site-path-icon">04 /</span><h3><a href="api/index.html">实现说明 &#8599;</a></h3><p>生成器真正如何转换、构建和检查。</p><div class="site-path-links"><a href="api/index.html">参考手册总览</a><a href="internals/pipeline/index.html">转换流水线</a><a href="internals/site-build/index.html">站点构建流程</a><a href="internals/output/index.html">输出、校验与清理</a></div></article></div></section><section class="site-home-section"><div class="site-home-links"><a class="site-home-link" href="https://github.com/zhc9968/md2html">GitHub<span>&#8594;</span></a><a class="site-home-link" href="https://gitee.com/zhc9968/md2html">Gitee<span>&#8594;</span></a></div></section></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -82,7 +82,7 @@ mdapi2html.build_site(
     </div>
     <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
 
-    <script>window.MD2HTML_SEARCH_META_URL="search/meta-d91e371f67.js";</script>
+    <script>window.MD2HTML_SEARCH_META_URL="search/meta-cdbd42ab00.js";</script>
     <script src="assets/md2html/runtime-4d344a8cef.js"></script>
 </body>
 </html>

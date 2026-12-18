@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flags, precedence, exit behavior, and functions.">
+    <title>CLI and Python · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../../" data-route="en/guide/cli/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation">    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../overview/index.html">Full guide</a>    <a class="site-nav-link" href="../quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="index.html" aria-current="page">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Getting started</span><span class="site-sep">&#8250;</span><span class="site-current">CLI and Python</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>Language</span><select aria-label="Language" onchange="if(this.value)window.location.href=this.value"><option value="../../../index.html">简体中文</option><option value="../../index.html" selected>English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search docs">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="Toggle theme (light / dark)">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="Site settings" aria-label="Open site settings">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>Site settings</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="Close site settings">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>Show reading aid</strong><small>Adds the raw Markdown reading entry to each page</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Wrap code lines</strong><small>Wrap long code lines instead of scrolling horizontally</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Enable interface motion</strong><small>Turns off sidebar, card, and smooth-scroll transitions</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">Settings are saved in this browser</span><button class="site-settings-reset" id="siteSettingsReset" type="button">Restore defaults</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>Getting started</div><h1>CLI and Python</h1><p class="site-doc-lead">Flags, precedence, exit behavior, and functions.</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">Copy Markdown</button><a class="site-action" href="index.md" download>Download Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> Reading aid · View raw Markdown</button><div class="reading-aid-body"><pre># CLI and Python entry points
+
+## Forms
+
+```text
+python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]
+```
+
+`--all` converts a directory, `--outdir` chooses output, `--toc-depth` sets outline depth, `--theme` accepts `light`, `dark`, or `auto`, and `--var KEY=VALUE` supplies placeholders.
+
+Site mode adds `--check`, `--strict` / `--no-strict`, `--clean` / `--no-clean`, and `--shared-runtime` / `--no-shared-runtime`. Explicit flags override `site.json`.
+
+## Exit behavior
+
+Conversion errors return a non-zero status. Site builds validate local links, assets, and HTML fragments after rendering. Strict mode fails on any issue; relaxed mode reports warnings.
+
+## Python
+
+```python
+import mdapi2html
+
+mdapi2html.convert_file("guide.md", "guide.html", lang="en")
+mdapi2html.convert_all("docs", "out", lang="en")
+mdapi2html.build_site("docs-site/site.json", out_dir="_site", check=True)
+```
+
+These functions share the same parser, renderer, and site-builder used by the CLI.
+
+</pre></div></div><div class="site-prose">
+<h2 id="forms">Forms</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">text</span>
+<button class="copy-btn" onclick="copyCode('code-2147e7cc', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span>python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]
+</pre></div>
+<pre id="code-2147e7cc" style="display: none;">python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]</pre>
+</div>
+<p><code>--all</code> converts a directory, <code>--outdir</code> chooses output, <code>--toc-depth</code> sets outline depth, <code>--theme</code> accepts <code>light</code>, <code>dark</code>, or <code>auto</code>, and <code>--var KEY=VALUE</code> supplies placeholders.</p>
+<p>Site mode adds <code>--check</code>, <code>--strict</code> / <code>--no-strict</code>, <code>--clean</code> / <code>--no-clean</code>, and <code>--shared-runtime</code> / <code>--no-shared-runtime</code>. Explicit flags override <code>site.json</code>.</p>
+<h2 id="exit-behavior">Exit behavior</h2>
+<p>Conversion errors return a non-zero status. Site builds validate local links, assets, and HTML fragments after rendering. Strict mode fails on any issue; relaxed mode reports warnings.</p>
+<h2 id="python">Python</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">python</span>
+<button class="copy-btn" onclick="copyCode('code-ff2e5ac1', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mdapi2html</span>
+
+<span class="n">mdapi2html</span><span class="o">.</span><span class="n">convert_file</span><span class="p">(</span><span class="s2">"guide.md"</span><span class="p">,</span> <span class="s2">"guide.html"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
+<span class="n">mdapi2html</span><span class="o">.</span><span class="n">convert_all</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
+<span class="n">mdapi2html</span><span class="o">.</span><span class="n">build_site</span><span class="p">(</span><span class="s2">"docs-site/site.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"_site"</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+<pre id="code-ff2e5ac1" style="display: none;">import mdapi2html
+
+mdapi2html.convert_file("guide.md", "guide.html", lang="en")
+mdapi2html.convert_all("docs", "out", lang="en")
+mdapi2html.build_site("docs-site/site.json", out_dir="_site", check=True)</pre>
+</div>
+<p>These functions share the same parser, renderer, and site-builder used by the CLI.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../quick-start/index.html"><small>&#8592; Previous</small><strong>Quick start</strong></a><a class="next" href="../../config/overview/index.html"><small>Next &#8594;</small><strong>Configuration model</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item" data-toc="forms"><div class="toc-row"><a href="#forms" data-target="forms">Forms</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="exit-behavior"><div class="toc-row"><a href="#exit-behavior" data-target="exit-behavior">Exit behavior</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="python"><div class="toc-row"><a href="#python" data-target="python">Python</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>Generated with md2html</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># CLI and Python entry points
+
+## Forms
+
+```text
+python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]
+```
+
+`--all` converts a directory, `--outdir` chooses output, `--toc-depth` sets outline depth, `--theme` accepts `light`, `dark`, or `auto`, and `--var KEY=VALUE` supplies placeholders.
+
+Site mode adds `--check`, `--strict` / `--no-strict`, `--clean` / `--no-clean`, and `--shared-runtime` / `--no-shared-runtime`. Explicit flags override `site.json`.
+
+## Exit behavior
+
+Conversion errors return a non-zero status. Site builds validate local links, assets, and HTML fragments after rendering. Strict mode fails on any issue; relaxed mode reports warnings.
+
+## Python
+
+```python
+import mdapi2html
+
+mdapi2html.convert_file("guide.md", "guide.html", lang="en")
+mdapi2html.convert_all("docs", "out", lang="en")
+mdapi2html.build_site("docs-site/site.json", out_dir="_site", check=True)
+```
+
+These functions share the same parser, renderer, and site-builder used by the CLI.
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../../assets/md2html/runtime-cc4c4c5c00.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Variants, resource paths, and custom shells.">
+    <title>Locales, versions, and templates · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../../assets/md2html/runtime-c5a025e59f.css">
+</head>
+<body class="site-body " data-root="../../../" data-route="en/config/variants/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation">    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="index.html" aria-current="page">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Configuration</span><span class="site-sep">&#8250;</span><span class="site-current">Locales, versions, and templates</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>Language</span><select aria-label="Language" onchange="if(this.value)window.location.href=this.value"><option value="../../../index.html">简体中文</option><option value="../../index.html" selected>English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search docs">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="Toggle theme (light / dark)">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="Site settings" aria-label="Open site settings">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>Site settings</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="Close site settings">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>Show reading aid</strong><small>Adds the raw Markdown reading entry to each page</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Wrap code lines</strong><small>Wrap long code lines instead of scrolling horizontally</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Enable interface motion</strong><small>Turns off sidebar, card, and smooth-scroll transitions</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">Settings are saved in this browser</span><button class="site-settings-reset" id="siteSettingsReset" type="button">Restore defaults</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>Configuration</div><h1>Locales, versions, and templates</h1><p class="site-doc-lead">Variants, resource paths, and custom shells.</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">Copy Markdown</button><a class="site-action" href="index.md" download>Download Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> Reading aid · View raw Markdown</button><div class="reading-aid-body"><pre># Locales, versions, and templates
+
+## Variant model
+
+Each entry in `variants` supplies an `id`, optional `locale`, `version`, their display labels, a `prefix`, HTML `lang`, and UI `ui_lang`. It may override `title`, `description`, `home`, `nav` / `pages`, and other top-level fields.
+
+The prefix is also the variant home route. The top bar builds locale and version selectors, preferring the same value in the other dimension. Links to shared source files are mapped through a global source-to-route table.
+
+Search combines every variant. Previous/next navigation stays inside the current variant.
+
+## Custom templates
+
+```json
+{
+  "layout": "custom",
+  "templates": { "page": "templates/page.html", "home": "templates/home.html" },
+  "styles": ["theme/site.css"],
+  "scripts": ["theme/site.js"]
+}
+```
+
+Page tokens include `TITLE`, `PAGE_TITLE`, `DESCRIPTION`, `HTML_LANG`, `THEME`, `ROOT`, `ROUTE`, `BODY_CLASSES`, `ICON`, `SIDEBAR`, `TOPBAR`, `BREADCRUMB`, `SETTINGS`, `CONTENT`, `PREVNEXT`, `TOC`, `RAW_SOURCE`, `SETTINGS_DEFAULTS`, `FOOTER`, `STYLES`, `SCRIPTS`, `EXTRA_STYLES`, and `EXTRA_SCRIPTS`. Home templates receive `HOME_CONTENT`.
+
+Omitting a token omits that component. A template may also omit `STYLES` and `SCRIPTS` to use a completely caller-owned front end.
+
+</pre></div></div><div class="site-prose">
+<h2 id="variant-model">Variant model</h2>
+<p>Each entry in <code>variants</code> supplies an <code>id</code>, optional <code>locale</code>, <code>version</code>, their display labels, a <code>prefix</code>, HTML <code>lang</code>, and UI <code>ui_lang</code>. It may override <code>title</code>, <code>description</code>, <code>home</code>, <code>nav</code> / <code>pages</code>, and other top-level fields.</p>
+<p>The prefix is also the variant home route. The top bar builds locale and version selectors, preferring the same value in the other dimension. Links to shared source files are mapped through a global source-to-route table.</p>
+<p>Search combines every variant. Previous/next navigation stays inside the current variant.</p>
+<h2 id="custom-templates">Custom templates</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-8bbb6eb3', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"templates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="s2">"templates/page.html"</span><span class="p">,</span><span class="w"> </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="s2">"templates/home.html"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"styles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/site.css"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/site.js"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-8bbb6eb3" style="display: none;">{
+  "layout": "custom",
+  "templates": { "page": "templates/page.html", "home": "templates/home.html" },
+  "styles": ["theme/site.css"],
+  "scripts": ["theme/site.js"]
+}</pre>
+</div>
+<p>Page tokens include <code>TITLE</code>, <code>PAGE_TITLE</code>, <code>DESCRIPTION</code>, <code>HTML_LANG</code>, <code>THEME</code>, <code>ROOT</code>, <code>ROUTE</code>, <code>BODY_CLASSES</code>, <code>ICON</code>, <code>SIDEBAR</code>, <code>TOPBAR</code>, <code>BREADCRUMB</code>, <code>SETTINGS</code>, <code>CONTENT</code>, <code>PREVNEXT</code>, <code>TOC</code>, <code>RAW_SOURCE</code>, <code>SETTINGS_DEFAULTS</code>, <code>FOOTER</code>, <code>STYLES</code>, <code>SCRIPTS</code>, <code>EXTRA_STYLES</code>, and <code>EXTRA_SCRIPTS</code>. Home templates receive <code>HOME_CONTENT</code>.</p>
+<p>Omitting a token omits that component. A template may also omit <code>STYLES</code> and <code>SCRIPTS</code> to use a completely caller-owned front end.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../navigation/index.html"><small>&#8592; Previous</small><strong>Pages, navigation, and home</strong></a><a class="next" href="../../syntax/markdown/index.html"><small>Next &#8594;</small><strong>Markdown syntax</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item" data-toc="variant-model"><div class="toc-row"><a href="#variant-model" data-target="variant-model">Variant model</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="custom-templates"><div class="toc-row"><a href="#custom-templates" data-target="custom-templates">Custom templates</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>Generated with md2html</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># Locales, versions, and templates
+
+## Variant model
+
+Each entry in `variants` supplies an `id`, optional `locale`, `version`, their display labels, a `prefix`, HTML `lang`, and UI `ui_lang`. It may override `title`, `description`, `home`, `nav` / `pages`, and other top-level fields.
+
+The prefix is also the variant home route. The top bar builds locale and version selectors, preferring the same value in the other dimension. Links to shared source files are mapped through a global source-to-route table.
+
+Search combines every variant. Previous/next navigation stays inside the current variant.
+
+## Custom templates
+
+```json
+{
+  "layout": "custom",
+  "templates": { "page": "templates/page.html", "home": "templates/home.html" },
+  "styles": ["theme/site.css"],
+  "scripts": ["theme/site.js"]
+}
+```
+
+Page tokens include `TITLE`, `PAGE_TITLE`, `DESCRIPTION`, `HTML_LANG`, `THEME`, `ROOT`, `ROUTE`, `BODY_CLASSES`, `ICON`, `SIDEBAR`, `TOPBAR`, `BREADCRUMB`, `SETTINGS`, `CONTENT`, `PREVNEXT`, `TOC`, `RAW_SOURCE`, `SETTINGS_DEFAULTS`, `FOOTER`, `STYLES`, `SCRIPTS`, `EXTRA_STYLES`, and `EXTRA_SCRIPTS`. Home templates receive `HOME_CONTENT`.
+
+Omitting a token omits that component. A template may also omit `STYLES` and `SCRIPTS` to use a completely caller-owned front end.
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-cdbd42ab00.js";</script>
+    <script src="../../../assets/md2html/runtime-cc4c4c5c00.js"></script>
+</body>
+</html>
