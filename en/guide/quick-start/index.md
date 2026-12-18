@@ -1,6 +1,6 @@
 # Quick start
 
-`lumora.py` converts one Markdown file or builds a complete static site from a JSON manifest.
+`zufydocs.py` converts one Markdown file or builds a complete static site from a JSON manifest.
 
 ## Install
 
@@ -13,7 +13,7 @@ Generated HTML is standalone and does not require Python at runtime.
 ## Convert one file
 
 ```bash
-python lumora.py input.md output.html
+python zufydocs.py input.md output.html
 ```
 
 Relative Markdown links such as `[API](api.md#types)` are rewritten to `api.html#types`.
@@ -49,7 +49,7 @@ The third segment is an optional route slug. Without it, chapters use `1`, `2`, 
 ```
 
 ```bash
-python lumora.py --site site.json --outdir dist --check
+python zufydocs.py --site site.json --outdir dist --check
 ```
 
 Each route receives `index.html` and a raw Markdown `index.md` copy. The default site preset adds content-hashed runtime assets, sharded search, and a build manifest.

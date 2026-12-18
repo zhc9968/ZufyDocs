@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Design variables, hover transitions, and motion.">
-    <title>Visuals and Fluent motion · Lumora</title>
+    <title>Visuals and Fluent motion · ZufyDocs</title>
     <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
-<script>window.LUMORA_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
+<script>window.ZUFYDOCS_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.ZUFYDOCS_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('lumora-theme');
+                var theme = localStorage.getItem('zufydocs-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('zufydocs-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -26,19 +26,19 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="../../../assets/lumora/runtime-fa1e1fba5a.css">
+    <link rel="stylesheet" href="../../../assets/zufydocs/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../../" data-route="en/internals/design/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">L</span><span class="site-brand-copy"><strong>Lumora</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="index.html" aria-current="page">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/lumora" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">Z</span><span class="site-brand-copy"><strong>ZufyDocs</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="index.html" aria-current="page">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/zufydocs" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
                 <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
                 <div class="site-breadcrumb">
-<a href="../../index.html">Lumora</a><span class="site-sep">&#8250;</span><span>Internals</span><span class="site-sep">&#8250;</span><span class="site-current">Visuals and Fluent motion</span>
+<a href="../../index.html">ZufyDocs</a><span class="site-sep">&#8250;</span><span>Internals</span><span class="site-sep">&#8250;</span><span class="site-current">Visuals and Fluent motion</span>
                 </div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
@@ -57,7 +57,7 @@
 
 ## Design goals
 
-The built-in `docs` preset keeps Lumora's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.
+The built-in `docs` preset keeps ZufyDocs's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.
 
 ## Surfaces and color
 
@@ -97,7 +97,7 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 
 </pre></div></div><div class="site-prose">
 <h2 id="design-goals">Design goals</h2>
-<p>The built-in <code>docs</code> preset keeps Lumora's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.</p>
+<p>The built-in <code>docs</code> preset keeps ZufyDocs's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.</p>
 <h2 id="surfaces-and-color">Surfaces and color</h2>
 <p>Light mode uses translucent white surfaces; dark mode uses deep blue-gray acrylic. The top bar and sidebar blur content behind them, while the reading canvas stays more opaque for legibility.</p>
 <h2 id="state-layers">State layers</h2>
@@ -105,7 +105,7 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">css</span>
-<button class="copy-btn" onclick="copyCode('code-524706f5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-84d1a6d6', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="nt">--fluent-state-hover</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">e6e6e6</span><span class="o">;</span>
 <span class="nt">--fluent-state-pressed</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">d6d6d6</span><span class="o">;</span>
@@ -113,7 +113,7 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 <span class="nt">--fluent-selected-fg</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">000000</span><span class="o">;</span>
 <span class="nt">--fluent-indicator</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">0078d6</span><span class="o">;</span>
 </pre></div>
-<pre id="code-524706f5" style="display: none;">--fluent-state-hover: #e6e6e6;
+<pre id="code-84d1a6d6" style="display: none;">--fluent-state-hover: #e6e6e6;
 --fluent-state-pressed: #d6d6d6;
 --fluent-state-selected: #b2d9ff;
 --fluent-selected-fg: #000000;
@@ -125,13 +125,13 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">css</span>
-<button class="copy-btn" onclick="copyCode('code-d121db66', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-64f27ce6', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="nt">--fluent-ease</span><span class="o">:</span><span class="w"> </span><span class="nt">cubic-bezier</span><span class="o">(</span><span class="p">.</span><span class="nc">215</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">61</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">355</span><span class="o">,</span><span class="w"> </span><span class="nt">1</span><span class="o">);</span>
 <span class="nt">--fluent-fast</span><span class="o">:</span><span class="w"> </span><span class="nt">80ms</span><span class="o">;</span>
 <span class="nt">--fluent-normal</span><span class="o">:</span><span class="w"> </span><span class="nt">140ms</span><span class="o">;</span>
 </pre></div>
-<pre id="code-d121db66" style="display: none;">--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+<pre id="code-64f27ce6" style="display: none;">--fluent-ease: cubic-bezier(.215, .61, .355, 1);
 --fluent-fast: 80ms;
 --fluent-normal: 140ms;</pre>
 </div>
@@ -141,8 +141,8 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 <p>The page outline uses a narrower 188px column, a 3px active indicator, and a header button that collapses the entire rail to 38px while remembering the choice. Branch folding remains independent. The version badge lives at the bottom of the sidebar instead of competing with breadcrumbs in the top bar.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../output/index.html"><small>&#8592; Previous</small><strong>Output, validation, and cleanup</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">On this page</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="Collapse contents" aria-label="Collapse contents"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="design-goals"><div class="toc-row"><a href="#design-goals" data-target="design-goals">Design goals</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="surfaces-and-color"><div class="toc-row"><a href="#surfaces-and-color" data-target="surfaces-and-color">Surfaces and color</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="state-layers"><div class="toc-row"><a href="#state-layers" data-target="state-layers">State layers</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="easing"><div class="toc-row"><a href="#easing" data-target="easing">Easing</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="focus-and-motion-settings"><div class="toc-row"><a href="#focus-and-motion-settings" data-target="focus-and-motion-settings">Focus and motion settings</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
-                <span>Lumora</span>
-                <span>Generated with Lumora</span>
+                <span>ZufyDocs</span>
+                <span>Generated with ZufyDocs</span>
             </footer>
         </div>
     </div>
@@ -151,7 +151,7 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 
 ## Design goals
 
-The built-in `docs` preset keeps Lumora's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.
+The built-in `docs` preset keeps ZufyDocs's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.
 
 ## Surfaces and color
 
@@ -190,7 +190,7 @@ Keyboard focus uses a 2px primary-color outline. The browser motion setting sets
 The page outline uses a narrower 188px column, a 3px active indicator, and a header button that collapses the entire rail to 38px while remembering the choice. Branch folding remains independent. The version badge lives at the bottom of the sidebar instead of competing with breadcrumbs in the top bar.
 
 </pre>
-    <script>window.LUMORA_SEARCH_META_URL="../../../search/meta-7bb8d63665.js";</script>
-    <script src="../../../assets/lumora/runtime-67d319e01c.js"></script>
+    <script>window.ZUFYDOCS_SEARCH_META_URL="../../../search/meta-b1e3dfb557.js";</script>
+    <script src="../../../assets/zufydocs/runtime-f64347b4cf.js"></script>
 </body>
 </html>

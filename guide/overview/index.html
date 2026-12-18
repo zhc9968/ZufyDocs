@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="从单文件转换到可组合的多页文档站。">
-    <title>完整说明 · Lumora</title>
+    <title>完整说明 · ZufyDocs</title>
     <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<script>window.LUMORA_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
+<script>window.ZUFYDOCS_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.ZUFYDOCS_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('lumora-theme');
+                var theme = localStorage.getItem('zufydocs-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('zufydocs-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -25,20 +25,20 @@
             } catch (e) {}
         })();
     </script>
-<script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/guide/overview/index.html"}};try{var saved=localStorage.getItem("lumora-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/lumora/runtime-fa1e1fba5a.css">
+<script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/guide/overview/index.html"}};try{var saved=localStorage.getItem("zufydocs-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../../assets/zufydocs/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="guide/overview/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">L</span><span class="site-brand-copy"><strong>Lumora</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="index.html" aria-current="page">完整说明</a>    <a class="site-nav-link" href="../quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/lumora" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">Z</span><span class="site-brand-copy"><strong>ZufyDocs</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="index.html" aria-current="page">完整说明</a>    <a class="site-nav-link" href="../quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/zufydocs" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
                 <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
                 <div class="site-breadcrumb">
-<a href="../../index.html">Lumora</a><span class="site-sep">&#8250;</span><span>开始使用</span><span class="site-sep">&#8250;</span><span class="site-current">完整说明</span>
+<a href="../../index.html">ZufyDocs</a><span class="site-sep">&#8250;</span><span>开始使用</span><span class="site-sep">&#8250;</span><span class="site-current">完整说明</span>
                 </div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
@@ -53,7 +53,7 @@
 <div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
             </header>
             <main class="site-main">
-<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>开始使用</div><h1>完整说明</h1><p class="site-doc-lead">从单文件转换到可组合的多页文档站。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># Lumora
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>开始使用</div><h1>完整说明</h1><p class="site-doc-lead">从单文件转换到可组合的多页文档站。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># ZufyDocs
 
 &gt; 一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。
 
@@ -61,11 +61,11 @@
 
 把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
 
-**在线文档（推荐阅读）：** &lt;https://zhc9968.github.io/lumora/&gt;
+**在线文档（推荐阅读）：** &lt;https://zhc9968.github.io/zufydocs/&gt;
 
-- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：&lt;https://zhc9968.github.io/lumora/api/&gt;）
+- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：&lt;https://zhc9968.github.io/zufydocs/api/&gt;）
 
-- 仓库：GitHub &lt;https://github.com/zhc9968/lumora&gt; · Gitee &lt;https://gitee.com/zhc9968/lumora&gt;
+- 仓库：GitHub &lt;https://github.com/zhc9968/zufydocs&gt; · Gitee &lt;https://gitee.com/zhc9968/zufydocs&gt;
 - 许可证：MIT
 
 ## 特性
@@ -92,7 +92,7 @@ pip install markdown pygments beautifulsoup4
 转换单个文件：
 
 ```bash
-python lumora.py input.md output.html
+python zufydocs.py input.md output.html
 ```
 
 输出的 `output.html` 已包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
@@ -115,7 +115,7 @@ python lumora.py input.md output.html
 正文……
 ```
 
-执行 `python lumora.py guide.md guide.html` 会生成：
+执行 `python zufydocs.py guide.md guide.html` 会生成：
 
 ```text
 guide.html       # 索引页：前言 + 章节预览卡片
@@ -148,7 +148,7 @@ docs/
 ```
 
 ```bash
-python lumora.py --all docs/ --outdir site/
+python zufydocs.py --all docs/ --outdir site/
 ```
 
 所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。
@@ -158,7 +158,7 @@ python lumora.py --all docs/ --outdir site/
 `--all` 适合批量转换若干独立单页。`--site` 的职责是读取调用者提供的页面、路由、资源和可选布局，不会要求 API 文档必须长成某个固定样子：
 
 ```bash
-python lumora.py --site site.json --outdir dist/
+python zufydocs.py --site site.json --outdir dist/
 ```
 
 清单示例：
@@ -247,11 +247,11 @@ python lumora.py --site site.json --outdir dist/
 
 文档不需要分组时，可省略 `nav`，直接提供 `"pages": [...]`；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。
 
-导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.lumora-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
+导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.zufydocs-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
 
 页面级布局参数放在 `ui.layout` 与 `ui.spacing`：侧栏宽度范围、顶栏高度、画布/正文最大宽度、页内目录宽度和折叠宽度、主区域及文档/首页四周间距都可由调用者设置。列表行高、指示器、圆角、颜色、控件尺寸与动画属于内置的 ZufyUI 风格，不混入页面布局配置。
 
-`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/lumora/runtime-&lt;hash&gt;.css|js`，避免每一页重复内嵌。
+`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/zufydocs/runtime-&lt;hash&gt;.css|js`，避免每一页重复内嵌。
 
 `layout: "docs"` 只是可选的布局预设。`components` 可逐项选择 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`；未指定的组件保持该预设的默认值。不提供 `home` 时不会擅自生成首页；若需要完全自定义首页内容，可写 `"home": { "source": "docs/home.md" }`，它会按普通 Markdown 转换，而不是套 Hero 模板。
 
@@ -313,8 +313,8 @@ python lumora.py --site site.json --outdir dist/
 ## 项目结构
 
 ```text
-Lumora/
-├── lumora.py     # 主程序（单文件）
+ZufyDocs/
+├── zufydocs.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
 ├── README.html       # 由本工具生成的文档（中文）
@@ -334,13 +334,13 @@ Lumora/
 <p>语言：<strong>简体中文</strong> · <a href="../../en/guide/overview/index.html">English</a></p>
 </blockquote>
 <p>把 <code>.md</code> 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，<strong>可以按章节拆分成多页</strong>，并且文档之间的链接会自动从 <code>.md</code> 改写为 <code>.html</code>。</p>
-<p><strong>在线文档（推荐阅读）：</strong> <a href="https://zhc9968.github.io/lumora/">https://zhc9968.github.io/lumora/</a></p>
+<p><strong>在线文档（推荐阅读）：</strong> <a href="https://zhc9968.github.io/zufydocs/">https://zhc9968.github.io/zufydocs/</a></p>
 <ul>
 <li>
-<p>API 与配置参考：<a href="../../api/index.html">中文</a> · <a href="../../en/api/index.html">English</a>（在线：<a href="https://zhc9968.github.io/lumora/api/">https://zhc9968.github.io/lumora/api/</a>）</p>
+<p>API 与配置参考：<a href="../../api/index.html">中文</a> · <a href="../../en/api/index.html">English</a>（在线：<a href="https://zhc9968.github.io/zufydocs/api/">https://zhc9968.github.io/zufydocs/api/</a>）</p>
 </li>
 <li>
-<p>仓库：GitHub <a href="https://github.com/zhc9968/lumora">https://github.com/zhc9968/lumora</a> · Gitee <a href="https://gitee.com/zhc9968/lumora">https://gitee.com/zhc9968/lumora</a></p>
+<p>仓库：GitHub <a href="https://github.com/zhc9968/zufydocs">https://github.com/zhc9968/zufydocs</a> · Gitee <a href="https://gitee.com/zhc9968/zufydocs">https://gitee.com/zhc9968/zufydocs</a></p>
 </li>
 <li>许可证：MIT</li>
 </ul>
@@ -361,22 +361,22 @@ Lumora/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-d45d94cd', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-4c9b061a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-d45d94cd" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-4c9b061a" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <h2 id="快速开始">快速开始</h2>
 <p>转换单个文件：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-335cae78', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-fbce4350', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span>python<span class="w"> </span>lumora.py<span class="w"> </span>input.md<span class="w"> </span>output.html
+<div class="highlight"><pre><span></span>python<span class="w"> </span>zufydocs.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-335cae78" style="display: none;">python lumora.py input.md output.html</pre>
+<pre id="code-fbce4350" style="display: none;">python zufydocs.py input.md output.html</pre>
 </div>
 <p>输出的 <code>output.html</code> 已包含内联的 CSS / JS，<strong>无需任何外部资源</strong>，直接双击或丢到静态服务器即可。</p>
 <h2 id="章节化文档">章节化文档</h2>
@@ -384,7 +384,7 @@ Lumora/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-1cefc700', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-355f6250', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># 我的文档</span>
 
@@ -398,7 +398,7 @@ Lumora/
 <span class="gu">## 小节 B</span>
 正文……
 </pre></div>
-<pre id="code-1cefc700" style="display: none;"># 我的文档
+<pre id="code-355f6250" style="display: none;"># 我的文档
 
 这里是前言，会显示在索引页顶部。
 
@@ -410,18 +410,18 @@ Lumora/
 ## 小节 B
 正文……</pre>
 </div>
-<p>执行 <code>python lumora.py guide.md guide.html</code> 会生成：</p>
+<p>执行 <code>python zufydocs.py guide.md guide.html</code> 会生成：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-bdfcba25', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-47b4d6d4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...
 </pre></div>
-<pre id="code-bdfcba25" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
+<pre id="code-47b4d6d4" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...</pre>
@@ -474,24 +474,24 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-9bddfe6a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-fdbf0ca1', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md
 </pre></div>
-<pre id="code-9bddfe6a" style="display: none;">docs/
+<pre id="code-fdbf0ca1" style="display: none;">docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-91dbd02f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-7f4a5067', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span>python<span class="w"> </span>lumora.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
+<div class="highlight"><pre><span></span>python<span class="w"> </span>zufydocs.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
 </pre></div>
-<pre id="code-91dbd02f" style="display: none;">python lumora.py --all docs/ --outdir site/</pre>
+<pre id="code-7f4a5067" style="display: none;">python zufydocs.py --all docs/ --outdir site/</pre>
 </div>
 <p>所有指向 <code>api.md</code> 的链接都会被改写成 <code>api.html</code>，带锚点的 <code>api.md#标题</code> 也会保留锚点。</p>
 <h2 id="多页文档站模式">多页文档站模式</h2>
@@ -499,17 +499,17 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-7dcc0cf8', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-835ec5bb', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span>python<span class="w"> </span>lumora.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
+<div class="highlight"><pre><span></span>python<span class="w"> </span>zufydocs.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
 </pre></div>
-<pre id="code-7dcc0cf8" style="display: none;">python lumora.py --site site.json --outdir dist/</pre>
+<pre id="code-835ec5bb" style="display: none;">python zufydocs.py --site site.json --outdir dist/</pre>
 </div>
 <p>清单示例：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-c8f3bd26', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-dd1b90e4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Product"</span><span class="p">,</span>
@@ -589,7 +589,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-c8f3bd26" style="display: none;">{
+<pre id="code-dd1b90e4" style="display: none;">{
   "title": "My Product",
   "description": "产品文档",
   "version": "v1.0",
@@ -669,15 +669,15 @@ guide.2.html     # 第 2 章
 </div>
 <p>清单中的路径都相对于 <code>site.json</code> 所在目录。每个页面输出到 <code>route/index.html</code>，同时复制一份 <code>index.md</code> 作为复制/下载入口；<code>split_chapters: true</code> 会复用 <code>###chapter:</code> 指令，把总览输出到基础路由，并将各章输出到指定 slug 或 <code>1/</code>、<code>2/</code> 等子路由。章节指令的第三段是可选 slug：<code>###chapter: 名称 | 简介 | custom-slug</code>。<code>assets</code> 中的目录会原样复制，Markdown 内指向清单页面的 <code>.md</code> 链接也会改写到对应路由。搜索索引按 <code>build.search.shard_size</code> 分片，页面首次搜索时才加载，并按字段权重与前缀匹配排序；同时保留合并版 <code>search.json</code>。</p>
 <p>文档不需要分组时，可省略 <code>nav</code>，直接提供 <code>"pages": [...]</code>；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。</p>
-<p>导航项可以有任意深度的 <code>children</code>；只写 <code>children</code> 的节点会作为侧栏分组标题，不强行生成页面。<code>build</code> 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：<code>theme</code>、<code>lang</code>、<code>toc_depth</code>、<code>out_dir</code>、<code>variables</code>、<code>strict</code>、<code>clean</code>、<code>shared_runtime</code>。<code>markdown.extensions</code> / <code>markdown.configs</code> 直接传给 Python-Markdown，<code>tables</code> 始终保留。<code>clean</code> 依据 <code>.lumora-manifest.json</code> 只清理上次由生成器创建、本次不再产生的文件；<code>strict</code> 或 <code>--check</code> 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。</p>
+<p>导航项可以有任意深度的 <code>children</code>；只写 <code>children</code> 的节点会作为侧栏分组标题，不强行生成页面。<code>build</code> 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：<code>theme</code>、<code>lang</code>、<code>toc_depth</code>、<code>out_dir</code>、<code>variables</code>、<code>strict</code>、<code>clean</code>、<code>shared_runtime</code>。<code>markdown.extensions</code> / <code>markdown.configs</code> 直接传给 Python-Markdown，<code>tables</code> 始终保留。<code>clean</code> 依据 <code>.zufydocs-manifest.json</code> 只清理上次由生成器创建、本次不再产生的文件；<code>strict</code> 或 <code>--check</code> 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。</p>
 <p>页面级布局参数放在 <code>ui.layout</code> 与 <code>ui.spacing</code>：侧栏宽度范围、顶栏高度、画布/正文最大宽度、页内目录宽度和折叠宽度、主区域及文档/首页四周间距都可由调用者设置。列表行高、指示器、圆角、颜色、控件尺寸与动画属于内置的 ZufyUI 风格，不混入页面布局配置。</p>
-<p><code>settings</code> 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。<code>build.shared_runtime</code> 默认开启，公共 CSS/JS 会输出到 <code>assets/lumora/runtime-&lt;hash&gt;.css|js</code>，避免每一页重复内嵌。</p>
+<p><code>settings</code> 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。<code>build.shared_runtime</code> 默认开启，公共 CSS/JS 会输出到 <code>assets/zufydocs/runtime-&lt;hash&gt;.css|js</code>，避免每一页重复内嵌。</p>
 <p><code>layout: "docs"</code> 只是可选的布局预设。<code>components</code> 可逐项选择 <code>sidebar</code>、<code>topbar</code>、<code>search</code>、<code>theme</code>、<code>settings</code>、<code>variant_switcher</code>、<code>toc</code>、<code>reading_aid</code>、<code>page_actions</code>、<code>page_navigation</code>、<code>footer</code>、<code>back_to_top</code>；未指定的组件保持该预设的默认值。不提供 <code>home</code> 时不会擅自生成首页；若需要完全自定义首页内容，可写 <code>"home": { "source": "docs/home.md" }</code>，它会按普通 Markdown 转换，而不是套 Hero 模板。</p>
 <p>多语言和版本文档通过 <code>variants</code> 建模，每个 variant 可覆盖 <code>title</code>、<code>home</code>、<code>nav</code> / <code>pages</code>、<code>lang</code> 与 <code>ui_lang</code>，并输出到自己的 <code>prefix</code>：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-51ebcf5c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-016bd918', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -687,7 +687,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-51ebcf5c" style="display: none;">{
+<pre id="code-016bd918" style="display: none;">{
   "variants": [
     { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN" },
     { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
@@ -700,7 +700,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-f92da514', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-8d1de876', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
@@ -712,7 +712,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-f92da514" style="display: none;">{
+<pre id="code-8d1de876" style="display: none;">{
   "layout": "custom",
   "templates": {
     "page": "templates/page.html",
@@ -734,13 +734,13 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-690f3cb4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-60fe622f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 绿色提示：一段成功的说明。
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-690f3cb4" style="display: none;"><div class="green">
+<pre id="code-60fe622f" style="display: none;"><div class="green">
 <p>绿色提示：一段成功的说明。</p>
 </div></pre>
 </div>
@@ -757,10 +757,10 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-19bcf9b8', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-3744b9d2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span>Lumora/
-├── lumora.py     # 主程序（单文件）
+<div class="highlight"><pre><span></span>ZufyDocs/
+├── zufydocs.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
 ├── README.html       # 由本工具生成的文档（中文）
@@ -770,8 +770,8 @@ guide.2.html     # 第 2 章
 ├── tests/            # 站点构建与兼容性回归测试
 └── LICENSE           # MIT
 </pre></div>
-<pre id="code-19bcf9b8" style="display: none;">Lumora/
-├── lumora.py     # 主程序（单文件）
+<pre id="code-3744b9d2" style="display: none;">ZufyDocs/
+├── zufydocs.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
 ├── README.html       # 由本工具生成的文档（中文）
@@ -785,13 +785,13 @@ guide.2.html     # 第 2 章
 <p>本项目采用 <strong>MIT</strong> 许可证，详见 <a href="../../LICENSE/.">LICENSE</a>。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="next next-only" href="../quick-start/index.html"><small>下一篇 &#8594;</small><strong>快速开始</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="特性"><div class="toc-row"><a href="#特性" data-target="特性">特性</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="安装依赖"><div class="toc-row"><a href="#安装依赖" data-target="安装依赖">安装依赖</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="快速开始"><div class="toc-row"><a href="#快速开始" data-target="快速开始">快速开始</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="章节化文档"><div class="toc-row"><a href="#章节化文档" data-target="章节化文档">章节化文档</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="命令行参数"><div class="toc-row"><a href="#命令行参数" data-target="命令行参数">命令行参数</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="批量转换生成可互相跳转的文档站点"><div class="toc-row"><a href="#批量转换生成可互相跳转的文档站点" data-target="批量转换生成可互相跳转的文档站点">批量转换：生成可互相跳转的文档站点</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="多页文档站模式"><div class="toc-row"><a href="#多页文档站模式" data-target="多页文档站模式">多页文档站模式</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="自定义区块"><div class="toc-row"><a href="#自定义区块" data-target="自定义区块">自定义区块</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="工作原理"><div class="toc-row"><a href="#工作原理" data-target="工作原理">工作原理</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="项目结构"><div class="toc-row"><a href="#项目结构" data-target="项目结构">项目结构</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="许可证"><div class="toc-row"><a href="#许可证" data-target="许可证">许可证</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
-                <span>Lumora</span>
-                <span>由 Lumora 生成</span>
+                <span>ZufyDocs</span>
+                <span>由 ZufyDocs 生成</span>
             </footer>
         </div>
     </div>
     <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
-<pre class="site-raw-source" id="siteRawSource"># Lumora
+<pre class="site-raw-source" id="siteRawSource"># ZufyDocs
 
 &gt; 一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。
 
@@ -799,11 +799,11 @@ guide.2.html     # 第 2 章
 
 把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
 
-**在线文档（推荐阅读）：** &lt;https://zhc9968.github.io/lumora/&gt;
+**在线文档（推荐阅读）：** &lt;https://zhc9968.github.io/zufydocs/&gt;
 
-- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：&lt;https://zhc9968.github.io/lumora/api/&gt;）
+- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：&lt;https://zhc9968.github.io/zufydocs/api/&gt;）
 
-- 仓库：GitHub &lt;https://github.com/zhc9968/lumora&gt; · Gitee &lt;https://gitee.com/zhc9968/lumora&gt;
+- 仓库：GitHub &lt;https://github.com/zhc9968/zufydocs&gt; · Gitee &lt;https://gitee.com/zhc9968/zufydocs&gt;
 - 许可证：MIT
 
 ## 特性
@@ -830,7 +830,7 @@ pip install markdown pygments beautifulsoup4
 转换单个文件：
 
 ```bash
-python lumora.py input.md output.html
+python zufydocs.py input.md output.html
 ```
 
 输出的 `output.html` 已包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
@@ -853,7 +853,7 @@ python lumora.py input.md output.html
 正文……
 ```
 
-执行 `python lumora.py guide.md guide.html` 会生成：
+执行 `python zufydocs.py guide.md guide.html` 会生成：
 
 ```text
 guide.html       # 索引页：前言 + 章节预览卡片
@@ -886,7 +886,7 @@ docs/
 ```
 
 ```bash
-python lumora.py --all docs/ --outdir site/
+python zufydocs.py --all docs/ --outdir site/
 ```
 
 所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。
@@ -896,7 +896,7 @@ python lumora.py --all docs/ --outdir site/
 `--all` 适合批量转换若干独立单页。`--site` 的职责是读取调用者提供的页面、路由、资源和可选布局，不会要求 API 文档必须长成某个固定样子：
 
 ```bash
-python lumora.py --site site.json --outdir dist/
+python zufydocs.py --site site.json --outdir dist/
 ```
 
 清单示例：
@@ -985,11 +985,11 @@ python lumora.py --site site.json --outdir dist/
 
 文档不需要分组时，可省略 `nav`，直接提供 `"pages": [...]`；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。
 
-导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.lumora-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
+导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.zufydocs-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
 
 页面级布局参数放在 `ui.layout` 与 `ui.spacing`：侧栏宽度范围、顶栏高度、画布/正文最大宽度、页内目录宽度和折叠宽度、主区域及文档/首页四周间距都可由调用者设置。列表行高、指示器、圆角、颜色、控件尺寸与动画属于内置的 ZufyUI 风格，不混入页面布局配置。
 
-`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/lumora/runtime-&lt;hash&gt;.css|js`，避免每一页重复内嵌。
+`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/zufydocs/runtime-&lt;hash&gt;.css|js`，避免每一页重复内嵌。
 
 `layout: "docs"` 只是可选的布局预设。`components` 可逐项选择 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`；未指定的组件保持该预设的默认值。不提供 `home` 时不会擅自生成首页；若需要完全自定义首页内容，可写 `"home": { "source": "docs/home.md" }`，它会按普通 Markdown 转换，而不是套 Hero 模板。
 
@@ -1051,8 +1051,8 @@ python lumora.py --site site.json --outdir dist/
 ## 项目结构
 
 ```text
-Lumora/
-├── lumora.py     # 主程序（单文件）
+ZufyDocs/
+├── zufydocs.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
 ├── README.html       # 由本工具生成的文档（中文）
@@ -1067,7 +1067,7 @@ Lumora/
 
 本项目采用 **MIT** 许可证，详见 [LICENSE](LICENSE)。
 </pre>
-    <script>window.LUMORA_SEARCH_META_URL="../../search/meta-7bb8d63665.js";</script>
-    <script src="../../assets/lumora/runtime-4d0b2e1600.js"></script>
+    <script>window.ZUFYDOCS_SEARCH_META_URL="../../search/meta-b1e3dfb557.js";</script>
+    <script src="../../assets/zufydocs/runtime-f4ad99b479.js"></script>
 </body>
 </html>

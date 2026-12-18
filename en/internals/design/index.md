@@ -2,7 +2,7 @@
 
 ## Design goals
 
-The built-in `docs` preset keeps Lumora's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.
+The built-in `docs` preset keeps ZufyDocs's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.
 
 ## Surfaces and color
 

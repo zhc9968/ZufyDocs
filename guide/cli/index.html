@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="参数、优先级、返回状态和函数入口。">
-    <title>命令行与 Python · Lumora</title>
+    <title>命令行与 Python · ZufyDocs</title>
     <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<script>window.LUMORA_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
+<script>window.ZUFYDOCS_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
-            var ui = window.LUMORA_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
+            var ui = window.ZUFYDOCS_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
-                var theme = localStorage.getItem('lumora-theme');
+                var theme = localStorage.getItem('zufydocs-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
                 else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             } catch (e) {}
             try {
-                var sidebar = JSON.parse(localStorage.getItem('lumora-site-sidebar') || 'null');
+                var sidebar = JSON.parse(localStorage.getItem('zufydocs-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
                     if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
@@ -25,20 +25,20 @@
             } catch (e) {}
         })();
     </script>
-<script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/guide/cli/index.html"}};try{var saved=localStorage.getItem("lumora-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/lumora/runtime-fa1e1fba5a.css">
+<script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/guide/cli/index.html"}};try{var saved=localStorage.getItem("zufydocs-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../../assets/zufydocs/runtime-fa1e1fba5a.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="guide/cli/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">L</span><span class="site-brand-copy"><strong>Lumora</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../overview/index.html">完整说明</a>    <a class="site-nav-link" href="../quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="index.html" aria-current="page">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/lumora" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">Z</span><span class="site-brand-copy"><strong>ZufyDocs</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../overview/index.html">完整说明</a>    <a class="site-nav-link" href="../quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="index.html" aria-current="page">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/zufydocs" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
                 <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
                 <div class="site-breadcrumb">
-<a href="../../index.html">Lumora</a><span class="site-sep">&#8250;</span><span>开始使用</span><span class="site-sep">&#8250;</span><span class="site-current">命令行与 Python</span>
+<a href="../../index.html">ZufyDocs</a><span class="site-sep">&#8250;</span><span>开始使用</span><span class="site-sep">&#8250;</span><span class="site-current">命令行与 Python</span>
                 </div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
@@ -58,8 +58,8 @@
 ## 命令行形式
 
 ```text
-python lumora.py input.md output.html [options]
-python lumora.py --site site.json --outdir dist/ [options]
+python zufydocs.py input.md output.html [options]
+python zufydocs.py --site site.json --outdir dist/ [options]
 ```
 
 ## 转换参数
@@ -93,9 +93,9 @@ python lumora.py --site site.json --outdir dist/ [options]
 ## Python 调用
 
 ```python
-import lumora
+import zufydocs
 
-Lumora.convert_file(
+ZufyDocs.convert_file(
     "guide.md",
     "guide.html",
     toc_depth=3,
@@ -104,7 +104,7 @@ Lumora.convert_file(
     variables={"VERSION": "1.0"},
 )
 
-lumora.build_site(
+zufydocs.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,
@@ -118,13 +118,13 @@ lumora.build_site(
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-0362fc07', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-10117723', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span>python lumora.py input.md output.html [options]
-python lumora.py --site site.json --outdir dist/ [options]
+<div class="highlight"><pre><span></span>python zufydocs.py input.md output.html [options]
+python zufydocs.py --site site.json --outdir dist/ [options]
 </pre></div>
-<pre id="code-0362fc07" style="display: none;">python lumora.py input.md output.html [options]
-python lumora.py --site site.json --outdir dist/ [options]</pre>
+<pre id="code-10117723" style="display: none;">python zufydocs.py input.md output.html [options]
+python zufydocs.py --site site.json --outdir dist/ [options]</pre>
 </div>
 <h2 id="转换参数">转换参数</h2>
 <table>
@@ -197,11 +197,11 @@ python lumora.py --site site.json --outdir dist/ [options]</pre>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">python</span>
-<button class="copy-btn" onclick="copyCode('code-02e77392', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-139afdd3', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">lumora</span>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">zufydocs</span>
 
-<span class="n">Lumora</span><span class="o">.</span><span class="n">convert_file</span><span class="p">(</span>
+<span class="n">ZufyDocs</span><span class="o">.</span><span class="n">convert_file</span><span class="p">(</span>
     <span class="s2">"guide.md"</span><span class="p">,</span>
     <span class="s2">"guide.html"</span><span class="p">,</span>
     <span class="n">toc_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
@@ -210,15 +210,15 @@ python lumora.py --site site.json --outdir dist/ [options]</pre>
     <span class="n">variables</span><span class="o">=</span><span class="p">{</span><span class="s2">"VERSION"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">},</span>
 <span class="p">)</span>
 
-<span class="n">lumora</span><span class="o">.</span><span class="n">build_site</span><span class="p">(</span>
+<span class="n">zufydocs</span><span class="o">.</span><span class="n">build_site</span><span class="p">(</span>
     <span class="s2">"docs-site/site.json"</span><span class="p">,</span>
     <span class="n">out_dir</span><span class="o">=</span><span class="s2">"_site"</span><span class="p">,</span>
     <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
-<pre id="code-02e77392" style="display: none;">import lumora
+<pre id="code-139afdd3" style="display: none;">import zufydocs
 
-Lumora.convert_file(
+ZufyDocs.convert_file(
     "guide.md",
     "guide.html",
     toc_depth=3,
@@ -227,7 +227,7 @@ Lumora.convert_file(
     variables={"VERSION": "1.0"},
 )
 
-lumora.build_site(
+zufydocs.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,
@@ -236,8 +236,8 @@ lumora.build_site(
 <p>批量入口是 <code>convert_all(input_dir, out_dir, ...)</code>。这三个函数与命令行共享转换和构建逻辑。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../quick-start/index.html"><small>&#8592; 上一篇</small><strong>快速开始</strong></a><a class="next" href="../../config/overview/index.html"><small>下一篇 &#8594;</small><strong>配置结构总览</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="命令行形式"><div class="toc-row"><a href="#命令行形式" data-target="命令行形式">命令行形式</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="转换参数"><div class="toc-row"><a href="#转换参数" data-target="转换参数">转换参数</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="站点参数"><div class="toc-row"><a href="#站点参数" data-target="站点参数">站点参数</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="返回状态"><div class="toc-row"><a href="#返回状态" data-target="返回状态">返回状态</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="python-调用"><div class="toc-row"><a href="#python-调用" data-target="python-调用">Python 调用</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
-                <span>Lumora</span>
-                <span>由 Lumora 生成</span>
+                <span>ZufyDocs</span>
+                <span>由 ZufyDocs 生成</span>
             </footer>
         </div>
     </div>
@@ -247,8 +247,8 @@ lumora.build_site(
 ## 命令行形式
 
 ```text
-python lumora.py input.md output.html [options]
-python lumora.py --site site.json --outdir dist/ [options]
+python zufydocs.py input.md output.html [options]
+python zufydocs.py --site site.json --outdir dist/ [options]
 ```
 
 ## 转换参数
@@ -282,9 +282,9 @@ python lumora.py --site site.json --outdir dist/ [options]
 ## Python 调用
 
 ```python
-import lumora
+import zufydocs
 
-Lumora.convert_file(
+ZufyDocs.convert_file(
     "guide.md",
     "guide.html",
     toc_depth=3,
@@ -293,7 +293,7 @@ Lumora.convert_file(
     variables={"VERSION": "1.0"},
 )
 
-lumora.build_site(
+zufydocs.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,
@@ -303,7 +303,7 @@ lumora.build_site(
 批量入口是 `convert_all(input_dir, out_dir, ...)`。这三个函数与命令行共享转换和构建逻辑。
 
 </pre>
-    <script>window.LUMORA_SEARCH_META_URL="../../search/meta-7bb8d63665.js";</script>
-    <script src="../../assets/lumora/runtime-4d0b2e1600.js"></script>
+    <script>window.ZUFYDOCS_SEARCH_META_URL="../../search/meta-b1e3dfb557.js";</script>
+    <script src="../../assets/zufydocs/runtime-f4ad99b479.js"></script>
 </body>
 </html>
