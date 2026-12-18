@@ -420,7 +420,12 @@ class SiteBuilderTests(unittest.TestCase):
             config_path = self.make_fixture(tmp, split=False)
             with open(config_path, encoding="utf-8") as f:
                 config = json.load(f)
-            config["build"] = {"lang": "zh", "shared_runtime": True}
+            config["build"] = {
+                "lang": "zh",
+                "shared_runtime": True,
+                "default_locale": "en",
+                "auto_locale": True,
+            }
             config["home"] = {"title": "Docs", "primary_href": "guide/start/"}
             config["variants"] = [
                 {"id": "zh-v1", "label": "中文 v1", "locale": "zh", "locale_label": "简体中文",
@@ -447,15 +452,63 @@ class SiteBuilderTests(unittest.TestCase):
                 english_html = f.read()
             self.assertIn("Site settings", english_html)
             self.assertIn('lang="en"', english_html)
+            self.assertNotIn("md2html-site-locale", english_html)
             soup = BeautifulSoup(html, "html.parser")
-            self.assertEqual(len(soup.select(".site-variant-control")), 2)
-            self.assertIn("../../../en/index.html", html)
+            self.assertIsNotNone(soup.select_one("#siteLocalePicker"))
+            self.assertEqual(len(soup.select(".site-locale-option")), 2)
+            self.assertEqual(len(soup.select(".site-variant-control")), 1)
+            self.assertIn("../../../en/guide/start/index.html", html)
             self.assertIn("../../../v2/zh/index.html", html)
+            self.assertIsNone(soup.select_one(".site-breadcrumb .site-version"))
+            self.assertIsNotNone(soup.select_one(".site-sidebar-version"))
+            self.assertIsNotNone(soup.select_one("#siteTocCollapse"))
+            self.assertIsNotNone(soup.select_one(".site-search-icon svg"))
             with open(os.path.join(out, "search.json"), encoding="utf-8") as f:
                 index = json.load(f)
             routes = {item["route"] for item in index}
             self.assertIn("v1/zh/guide/start/", routes)
             self.assertIn("v2/zh/guide/start/", routes)
+
+    def test_browser_locale_detection_with_flag_menu_and_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config_path = self.make_fixture(tmp, split=False)
+            with open(config_path, encoding="utf-8") as f:
+                config = json.load(f)
+            config["build"] = {
+                "lang": "zh",
+                "default_locale": "en",
+                "auto_locale": True,
+                "shared_runtime": True,
+            }
+            config["home"] = {"title": "Docs", "primary_href": "guide/start/"}
+            config["variants"] = [
+                {
+                    "id": "zh", "locale": "zh", "locale_label": "简体中文",
+                    "prefix": "", "lang": "zh-CN", "ui_lang": "zh",
+                },
+                {
+                    "id": "en", "locale": "en", "locale_label": "English",
+                    "prefix": "en/", "lang": "en", "ui_lang": "en",
+                    "title": "Demo Docs", "home": {"title": "Docs English"},
+                },
+            ]
+            with open(config_path, "w", encoding="utf-8") as f:
+                json.dump(config, f, ensure_ascii=False)
+            out = os.path.join(tmp, "dist")
+            result = self.run_cli("--site", config_path, "--outdir", out, "--check")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                default_html = f.read()
+            with open(os.path.join(out, "en", "index.html"), encoding="utf-8") as f:
+                english_html = f.read()
+            self.assertIn('"fallback":"en"', default_html)
+            self.assertIn('"en":"en/index.html"', default_html)
+            self.assertIn("md2html-site-locale", default_html)
+            self.assertNotIn("md2html-site-locale", english_html)
+            soup = BeautifulSoup(default_html, "html.parser")
+            self.assertEqual(len(soup.select(".site-locale-option")), 2)
+            self.assertIn("data-locale=\"en\"", default_html)
+            self.assertIn("data-href=\"en/index.html\"", default_html)
 
     def test_legacy_single_file_mode_still_builds(self):
         with tempfile.TemporaryDirectory() as tmp:

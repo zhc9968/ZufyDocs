@@ -987,7 +987,14 @@ html {
     --fluent-normal: 200ms;
     --site-acrylic: rgba(255, 255, 255, .78);
     --site-acrylic-strong: rgba(255, 255, 255, .92);
-    --site-hover-overlay: linear-gradient(135deg, rgba(52, 152, 219, .10), rgba(93, 173, 226, .04));
+    --fluent-state-hover: #eef5fa;
+    --fluent-state-pressed: #e3eff7;
+    --fluent-state-selected: #dceefa;
+    --fluent-selected-fg: #1f6fa8;
+    --fluent-indicator: #3498db;
+    --fluent-stroke-strong: #c7d8e4;
+    --fluent-accent-hover: #257daf;
+    --fluent-accent-pressed: #1f6e9d;
     scroll-padding-top: 92px;
 }
 html[data-theme="dark"] {
@@ -998,7 +1005,14 @@ html[data-theme="dark"] {
     --site-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
     --site-acrylic: rgba(34, 48, 60, .78);
     --site-acrylic-strong: rgba(34, 48, 60, .94);
-    --site-hover-overlay: linear-gradient(135deg, rgba(93, 173, 226, .18), rgba(52, 152, 219, .06));
+    --fluent-state-hover: #2b4051;
+    --fluent-state-pressed: #30495c;
+    --fluent-state-selected: #264f6a;
+    --fluent-selected-fg: #b9e0fb;
+    --fluent-indicator: #5dade2;
+    --fluent-stroke-strong: #536a7c;
+    --fluent-accent-hover: #3a91c8;
+    --fluent-accent-pressed: #2c7faf;
 }
 body.site-body {
     min-height: 100vh;
@@ -1046,7 +1060,7 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     flex: 0 0 auto;
     border-radius: 11px;
     color: #fff;
-    background: linear-gradient(145deg, var(--primary-color), var(--secondary-color));
+    background-color: var(--secondary-color);
     box-shadow: 0 5px 14px rgba(52, 152, 219, 0.28);
     font-weight: 800;
     font-size: 1.25rem;
@@ -1073,7 +1087,7 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     text-decoration: none;
     font-weight: 600;
     border: 1px solid transparent;
-    background-image: linear-gradient(110deg, transparent 0%, var(--site-soft-blue) 100%);
+    background-image: none;
     background-size: 180% 100%;
     background-position: 0 0;
     transition: color var(--fluent-fast) var(--fluent-ease), background-position var(--fluent-normal) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease);
@@ -1100,7 +1114,7 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     line-height: 1.45;
     text-decoration: none;
     word-break: break-word;
-    background-image: linear-gradient(110deg, transparent 0%, var(--toc-active-bg) 100%);
+    background-image: none;
     background-size: 180% 100%;
     background-position: 0 0;
     transition: color var(--fluent-fast) var(--fluent-ease), background-position var(--fluent-normal) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease);
@@ -1122,6 +1136,26 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
 .site-nav-children { margin: 0 0 8px 12px; padding-left: 10px; border-left: 1px solid var(--border-color); }
 .site-nav-children .site-nav-link { padding: 6px 10px; font-size: .81rem; }
 .site-sidebar-footer { flex: 0 0 auto; padding: 12px 14px 16px; border-top: 1px solid var(--border-color); }
+.site-sidebar-version {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 4px 6px;
+    padding: 0 6px 8px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-size: .7rem;
+}
+.site-sidebar-version strong {
+    padding: 2px 7px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--fluent-selected-fg);
+    background: var(--fluent-state-selected);
+    font-size: .68rem;
+    font-weight: 650;
+}
 .site-repo-link {
     display: flex;
     align-items: center;
@@ -1200,7 +1234,7 @@ html[data-theme="dark"] .site-topbar {
     color: var(--muted-color);
     cursor: pointer;
     font-size: 1.05rem;
-    background-image: linear-gradient(135deg, transparent, var(--site-soft-blue));
+    background-image: none;
     background-size: 220% 100%;
     background-position: 0 0;
     transition: color var(--fluent-fast) var(--fluent-ease), background-position var(--fluent-normal) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease), box-shadow var(--fluent-fast) var(--fluent-ease);
@@ -1229,6 +1263,70 @@ html[data-theme="dark"] .site-topbar {
     font-size: .72rem;
 }
 .site-variant-selectors { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.site-locale-picker { position: relative; }
+.site-locale-button {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-color);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: .8rem;
+    white-space: nowrap;
+    transition: color var(--fluent-fast) var(--fluent-ease), background-color var(--fluent-fast) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-locale-button:hover,
+.site-locale-button[aria-expanded="true"] { background: var(--fluent-state-hover); border-color: var(--fluent-stroke-strong); }
+.site-locale-button svg,
+.site-locale-option svg {
+    width: 20px;
+    height: 14px;
+    flex: 0 0 auto;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(40, 74, 98, .18);
+}
+.site-locale-button i { margin-left: 1px; color: var(--muted-color); font-style: normal; font-size: .68rem; }
+.site-locale-menu {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    z-index: 380;
+    min-width: 190px;
+    padding: 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--site-acrylic-strong);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .20);
+    backdrop-filter: blur(20px) saturate(135%);
+    animation: fluent-flyout-in var(--fluent-fast) var(--fluent-ease) both;
+    transform-origin: top right;
+}
+.site-locale-menu[hidden] { display: none; }
+.site-locale-option {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 20px 1fr 18px;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 7px;
+    color: var(--text-color);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    font-size: .84rem;
+    transition: color var(--fluent-fast) var(--fluent-ease), background-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-locale-option:hover { background: var(--fluent-state-hover); }
+.site-locale-option[aria-selected="true"] { color: var(--fluent-selected-fg); background: var(--fluent-state-selected); font-weight: 650; }
+.site-locale-option b { color: var(--fluent-indicator); text-align: center; }
 .site-variant-control { display: inline-flex; align-items: center; gap: 5px; color: var(--muted-color); font-size: .72rem; }
 .site-variant-control select {
     height: 34px;
@@ -1243,16 +1341,18 @@ html[data-theme="dark"] .site-topbar {
 }
 .site-search { position: relative; width: min(440px, 42vw); margin-left: auto; }
 .site-search-input-wrap { position: relative; }
-.site-search-input-wrap::before {
-    content: "⌕";
+.site-search-icon {
     position: absolute;
     left: 12px;
-    top: 50%;
-    transform: translateY(-53%);
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--muted-color);
-    font-size: 1.15rem;
     pointer-events: none;
 }
+.site-search-icon svg { width: 16px; height: 16px; display: block; }
 .site-search input {
     width: 100%;
     height: 38px;
@@ -1376,10 +1476,10 @@ html[data-theme="dark"] .site-topbar {
 }
 .site-doc-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: clamp(34px, 5vw, 70px);
+    grid-template-columns: minmax(0, 1fr) 188px;
+    gap: clamp(26px, 3.6vw, 48px);
     align-items: start;
-    padding: 50px clamp(30px, 5vw, 76px) 68px;
+    padding: 50px clamp(26px, 4.5vw, 64px) 68px;
 }
 .site-doc-layout.no-toc { grid-template-columns: minmax(0, 1fr); }
 .site-doc-layout.no-toc .site-doc-main { max-width: 980px; }
@@ -1421,7 +1521,7 @@ html[data-theme="dark"] .site-topbar {
     font: inherit;
     font-size: .8rem;
     font-weight: 600;
-    background-image: linear-gradient(135deg, transparent 0%, var(--site-soft-blue) 100%);
+    background-image: none;
     background-size: 200% 100%;
     background-position: 0 0;
     transition: color var(--fluent-fast) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease), background-position var(--fluent-normal) var(--fluent-ease), box-shadow var(--fluent-fast) var(--fluent-ease);
@@ -1444,17 +1544,49 @@ html[data-theme="dark"] .site-topbar {
     padding: 4px 2px 14px;
     font-size: .82rem;
     scrollbar-width: thin;
+    transition: width var(--fluent-normal) var(--fluent-ease), padding var(--fluent-normal) var(--fluent-ease);
+}
+.site-toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
 }
 .site-toc-title {
-    margin: 0 0 10px;
-    padding: 0 0 8px;
-    border-bottom: 1px solid var(--border-color);
+    margin: 0;
+    padding: 0;
     color: var(--muted-color);
     font-size: .72rem;
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
+.site-toc-collapse {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: var(--muted-color);
+    background: transparent;
+    cursor: pointer;
+    transition: color var(--fluent-fast) var(--fluent-ease), background-color var(--fluent-fast) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-toc-collapse:hover { color: var(--fluent-selected-fg); background: var(--fluent-state-hover); border-color: var(--fluent-stroke-strong); }
+.site-toc-collapse span { transition: transform var(--fluent-fast) var(--fluent-ease); }
+body.site-toc-collapsed .site-doc-layout:not(.no-toc) { grid-template-columns: minmax(0, 1fr) 38px; }
+body.site-toc-collapsed .site-toc { width: 38px; padding-inline: 4px; overflow: hidden; }
+body.site-toc-collapsed .site-toc-title,
+body.site-toc-collapsed .site-toc-body { display: none; }
+body.site-toc-collapsed .site-toc-head { justify-content: center; border-bottom-color: transparent; }
+body.site-toc-collapsed .site-toc-collapse { background: var(--fluent-state-selected); color: var(--fluent-selected-fg); }
+body.site-toc-collapsed .site-toc-collapse span { transform: rotate(180deg); }
 .site-toc .toc-list a { padding: 5px 8px; border-radius: 6px; border-left: 2px solid transparent; }
 .site-toc .toc-list a.active { border-left-color: var(--primary-color); }
 .site-toc .toc-sublist { margin-left: 4px; padding-left: 8px; }
@@ -1472,7 +1604,7 @@ html[data-theme="dark"] .site-topbar {
     color: inherit;
     text-decoration: none;
     background: var(--panel-bg);
-    background-image: linear-gradient(135deg, var(--panel-bg) 42%, var(--site-soft-blue) 100%);
+    background-image: none;
     background-size: 220% 100%;
     background-position: 0 0;
     transition: border-color var(--fluent-fast) var(--fluent-ease), background-position var(--fluent-normal) var(--fluent-ease), box-shadow var(--fluent-fast) var(--fluent-ease), color var(--fluent-fast) var(--fluent-ease);
@@ -1584,7 +1716,7 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     padding: 11px 20px;
     border-radius: 9px;
     color: #fff;
-    background-image: linear-gradient(110deg, var(--secondary-color) 0%, #287caf 48%, var(--primary-color) 100%);
+    background-image: none;
     background-size: 190% 100%;
     background-position: 0 0;
     box-shadow: 0 5px 14px rgba(41, 128, 185, .22);
@@ -1644,7 +1776,7 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     border-radius: 11px;
     color: inherit;
     background: var(--panel-bg);
-    background-image: linear-gradient(135deg, var(--panel-bg) 42%, var(--site-soft-blue) 100%);
+    background-image: none;
     background-size: 220% 100%;
     background-position: 0 0;
     text-decoration: none;
@@ -1671,7 +1803,7 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     text-decoration: none;
     font-size: .84rem;
     font-weight: 600;
-    background-image: linear-gradient(135deg, transparent 0%, var(--site-soft-blue) 100%);
+    background-image: none;
     background-size: 220% 100%;
     background-position: 0 0;
     transition: color var(--fluent-fast) var(--fluent-ease), border-color var(--fluent-fast) var(--fluent-ease), background-position var(--fluent-normal) var(--fluent-ease), box-shadow var(--fluent-fast) var(--fluent-ease);
@@ -1717,6 +1849,55 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     outline-offset: 2px;
 }
 
+/* Fluent solid-state tokens: controls, selections, and cards stay flat. */
+.site-brand-mark,
+.site-nav-home,
+.site-nav-link,
+.site-icon-button,
+.site-action,
+.site-page-nav a,
+.site-primary-button,
+.site-path-card,
+.site-home-link {
+    background-image: none !important;
+    background-size: auto !important;
+    background-position: 0 0 !important;
+}
+.site-brand-mark { background-color: var(--secondary-color); box-shadow: 0 3px 10px rgba(41, 128, 185, .20); }
+.site-nav-home:hover,
+.site-nav-link:hover,
+.site-toc .toc-list a:hover,
+.site-search-result:hover,
+.site-search-result.active { color: var(--fluent-selected-fg); background-color: var(--fluent-state-hover); }
+.site-nav-home[aria-current="page"],
+.site-nav-link[aria-current="page"],
+.site-toc .toc-list a.active {
+    color: var(--fluent-selected-fg);
+    background-color: var(--fluent-state-selected);
+    border-left-color: var(--fluent-indicator) !important;
+    box-shadow: inset 3px 0 0 var(--fluent-indicator);
+}
+.site-nav-home[aria-current="page"] { border-color: transparent; }
+.site-icon-button:hover { color: var(--fluent-selected-fg); background-color: var(--fluent-state-hover); border-color: var(--fluent-stroke-strong); box-shadow: none; }
+.site-icon-button:active { background-color: var(--fluent-state-pressed); }
+.site-action { background-color: var(--panel-bg); }
+.site-action:hover { background-color: var(--fluent-state-hover); border-color: var(--fluent-indicator); box-shadow: none; }
+.site-action:active { background-color: var(--fluent-state-pressed); }
+.site-primary-button { background-color: var(--secondary-color); box-shadow: 0 3px 10px rgba(41, 128, 185, .22); filter: none; }
+.site-primary-button:hover { background-color: var(--fluent-accent-hover); box-shadow: 0 4px 13px rgba(41, 128, 185, .26); filter: none; }
+.site-primary-button:active { background-color: var(--fluent-accent-pressed); box-shadow: none; }
+.site-path-card { background-color: var(--panel-bg); }
+.site-path-card:hover,
+.site-page-nav a:hover,
+.site-home-link:hover { background-color: var(--fluent-state-hover); border-color: var(--fluent-indicator); box-shadow: none; }
+.site-page-nav a.prev:hover { box-shadow: inset 3px 0 0 var(--fluent-indicator); }
+.site-page-nav a.next:hover { box-shadow: inset -3px 0 0 var(--fluent-indicator); }
+.site-home-link:active,
+.site-path-card:active,
+.site-page-nav a:active { background-color: var(--fluent-state-pressed); }
+.site-settings-panel,
+.site-search-results { background: var(--site-acrylic-strong); backdrop-filter: blur(20px) saturate(135%); }
+
 @media (max-width: 1000px) {
     .site-sidebar {
         width: min(330px, 88vw);
@@ -1742,6 +1923,7 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     body.site-mobile-nav .site-mobile-overlay { opacity: 1; visibility: visible; }
     .site-search { width: min(390px, 46vw); }
     .site-doc-layout { grid-template-columns: minmax(0, 1fr); padding: 38px clamp(24px, 5vw, 52px) 54px; }
+    body.site-toc-collapsed .site-doc-layout:not(.no-toc) { grid-template-columns: minmax(0, 1fr); }
     .site-doc-main { max-width: 900px; }
     .site-toc { display: none; }
     .site-home-hero { grid-template-columns: 1fr; }
@@ -1754,6 +1936,8 @@ html[data-site-motion="off"] .site-body * { animation: none !important; transiti
     .site-version { display: none; }
     .site-variant-selectors { gap: 3px; }
     .site-variant-control > span { display: none; }
+    .site-locale-button span { display: none; }
+    .site-locale-menu { position: fixed; top: 58px; right: 10px; }
     .site-variant-control select { max-width: 88px; padding-left: 5px; }
     .site-search { width: auto; flex: 1 1 auto; margin-left: 0; }
     .site-search kbd { display: none; }
@@ -1874,6 +2058,35 @@ SITE_JS = r'''
     });
     applySiteSettings();
 
+    // -------- 语言选择：国旗菜单与本地偏好 --------
+    var localePicker = document.getElementById('siteLocalePicker');
+    var localeButton = document.getElementById('siteLocaleButton');
+    var localeMenu = document.getElementById('siteLocaleMenu');
+    function setLocaleMenu(open) {
+        if (!localeButton || !localeMenu) return;
+        localeMenu.hidden = !open;
+        localeButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            var option = localeMenu.querySelector('.site-locale-option');
+            if (option) option.focus();
+        }
+    }
+    if (localeButton && localeMenu) {
+        localeButton.addEventListener('click', function (event) {
+            event.stopPropagation();
+            setLocaleMenu(localeMenu.hidden);
+        });
+        localeMenu.querySelectorAll('.site-locale-option').forEach(function (option) {
+            option.addEventListener('click', function () {
+                try { localStorage.setItem('md2html-site-locale', option.getAttribute('data-locale')); } catch (e) {}
+                window.location.href = option.getAttribute('data-href');
+            });
+        });
+        document.addEventListener('click', function (event) {
+            if (!localePicker.contains(event.target)) setLocaleMenu(false);
+        });
+    }
+
     // -------- 侧栏：桌面折叠、移动抽屉、拖拽调宽 --------
     var desktopQuery = window.matchMedia('(min-width: 1001px)');
     var navToggle = document.getElementById('siteNavToggle');
@@ -1958,6 +2171,19 @@ SITE_JS = r'''
     else if (desktopQuery.addListener) desktopQuery.addListener(handleViewportChange);
 
     // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
+    var tocCollapse = document.getElementById('siteTocCollapse');
+    var tocCollapsed = false;
+    try { tocCollapsed = localStorage.getItem('md2html-site-toc-collapsed') === '1'; } catch (e) {}
+    function applyTocCollapsed(value) {
+        tocCollapsed = value === true;
+        body.classList.toggle('site-toc-collapsed', tocCollapsed);
+        if (tocCollapse) tocCollapse.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+        try { localStorage.setItem('md2html-site-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (e) {}
+    }
+    applyTocCollapsed(tocCollapsed);
+    if (tocCollapse) tocCollapse.addEventListener('click', function () {
+        applyTocCollapsed(!tocCollapsed);
+    });
     var tocState = {};
     try { tocState = JSON.parse(localStorage.getItem('md2html-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
     document.querySelectorAll('.site-toc .toc-caret[data-toc]').forEach(function (button) {
@@ -2206,6 +2432,10 @@ SITE_JS = r'''
         });
     }
     document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && localeMenu && !localeMenu.hidden) {
+            setLocaleMenu(false);
+            if (localeButton) localeButton.focus();
+        }
         if (event.key === 'Escape' && settingsPanel && !settingsPanel.hidden) {
             setSettingsPanel(false);
             if (settingsToggle) settingsToggle.focus();
@@ -2485,6 +2715,7 @@ __ICON__
             } catch (e) {}
         })();
     </script>
+__LOCALE_BOOT__
 __STYLE_ASSETS__
 </head>
 <body class="site-body __BODY_CLASSES__" data-root="__ROOT__" data-route="__ROUTE__">
@@ -2501,6 +2732,7 @@ __BREADCRUMB__
 __VARIANT_SELECTORS__
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
+                        __SEARCH_ICON__
                         <input id="siteSearchInput" type="search" placeholder="__SEARCH_PLACEHOLDER__" autocomplete="off" spellcheck="false" aria-label="__SEARCH_PLACEHOLDER__">
                         <kbd>__SHORTCUT__</kbd>
                     </div>
@@ -3099,13 +3331,22 @@ def build_site_sidebar(site, groups, current_route, page_routes, home_enabled=Tr
         parts.append('    </section>')
     parts.append('  </nav></div>')
     repo_url = site.get('repo_url')
+    version = str(site.get('version') or '').strip()
+    footer_parts = []
+    if version:
+        footer_parts.append(
+            '<div class="site-sidebar-version"><span>%s</span><strong>%s</strong></div>'
+            % (escape_html(t('site_variant_version')), escape_html(version))
+        )
     if repo_url:
         repo_label = site.get('repo_label') or t('site_repo')
-        parts.append(
-            '  <div class="site-sidebar-footer"><a class="site-repo-link" href="%s" target="_blank" rel="noreferrer">'
-            '<span>%s</span><span>&#8599;</span></a></div>'
+        footer_parts.append(
+            '<a class="site-repo-link" href="%s" target="_blank" rel="noreferrer">'
+            '<span>%s</span><span>&#8599;</span></a>'
             % (escape_attr(repo_url), escape_html(repo_label))
         )
+    if footer_parts:
+        parts.append('  <div class="site-sidebar-footer">%s</div>' % ''.join(footer_parts))
     parts.append(
         '  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" '
         'aria-label="%s" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div>'
@@ -3134,15 +3375,12 @@ def build_site_breadcrumb(site, page=None, home_enabled=True, home_route=''):
             )
         else:
             root_brand = '<span>%s</span>' % escape_html(title)
-    version = str(site.get('version') or '').strip()
-    badge = '<span class="site-version">%s</span>' % escape_html(version) if version else ''
     return (
-        '%s<span class="site-sep">&#8250;</span>%s%s%s'
+        '%s<span class="site-sep">&#8250;</span>%s%s'
         % (
             root_brand,
             group,
             current,
-            badge,
         )
     )
 
@@ -3211,21 +3449,40 @@ def site_settings_defaults_markup(site):
     )
 
 
+def locale_flag_svg(locale):
+    code = str(locale or '').lower().replace('_', '-').split('-')[0]
+    flags = {
+        'zh': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg>',
+        'en': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg>',
+        'ru': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 5.3h24v5.4H0z" fill="#1c57a5"/><path d="M0 10.7h24V14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" fill="#d52b1e"/></svg>',
+        'de': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#f5cf25"/><path d="M2 0h20a2 2 0 0 1 2 2v3.3H0V2a2 2 0 0 1 2-2z" fill="#111"/><path d="M0 5.3h24v5.4H0z" fill="#d52b2a"/></svg>',
+        'fr': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M2 0h6v16H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#2b56a5"/><path d="M16 0h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6z" fill="#e33b47"/></svg>',
+        'es': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#d83b3e"/><rect y="4" width="24" height="8" fill="#f3c637"/></svg>',
+        'ja': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><circle cx="12" cy="8" r="4" fill="#d9383a"/></svg>',
+        'ko': '<svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M7.8 9.1a4.4 4.4 0 0 1 8.4 0 4.4 4.4 0 0 1-8.4 0z" fill="#d93b47"/><path d="M16.2 9.1a4.4 4.4 0 0 1-8.4 0 4.4 4.4 0 0 1 8.4 0z" fill="#31569b"/></svg>',
+    }
+    return flags.get(code, '<svg viewBox="0 0 24 16"><rect x=".5" y=".5" width="23" height="15" rx="2" fill="currentColor" opacity=".12"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 8h18M12 3.5c2.5 2.7 2.5 6.3 0 9M12 3.5c-2.5 2.7-2.5 6.3 0 9" fill="none" stroke="currentColor" stroke-width="1"/></svg>')
+
+
 def build_variant_selectors(site, current_route):
     variants = site.get('_variants') or []
     current = site.get('_variant_meta') or {}
     if len(variants) < 2 or not site_component_enabled(site, 'variant_switcher'):
         return ''
     parts = []
+    current_prefix = current.get('route_prefix') or ''
+    local_route = current_route[len(current_prefix):] \
+        if current_prefix and current_route.startswith(current_prefix) else current_route
+    locale_page_targets = (site.get('_locale_targets') or {}).get(local_route) or {}
 
-    def selector(field, label_field, title, other_field):
+    def options_for(field, label_field, other_field):
         values = []
         for variant in variants:
             value = variant.get(field) or ''
             if value and value not in values:
                 values.append(value)
         if len(values) < 2 or not current.get(field):
-            return ''
+            return []
         options = []
         for value in values:
             target = None
@@ -3237,28 +3494,108 @@ def build_variant_selectors(site, current_route):
                 target = next((variant for variant in variants if variant.get(field) == value), None)
             if target is None:
                 continue
-            target_route = target['home_route'] if target.get('home_enabled') else target['first_route']
+            if field == 'locale' and value in locale_page_targets:
+                target_route = locale_page_targets[value]
+            else:
+                target_route = target['home_route'] if target.get('home_enabled') else target['first_route']
             href = site_relative_url(current_route, target_route, 'index.html')
-            selected = ' selected' if value == current.get(field) else ''
             options.append(
-                '<option value="%s"%s>%s</option>'
-                % (escape_attr(href), selected, escape_html(target.get(label_field) or value))
+                (value, target.get(label_field) or value, href, value == current.get(field))
             )
-        if len(options) < 2:
-            return ''
-        return (
-            '<label class="site-variant-control"><span>%s</span>'
-            '<select aria-label="%s" onchange="if(this.value)window.location.href=this.value">%s</select></label>'
-            % (escape_html(title), escape_attr(title), ''.join(options))
+        return options
+
+    locale_options = options_for('locale', 'locale_label', 'version')
+    locale_html = ''
+    if locale_options:
+        current_option = next((item for item in locale_options if item[3]), locale_options[0])
+        items = []
+        for value, label, href, selected in locale_options:
+            items.append(
+                '<button class="site-locale-option" type="button" role="option" aria-selected="%s" '
+                'data-locale="%s" data-href="%s">%s<span>%s</span><b aria-hidden="true">%s</b></button>'
+                % (
+                    'true' if selected else 'false',
+                    escape_attr(value),
+                    escape_attr(href),
+                    locale_flag_svg(value),
+                    escape_html(label),
+                    '&#10003;' if selected else '',
+                )
+            )
+        locale_html = (
+            '<div class="site-locale-picker" id="siteLocalePicker">'
+            '<button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" '
+            'aria-expanded="false" aria-controls="siteLocaleMenu">%s<span>%s</span><i aria-hidden="true">&#9662;</i></button>'
+            '<div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="%s" hidden>%s</div></div>'
+            % (
+                locale_flag_svg(current_option[0]),
+                escape_html(current_option[1]),
+                escape_attr(t('site_variant_locale')),
+                ''.join(items),
+            )
         )
 
-    locale_html = selector('locale', 'locale_label', t('site_variant_locale'), 'version')
-    version_html = selector('version', 'version_label', t('site_variant_version'), 'locale')
+    version_options = options_for('version', 'version_label', 'locale')
+    version_html = ''
+    if version_options:
+        option_tags = ''.join(
+            '<option value="%s"%s>%s</option>'
+            % (escape_attr(href), ' selected' if selected else '', escape_html(label))
+            for _, label, href, selected in version_options
+        )
+        version_html = (
+            '<label class="site-variant-control"><span>%s</span>'
+            '<select aria-label="%s" onchange="if(this.value)window.location.href=this.value">%s</select></label>'
+            % (escape_html(t('site_variant_version')), escape_attr(t('site_variant_version')), option_tags)
+        )
     if locale_html:
         parts.append(locale_html)
     if version_html:
         parts.append(version_html)
     return '<div class="site-variant-selectors">%s</div>' % ''.join(parts)
+
+
+def site_search_icon_markup():
+    return (
+        '<span class="site-search-icon" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle>'
+        '<path d="m20 20-3.8-3.8"></path></svg></span>'
+    )
+
+
+def build_locale_boot_markup(site, current_route):
+    meta = site.get('_variant_meta') or {}
+    if not meta.get('implicit_locale') or not site.get('_auto_locale'):
+        return ''
+    prefix = meta.get('route_prefix') or ''
+    local_route = current_route[len(prefix):] if prefix and current_route.startswith(prefix) else current_route
+    targets = (site.get('_locale_targets') or {}).get(local_route) or {}
+    current_locale = meta.get('locale') or ''
+    if len(targets) < 2 or not current_locale:
+        return ''
+    hrefs = {
+        locale: site_relative_url(current_route, route, 'index.html')
+        for locale, route in targets.items()
+    }
+    fallback = site.get('_default_locale') or 'en'
+    data = {
+        'current': current_locale,
+        'fallback': fallback,
+        'targets': hrefs,
+    }
+    return (
+        '<script>(function(){var d=%s;try{'
+        'var saved=localStorage.getItem("md2html-site-locale");'
+        'var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);'
+        'var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();'
+        'var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();'
+        'if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}'
+        'if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;'
+        'if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}'
+        '}catch(e){}})();</script>'
+        % json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+    )
 
 
 def build_site_topbar(site, breadcrumb, current_route='', variant_selectors=''):
@@ -3274,6 +3611,7 @@ def build_site_topbar(site, breadcrumb, current_route='', variant_selectors=''):
     if site_component_enabled(site, 'search'):
         parts.append(
             '  <div class="site-search" id="siteSearch"><div class="site-search-input-wrap">'
+            + site_search_icon_markup() +
             '<input id="siteSearchInput" type="search" placeholder="%s" autocomplete="off" spellcheck="false" aria-label="%s">'
             '<kbd>%s</kbd></div><div class="site-search-results" id="siteSearchResults" role="listbox"></div></div>'
             % (
@@ -3315,7 +3653,7 @@ def localized_site_js():
 def render_site_template(*, title, description, icon_html, html_lang, theme, root, route,
                          sidebar, breadcrumb, content, footer, raw_source='', body_classes='',
                          styles_html, scripts_html, settings_markup='', runtime_settings=None,
-                         settings_defaults_markup='', variant_selectors=''):
+                         settings_defaults_markup='', variant_selectors='', locale_boot=''):
     runtime_settings = runtime_settings or dict(SITE_SETTINGS_DEFAULTS)
     html = SITE_TEMPLATE
     replacements = {
@@ -3334,6 +3672,8 @@ def render_site_template(*, title, description, icon_html, html_lang, theme, roo
         '__TOGGLE_NAV_LABEL__': escape_attr(t('site_collapse_nav')),
         '__BREADCRUMB__': breadcrumb,
         '__VARIANT_SELECTORS__': variant_selectors,
+        '__LOCALE_BOOT__': locale_boot,
+        '__SEARCH_ICON__': site_search_icon_markup(),
         '__SEARCH_PLACEHOLDER__': escape_attr(t('site_search')),
         '__SHORTCUT__': escape_html(t('site_search_shortcut')),
         '__THEME_TITLE__': escape_attr(t('theme_title')),
@@ -3434,8 +3774,18 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
     page_body = page_core + prevnext
     toc = ''
     if site_component_enabled(site, 'toc') and toc_html:
-        toc = '<aside class="site-toc" id="siteToc"><div class="site-toc-title">%s</div>%s</aside>' % (
-            escape_html(t('site_toc')), toc_html
+        toc = (
+            '<aside class="site-toc" id="siteToc">'
+            '<div class="site-toc-head"><div class="site-toc-title">%s</div>'
+            '<button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" '
+            'title="%s" aria-label="%s"><span>&#8250;</span></button></div>'
+            '<div class="site-toc-body">%s</div></aside>'
+            % (
+                escape_html(t('site_toc')),
+                escape_attr(t('collapse_toc')),
+                escape_attr(t('collapse_toc')),
+                toc_html,
+            )
         )
     docs_sheet = (
         '<article class="site-sheet"><div class="site-doc-layout%s"><div class="site-doc-main">%s</div>%s</div></article>'
@@ -3447,6 +3797,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
                if site_component_enabled(site, 'sidebar') else '')
     breadcrumb = build_site_breadcrumb(site, page, home_enabled, home_route)
     variant_selectors = build_variant_selectors(site, page['route'])
+    locale_boot = build_locale_boot_markup(site, page['route'])
     topbar = (build_site_topbar(site, breadcrumb, page['route'], variant_selectors)
               if site_component_enabled(site, 'topbar') else '')
     footer = str(site.get('footer') or site.get('title') or 'Docs')
@@ -3507,6 +3858,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
             'TOPBAR': topbar,
             'SETTINGS': settings_markup,
             'SETTINGS_DEFAULTS': site_settings_defaults_markup(site),
+            'LOCALE_BOOT': locale_boot,
             'BREADCRUMB': breadcrumb,
             'CONTENT': page_core,
             'PAGE_BODY': page_core,
@@ -3537,6 +3889,7 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
             runtime_settings=runtime_settings,
             settings_defaults_markup=site_settings_defaults_markup(site),
             variant_selectors=variant_selectors if site_component_enabled(site, 'topbar') else '',
+            locale_boot=locale_boot,
         )
     write_file(output_file, final_html)
 
@@ -3748,6 +4101,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
                if site_component_enabled(site, 'sidebar') else '')
     breadcrumb = build_site_breadcrumb(site, None, True, home_route)
     variant_selectors = build_variant_selectors(site, home_route)
+    locale_boot = build_locale_boot_markup(site, home_route)
     topbar = (build_site_topbar(site, breadcrumb, home_route, variant_selectors)
               if site_component_enabled(site, 'topbar') else '')
     footer = str(site.get('footer') or title)
@@ -3809,6 +4163,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
             'TOPBAR': topbar,
             'SETTINGS': settings_markup,
             'SETTINGS_DEFAULTS': site_settings_defaults_markup(site),
+            'LOCALE_BOOT': locale_boot,
             'BREADCRUMB': breadcrumb,
             'CONTENT': sections,
             'HOME_CONTENT': sections,
@@ -3836,6 +4191,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
             runtime_settings=runtime_settings,
             settings_defaults_markup=site_settings_defaults_markup(site),
             variant_selectors=variant_selectors if site_component_enabled(site, 'topbar') else '',
+            locale_boot=locale_boot,
         )
     write_file(output_file, html)
     homepage_item = {
@@ -3993,6 +4349,8 @@ def resolved_build_settings(config, *, toc_depth=None, theme=None, lang=None, st
         'strict': bool(strict if strict is not None else (build.get('strict', False) or check)),
         'clean': bool(clean if clean is not None else build.get('clean', True)),
         'shared_runtime': bool(shared_runtime if shared_runtime is not None else build.get('shared_runtime', True)),
+        'default_locale': str(build.get('default_locale') or 'en').lower(),
+        'auto_locale': bool(build.get('auto_locale', True)),
     }
     if result['theme'] not in ('light', 'dark', 'auto'):
         raise ValueError("site theme must be light, dark or auto")
@@ -4110,6 +4468,26 @@ def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None,
     for variant in prepared:
         for source_key, route in variant['source_map'].items():
             global_source_map.setdefault(source_key, route)
+    default_variant = next(
+        (item for item in prepared if item['meta']['route_prefix'] == ''), None
+    )
+    locale_targets = {}
+    if len(prepared) > 1:
+        for variant in prepared:
+            prefix = variant['meta']['route_prefix']
+            locale = variant['meta'].get('locale') or ''
+            if not locale:
+                continue
+            local_routes = {}
+            if variant['meta']['home_enabled']:
+                local_routes[''] = variant['meta']['home_route']
+            for route in [page['route'] for page in variant['pages']]:
+                local = route[len(prefix):] if prefix and route.startswith(prefix) else route
+                local_routes[local] = route
+            for local, full_route in local_routes.items():
+                locale_targets.setdefault(local, {})[locale] = full_route
+    for variant in prepared:
+        variant['meta']['implicit_locale'] = variant is default_variant and len(prepared) > 1
 
     shared_site = raw_config
     asset_mappings = prepare_site_assets(raw_config, config_dir, out_dir)
@@ -4146,6 +4524,9 @@ def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None,
         site['_variants'] = all_variant_meta
         site['_variant_meta'] = meta
         site['_global_source_map'] = global_source_map
+        site['_locale_targets'] = locale_targets
+        site['_default_locale'] = build['default_locale']
+        site['_auto_locale'] = build['auto_locale']
         site['_html_lang'] = site.get('_html_lang') or t('html_lang')
         pages = variant['pages']
         groups = variant['groups']
@@ -4190,6 +4571,9 @@ def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None,
             site['_variants'] = all_variant_meta
             site['_variant_meta'] = meta
             site['_global_source_map'] = global_source_map
+            site['_locale_targets'] = locale_targets
+            site['_default_locale'] = build['default_locale']
+            site['_auto_locale'] = build['auto_locale']
             site['_html_lang'] = site.get('_html_lang') or t('html_lang')
             if meta['home_enabled']:
                 render_site_home(

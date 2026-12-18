@@ -25,7 +25,7 @@
 
 `prefix` 同时是 variant 首页路由。`lang` 写入 `<html lang>`，`ui_lang` 选择 `zh` / `en` 界面文案。Variant 可以覆盖标题、简介、主题、首页、`nav` 或 `pages`。
 
-顶栏分别为 `locale` 和 `version` 生成选择器。切换时优先保持另一个维度不变。不同 variant 的页面通过源文件映射互相改写链接。
+顶栏为 `locale` 生成带国旗的语言菜单，为 `version` 生成版本选择器。切换语言时优先保持版本不变，并跳到同一内容路由；选择结果写入 `localStorage`，之后不会再被浏览器语言覆盖。不同 variant 的页面通过源文件映射互相改写链接。
 
 ## Variant 与搜索
 

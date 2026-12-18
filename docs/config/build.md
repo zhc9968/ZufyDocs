@@ -12,6 +12,8 @@
 | `clean` | `true` | 清理旧生成文件 |
 | `shared_runtime` | `true` | 输出共享哈希 CSS/JS |
 | `variables` | `{}` | 配置与 Markdown 变量 |
+| `default_locale` | `en` | 浏览器语言没有对应 variant 时使用的回退语言 |
+| `auto_locale` | `true` | 默认入口按浏览器语言自动跳转到匹配 variant |
 
 ## 搜索配置
 
@@ -55,4 +57,6 @@
 ## 组件开关
 
 `components` 只作用于内置 `docs` 预设。可关闭 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`。未写的字段保持默认开启。
+
+`auto_locale` 只作用于没有显式语言前缀的默认 variant。页面会依次检查用户保存的语言、`navigator.languages`、`default_locale`，并导航到同一内容路由的目标语言；直接打开 `/en/` 等显式前缀不会再次跳转。
 

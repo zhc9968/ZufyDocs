@@ -10,6 +10,8 @@
   "build": {
     "theme": "light",
     "lang": "zh",
+    "default_locale": "en",
+    "auto_locale": true,
     "toc_depth": 3,
     "strict": true,
     "clean": true,
