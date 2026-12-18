@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manifest, build settings, Markdown, templates, and output contracts.">
+    <title>API and configuration · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-1ecd4be2e2.css">
+</head>
+<body class="site-body " data-root="../../" data-route="en/api/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation">    <a class="site-nav-home" href="../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../guide/overview/index.html">Full guide</a>    </section>    <section class="site-nav-group"><h2>Reference</h2>    <a class="site-nav-link" href="index.html" aria-current="page">API and configuration</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="Collapse sidebar">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Reference</span><span class="site-sep">&#8250;</span><span class="site-current">API and configuration</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>Language</span><select aria-label="Language" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html">简体中文</option><option value="../index.html" selected>English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search docs">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="Toggle theme (light / dark)">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="Site settings" aria-label="Open site settings">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>Site settings</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="Close site settings">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>Show reading aid</strong><small>Adds the raw Markdown reading entry to each page</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Wrap code lines</strong><small>Wrap long code lines instead of scrolling horizontally</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Enable interface motion</strong><small>Turns off sidebar, card, and smooth-scroll transitions</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">Settings are saved in this browser</span><button class="site-settings-reset" id="siteSettingsReset" type="button">Restore defaults</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>Reference</div><h1>API and configuration</h1><p class="site-doc-lead">Manifest, build settings, Markdown, templates, and output contracts.</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">Copy Markdown</button><a class="site-action" href="index.md" download>Download Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> Reading aid · View raw Markdown</button><div class="reading-aid-body"><pre># md2html API and configuration reference
+
+This reference documents the `mdapi2html.py` CLI, Python entry points, and the JSON model used by `--site`.
+
+## Command line
+
+```text
+python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]
+```
+
+### Single-file and batch modes
+
+| Option | Description |
+| --- | --- |
+| `input` | A Markdown file or a directory |
+| `output` | Output HTML file; in site mode it can also be an output directory |
+| `--all` | Convert every Markdown file under a directory |
+| `--outdir DIR` | Output directory for batch or site mode |
+| `--toc-depth N` | Outline depth; defaults to `3` in normal mode |
+| `--theme light\|dark\|auto` | Default theme; `light` in normal mode |
+| `--lang zh\|en` | UI language; `zh` in normal mode |
+| `--var KEY=VALUE` | Replace `{{KEY}}` in Markdown and site config, repeatable |
+| `--icon PATH` | Local icon path or URL |
+
+### Site options
+
+| Option | Description |
+| --- | --- |
+| `--site SITE_JSON` | Build a multi-page static site from JSON |
+| `--check` | Validate local links, assets, and fragments strictly |
+| `--strict` / `--no-strict` | Override config strict validation |
+| `--clean` / `--no-clean` | Override stale generated-file cleanup |
+| `--shared-runtime` / `--no-shared-runtime` | Override shared hashed CSS/JS |
+
+Explicit CLI values override the config file. `--check` returns a non-zero exit status on any issue.
+
+## Python entry points
+
+```python
+import mdapi2html
+
+mdapi2html.convert_file(
+    "guide.md",
+    "guide.html",
+    toc_depth=3,
+    theme="light",
+    lang="zh",
+    variables={"VERSION": "1.0"},
+    icon=None,
+)
+
+mdapi2html.build_site(
+    "docs-site/site.json",
+    out_dir="_site",
+    check=True,
+    variables={"VERSION": "1.0"},
+)
+```
+
+`convert_all()` accepts an input directory, output directory, and the same options as single-file conversion. Functions raise on failure; the CLI reports the error and exits non-zero.
+
+## Site configuration
+
+All paths are resolved relative to `site.json`:
+
+```json
+{
+  "title": "My Docs",
+  "description": "Documentation summary",
+  "version": "v1.0",
+  "layout": "docs",
+  "theme": "light",
+  "repo_url": "https://github.com/example/project",
+  "repo_label": "Repository",
+  "icon": "icon.ico",
+  "build": {},
+  "settings": {},
+  "markdown": {},
+  "components": {},
+  "assets": [],
+  "styles": [],
+  "scripts": [],
+  "templates": {},
+  "home": {},
+  "nav": [],
+  "variants": []
+}
+```
+
+### `build`
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `out_dir` | `site/` | Output used when the CLI does not specify one |
+| `theme` | `light` | `light`, `dark`, or `auto` |
+| `lang` | `zh` | Default UI language |
+| `toc_depth` | `3` | Heading depth used by the page outline |
+| `strict` | `false` | Fail on broken local references or fragments |
+| `clean` | `true` | Remove stale files recorded by the previous build |
+| `shared_runtime` | `true` | Emit content-hashed shared CSS/JS |
+| `variables` | `{}` | Placeholder values for config and Markdown |
+| `search` | `{}` | Shard size, weights, and prefix options |
+
+`build.search`:
+
+```json
+{
+  "shard_size": 120,
+  "prefix": true,
+  "weights": {
+    "title": 10,
+    "page": 4,
+    "group": 2,
+    "description": 2,
+    "text": 1,
+    "prefix": 4
+  }
+}
+```
+
+Shards load on the first search. Results are ranked by field weight, exact matches, and prefix matches.
+
+### `settings`
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `reading_aid` | `false` | Show the raw Markdown reading aid by default |
+| `code_wrap` | `false` | Wrap long code lines by default |
+| `motion` | `true` | Enable interface transitions |
+
+These values provide the initial browser state. The top-bar settings panel lets each visitor toggle them; choices persist in `localStorage`. `components.settings` controls the panel, while `components.reading_aid` controls whether the hidden reading-aid node exists.
+
+### `markdown`
+
+```json
+{
+  "extensions": ["footnotes", "def_list", "attr_list"],
+  "configs": {
+    "toc": { "permalink": false }
+  }
+}
+```
+
+`extensions` and `configs` are passed to Python-Markdown. `tables` is always enabled. An unavailable extension fails the build.
+
+### `components`
+
+The `docs` preset accepts: `sidebar`, `topbar`, `search`, `theme`, `settings`, `variant_switcher`, `toc`, `reading_aid`, `page_actions`, `page_navigation`, `footer`, and `back_to_top`.
+
+Disabling `search` omits search shards. Disabling `settings` omits the settings panel. Disabling `reading_aid` omits the reading-aid node entirely.
+
+## Pages and navigation
+
+Navigation nodes may nest recursively through `children`:
+
+```json
+{
+  "title": "Start",
+  "items": [
+    {
+      "title": "Guides",
+      "children": [
+        {
+          "title": "Install",
+          "source": "docs/install.md",
+          "route": "guide/install/"
+        }
+      ]
+    }
+  ]
+}
+```
+
+A node containing only `children` is a section label and does not create a page. Page nodes accept `title`, `description`, `source`, `route`, `split_chapters`, `children`, and external `href`. A flat manifest can replace `nav` with `"pages": [...]`.
+
+### Chapter splitting
+
+```markdown
+# Documentation
+
+###chapter: Quick start | First steps | quick-start
+## Install
+
+###chapter: Configuration | Complete field reference | configuration
+## Fields
+```
+
+The three directive segments are title, summary, and optional route slug. Without a slug, chapter routes use `1/`, `2/`, and so on. The overview uses the page's base route.
+
+## Home
+
+```json
+{
+  "eyebrow": "C++ / CLI",
+  "title": "First line\nSecond line",
+  "description": "Home summary",
+  "primary_label": "Quick start",
+  "primary_href": "guide/quick-start/",
+  "secondary_label": "API",
+  "secondary_href": "api/",
+  "sample": {
+    "title": "hello.py",
+    "language": "python",
+    "source": "hello.py",
+    "note": "Complete example"
+  },
+  "paths_title": "Start by task",
+  "paths": [],
+  "links": []
+}
+```
+
+Links may target site routes or external URLs. Without `paths`, cards are generated from navigation groups. For arbitrary Markdown use `"home": { "source": "docs/home.md" }`. Omitting `home` omits the root home page.
+
+## Locales and versions: `variants`
+
+```json
+{
+  "variants": [
+    {
+      "id": "zh-v1",
+      "locale": "zh",
+      "locale_label": "简体中文",
+      "version": "v1",
+      "version_label": "v1",
+      "prefix": "v1/zh/",
+      "lang": "zh-CN",
+      "ui_lang": "zh",
+      "nav": []
+    },
+    {
+      "id": "en-v1",
+      "locale": "en",
+      "locale_label": "English",
+      "version": "v1",
+      "version_label": "v1",
+      "prefix": "v1/en/",
+      "lang": "en",
+      "ui_lang": "en",
+      "nav": []
+    }
+  ]
+}
+```
+
+A variant may override `title`, `description`, `home`, `nav` / `pages`, `theme`, and other top-level fields. `prefix` is also the variant's home route. Locale and version selectors appear in the top bar. Search merges all variants; previous/next links stay within the current variant.
+
+## Templates and front-end assets
+
+```json
+{
+  "layout": "custom",
+  "templates": {
+    "page": "templates/page.html",
+    "home": "templates/home.html"
+  },
+  "styles": ["theme/custom.css"],
+  "scripts": ["theme/custom.js"]
+}
+```
+
+Custom templates use literal `{{TOKEN}}` placeholders:
+
+- Shared: `TITLE`, `DESCRIPTION`, `HTML_LANG`, `THEME`, `ROOT`, `ROUTE`, `BODY_CLASSES`, `ICON`, `STYLES`, `SCRIPTS`, `EXTRA_STYLES`, `EXTRA_SCRIPTS`
+- Page: `PAGE_TITLE`, `SIDEBAR`, `TOPBAR`, `BREADCRUMB`, `SETTINGS`, `CONTENT`, `PAGE_BODY`, `PREVNEXT`, `TOC`, `RAW_SOURCE`, `FOOTER`
+- Home: `HOME_CONTENT`
+
+Omitting a placeholder omits that component from the output. `STYLES` and `SCRIPTS` may also be omitted for a completely caller-owned design. The `docs` preset uses shared runtime assets; `--no-shared-runtime` restores per-page inline assets.
+
+## Markdown extensions
+
+The converter adds semantic blocks:
+
+- `###block_green_start` / `###block_green_end`: recommendations and success notes
+- `###block_orange_start` / `###block_orange_end`: cautions
+- `###block_red_start` / `###block_red_end`: pitfalls and danger notes
+- `###block_list_start` / `###block_list_end`: feature-card grid
+- `###block_item_start` / `###block_item_end`: one feature card
+- `###block_ul_start` / `###block_ul_end`: compact list
+
+Blocks nest and preserve highlighted, copyable fenced code.
+
+## Output and validation
+
+Site output contains:
+
+- `index.html` and raw Markdown `index.md` for every route
+- `.md2html-manifest.json` with the generated relative file set
+- `.nojekyll`
+- `assets/md2html/runtime-&lt;hash&gt;.css|js` when shared runtime is enabled
+- `search/meta-&lt;hash&gt;.js`, `shard-*.js`, and merged `search.json`
+- declared static assets, custom CSS/JS, and template output
+
+Cleanup removes only files recorded by the previous generator manifest; caller-owned files in the output directory are preserved. Strict validation checks generated `href` and `src` targets, local file existence, and HTML fragment IDs.
+
+</pre></div></div><div class="site-prose">
+<p>This reference documents the <code>mdapi2html.py</code> CLI, Python entry points, and the JSON model used by <code>--site</code>.</p>
+<h2 id="command-line">Command line</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">text</span>
+<button class="copy-btn" onclick="copyCode('code-be594e85', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span>python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]
+</pre></div>
+<pre id="code-be594e85" style="display: none;">python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]</pre>
+</div>
+<h3 id="single-file-and-batch-modes">Single-file and batch modes</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input</code></td>
+<td>A Markdown file or a directory</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Output HTML file; in site mode it can also be an output directory</td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>Convert every Markdown file under a directory</td>
+</tr>
+<tr>
+<td><code>--outdir DIR</code></td>
+<td>Output directory for batch or site mode</td>
+</tr>
+<tr>
+<td><code>--toc-depth N</code></td>
+<td>Outline depth; defaults to <code>3</code> in normal mode</td>
+</tr>
+<tr>
+<td><code>--theme light\|dark\|auto</code></td>
+<td>Default theme; <code>light</code> in normal mode</td>
+</tr>
+<tr>
+<td><code>--lang zh\|en</code></td>
+<td>UI language; <code>zh</code> in normal mode</td>
+</tr>
+<tr>
+<td><code>--var KEY=VALUE</code></td>
+<td>Replace <code>{{KEY}}</code> in Markdown and site config, repeatable</td>
+</tr>
+<tr>
+<td><code>--icon PATH</code></td>
+<td>Local icon path or URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="site-options">Site options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--site SITE_JSON</code></td>
+<td>Build a multi-page static site from JSON</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td>Validate local links, assets, and fragments strictly</td>
+</tr>
+<tr>
+<td><code>--strict</code> / <code>--no-strict</code></td>
+<td>Override config strict validation</td>
+</tr>
+<tr>
+<td><code>--clean</code> / <code>--no-clean</code></td>
+<td>Override stale generated-file cleanup</td>
+</tr>
+<tr>
+<td><code>--shared-runtime</code> / <code>--no-shared-runtime</code></td>
+<td>Override shared hashed CSS/JS</td>
+</tr>
+</tbody>
+</table>
+<p>Explicit CLI values override the config file. <code>--check</code> returns a non-zero exit status on any issue.</p>
+<h2 id="python-entry-points">Python entry points</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">python</span>
+<button class="copy-btn" onclick="copyCode('code-5bc84ac4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mdapi2html</span>
+
+<span class="n">mdapi2html</span><span class="o">.</span><span class="n">convert_file</span><span class="p">(</span>
+    <span class="s2">"guide.md"</span><span class="p">,</span>
+    <span class="s2">"guide.html"</span><span class="p">,</span>
+    <span class="n">toc_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">theme</span><span class="o">=</span><span class="s2">"light"</span><span class="p">,</span>
+    <span class="n">lang</span><span class="o">=</span><span class="s2">"zh"</span><span class="p">,</span>
+    <span class="n">variables</span><span class="o">=</span><span class="p">{</span><span class="s2">"VERSION"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">},</span>
+    <span class="n">icon</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">mdapi2html</span><span class="o">.</span><span class="n">build_site</span><span class="p">(</span>
+    <span class="s2">"docs-site/site.json"</span><span class="p">,</span>
+    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"_site"</span><span class="p">,</span>
+    <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">variables</span><span class="o">=</span><span class="p">{</span><span class="s2">"VERSION"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+<pre id="code-5bc84ac4" style="display: none;">import mdapi2html
+
+mdapi2html.convert_file(
+    "guide.md",
+    "guide.html",
+    toc_depth=3,
+    theme="light",
+    lang="zh",
+    variables={"VERSION": "1.0"},
+    icon=None,
+)
+
+mdapi2html.build_site(
+    "docs-site/site.json",
+    out_dir="_site",
+    check=True,
+    variables={"VERSION": "1.0"},
+)</pre>
+</div>
+<p><code>convert_all()</code> accepts an input directory, output directory, and the same options as single-file conversion. Functions raise on failure; the CLI reports the error and exits non-zero.</p>
+<h2 id="site-configuration">Site configuration</h2>
+<p>All paths are resolved relative to <code>site.json</code>:</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-d45545b9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Docs"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Documentation summary"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"repo_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/example/project"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"repo_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Repository"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon.ico"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"build"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"markdown"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"components"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"assets"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"styles"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"templates"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-d45545b9" style="display: none;">{
+  "title": "My Docs",
+  "description": "Documentation summary",
+  "version": "v1.0",
+  "layout": "docs",
+  "theme": "light",
+  "repo_url": "https://github.com/example/project",
+  "repo_label": "Repository",
+  "icon": "icon.ico",
+  "build": {},
+  "settings": {},
+  "markdown": {},
+  "components": {},
+  "assets": [],
+  "styles": [],
+  "scripts": [],
+  "templates": {},
+  "home": {},
+  "nav": [],
+  "variants": []
+}</pre>
+</div>
+<h3 id="build"><code>build</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>out_dir</code></td>
+<td><code>site/</code></td>
+<td>Output used when the CLI does not specify one</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>light</code></td>
+<td><code>light</code>, <code>dark</code>, or <code>auto</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>zh</code></td>
+<td>Default UI language</td>
+</tr>
+<tr>
+<td><code>toc_depth</code></td>
+<td><code>3</code></td>
+<td>Heading depth used by the page outline</td>
+</tr>
+<tr>
+<td><code>strict</code></td>
+<td><code>false</code></td>
+<td>Fail on broken local references or fragments</td>
+</tr>
+<tr>
+<td><code>clean</code></td>
+<td><code>true</code></td>
+<td>Remove stale files recorded by the previous build</td>
+</tr>
+<tr>
+<td><code>shared_runtime</code></td>
+<td><code>true</code></td>
+<td>Emit content-hashed shared CSS/JS</td>
+</tr>
+<tr>
+<td><code>variables</code></td>
+<td><code>{}</code></td>
+<td>Placeholder values for config and Markdown</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>{}</code></td>
+<td>Shard size, weights, and prefix options</td>
+</tr>
+</tbody>
+</table>
+<p><code>build.search</code>:</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-7045f956', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"shard_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"weights"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-7045f956" style="display: none;">{
+  "shard_size": 120,
+  "prefix": true,
+  "weights": {
+    "title": 10,
+    "page": 4,
+    "group": 2,
+    "description": 2,
+    "text": 1,
+    "prefix": 4
+  }
+}</pre>
+</div>
+<p>Shards load on the first search. Results are ranked by field weight, exact matches, and prefix matches.</p>
+<h3 id="settings"><code>settings</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reading_aid</code></td>
+<td><code>false</code></td>
+<td>Show the raw Markdown reading aid by default</td>
+</tr>
+<tr>
+<td><code>code_wrap</code></td>
+<td><code>false</code></td>
+<td>Wrap long code lines by default</td>
+</tr>
+<tr>
+<td><code>motion</code></td>
+<td><code>true</code></td>
+<td>Enable interface transitions</td>
+</tr>
+</tbody>
+</table>
+<p>These values provide the initial browser state. The top-bar settings panel lets each visitor toggle them; choices persist in <code>localStorage</code>. <code>components.settings</code> controls the panel, while <code>components.reading_aid</code> controls whether the hidden reading-aid node exists.</p>
+<h3 id="markdown"><code>markdown</code></h3>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-a64e3e68', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"footnotes"</span><span class="p">,</span><span class="w"> </span><span class="s2">"def_list"</span><span class="p">,</span><span class="w"> </span><span class="s2">"attr_list"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"configs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"toc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"permalink"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-a64e3e68" style="display: none;">{
+  "extensions": ["footnotes", "def_list", "attr_list"],
+  "configs": {
+    "toc": { "permalink": false }
+  }
+}</pre>
+</div>
+<p><code>extensions</code> and <code>configs</code> are passed to Python-Markdown. <code>tables</code> is always enabled. An unavailable extension fails the build.</p>
+<h3 id="components"><code>components</code></h3>
+<p>The <code>docs</code> preset accepts: <code>sidebar</code>, <code>topbar</code>, <code>search</code>, <code>theme</code>, <code>settings</code>, <code>variant_switcher</code>, <code>toc</code>, <code>reading_aid</code>, <code>page_actions</code>, <code>page_navigation</code>, <code>footer</code>, and <code>back_to_top</code>.</p>
+<p>Disabling <code>search</code> omits search shards. Disabling <code>settings</code> omits the settings panel. Disabling <code>reading_aid</code> omits the reading-aid node entirely.</p>
+<h2 id="pages-and-navigation">Pages and navigation</h2>
+<p>Navigation nodes may nest recursively through <code>children</code>:</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-54ae3cd6', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Start"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Guides"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"children"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Install"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/install.md"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guide/install/"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-54ae3cd6" style="display: none;">{
+  "title": "Start",
+  "items": [
+    {
+      "title": "Guides",
+      "children": [
+        {
+          "title": "Install",
+          "source": "docs/install.md",
+          "route": "guide/install/"
+        }
+      ]
+    }
+  ]
+}</pre>
+</div>
+<p>A node containing only <code>children</code> is a section label and does not create a page. Page nodes accept <code>title</code>, <code>description</code>, <code>source</code>, <code>route</code>, <code>split_chapters</code>, <code>children</code>, and external <code>href</code>. A flat manifest can replace <code>nav</code> with <code>"pages": [...]</code>.</p>
+<h3 id="chapter-splitting">Chapter splitting</h3>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">markdown</span>
+<button class="copy-btn" onclick="copyCode('code-f02774a5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="gh"># Documentation</span>
+
+<span class="gu">###chapter: Quick start | First steps | quick-start</span>
+<span class="gu">## Install</span>
+
+<span class="gu">###chapter: Configuration | Complete field reference | configuration</span>
+<span class="gu">## Fields</span>
+</pre></div>
+<pre id="code-f02774a5" style="display: none;"># Documentation
+
+###chapter: Quick start | First steps | quick-start
+## Install
+
+###chapter: Configuration | Complete field reference | configuration
+## Fields</pre>
+</div>
+<p>The three directive segments are title, summary, and optional route slug. Without a slug, chapter routes use <code>1/</code>, <code>2/</code>, and so on. The overview uses the page's base route.</p>
+<h2 id="home">Home</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-56a6dcfd', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"eyebrow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C++ / CLI"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"First line\nSecond line"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Home summary"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"primary_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Quick start"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"primary_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guide/quick-start/"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"secondary_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"secondary_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api/"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sample"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hello.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hello.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Complete example"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"paths_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Start by task"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"links"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-56a6dcfd" style="display: none;">{
+  "eyebrow": "C++ / CLI",
+  "title": "First line\nSecond line",
+  "description": "Home summary",
+  "primary_label": "Quick start",
+  "primary_href": "guide/quick-start/",
+  "secondary_label": "API",
+  "secondary_href": "api/",
+  "sample": {
+    "title": "hello.py",
+    "language": "python",
+    "source": "hello.py",
+    "note": "Complete example"
+  },
+  "paths_title": "Start by task",
+  "paths": [],
+  "links": []
+}</pre>
+</div>
+<p>Links may target site routes or external URLs. Without <code>paths</code>, cards are generated from navigation groups. For arbitrary Markdown use <code>"home": { "source": "docs/home.md" }</code>. Omitting <code>home</code> omits the root home page.</p>
+<h2 id="locales-and-versions-variants">Locales and versions: <code>variants</code></h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-bd9707c1', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh-v1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"locale_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"简体中文"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"version_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1/zh/"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh-CN"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ui_lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en-v1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"locale_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"English"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"version_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1/en/"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ui_lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-bd9707c1" style="display: none;">{
+  "variants": [
+    {
+      "id": "zh-v1",
+      "locale": "zh",
+      "locale_label": "简体中文",
+      "version": "v1",
+      "version_label": "v1",
+      "prefix": "v1/zh/",
+      "lang": "zh-CN",
+      "ui_lang": "zh",
+      "nav": []
+    },
+    {
+      "id": "en-v1",
+      "locale": "en",
+      "locale_label": "English",
+      "version": "v1",
+      "version_label": "v1",
+      "prefix": "v1/en/",
+      "lang": "en",
+      "ui_lang": "en",
+      "nav": []
+    }
+  ]
+}</pre>
+</div>
+<p>A variant may override <code>title</code>, <code>description</code>, <code>home</code>, <code>nav</code> / <code>pages</code>, <code>theme</code>, and other top-level fields. <code>prefix</code> is also the variant's home route. Locale and version selectors appear in the top bar. Search merges all variants; previous/next links stay within the current variant.</p>
+<h2 id="templates-and-front-end-assets">Templates and front-end assets</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-f907811b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"templates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="s2">"templates/page.html"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="s2">"templates/home.html"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"styles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.css"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-f907811b" style="display: none;">{
+  "layout": "custom",
+  "templates": {
+    "page": "templates/page.html",
+    "home": "templates/home.html"
+  },
+  "styles": ["theme/custom.css"],
+  "scripts": ["theme/custom.js"]
+}</pre>
+</div>
+<p>Custom templates use literal <code>{{TOKEN}}</code> placeholders:</p>
+<ul>
+<li>Shared: <code>TITLE</code>, <code>DESCRIPTION</code>, <code>HTML_LANG</code>, <code>THEME</code>, <code>ROOT</code>, <code>ROUTE</code>, <code>BODY_CLASSES</code>, <code>ICON</code>, <code>STYLES</code>, <code>SCRIPTS</code>, <code>EXTRA_STYLES</code>, <code>EXTRA_SCRIPTS</code></li>
+<li>Page: <code>PAGE_TITLE</code>, <code>SIDEBAR</code>, <code>TOPBAR</code>, <code>BREADCRUMB</code>, <code>SETTINGS</code>, <code>CONTENT</code>, <code>PAGE_BODY</code>, <code>PREVNEXT</code>, <code>TOC</code>, <code>RAW_SOURCE</code>, <code>FOOTER</code></li>
+<li>Home: <code>HOME_CONTENT</code></li>
+</ul>
+<p>Omitting a placeholder omits that component from the output. <code>STYLES</code> and <code>SCRIPTS</code> may also be omitted for a completely caller-owned design. The <code>docs</code> preset uses shared runtime assets; <code>--no-shared-runtime</code> restores per-page inline assets.</p>
+<h2 id="markdown-extensions">Markdown extensions</h2>
+<p>The converter adds semantic blocks:</p>
+<ul>
+<li><code>###block_green_start</code> / <code>###block_green_end</code>: recommendations and success notes</li>
+<li><code>###block_orange_start</code> / <code>###block_orange_end</code>: cautions</li>
+<li><code>###block_red_start</code> / <code>###block_red_end</code>: pitfalls and danger notes</li>
+<li><code>###block_list_start</code> / <code>###block_list_end</code>: feature-card grid</li>
+<li><code>###block_item_start</code> / <code>###block_item_end</code>: one feature card</li>
+<li><code>###block_ul_start</code> / <code>###block_ul_end</code>: compact list</li>
+</ul>
+<p>Blocks nest and preserve highlighted, copyable fenced code.</p>
+<h2 id="output-and-validation">Output and validation</h2>
+<p>Site output contains:</p>
+<ul>
+<li><code>index.html</code> and raw Markdown <code>index.md</code> for every route</li>
+<li><code>.md2html-manifest.json</code> with the generated relative file set</li>
+<li><code>.nojekyll</code></li>
+<li><code>assets/md2html/runtime-&lt;hash&gt;.css|js</code> when shared runtime is enabled</li>
+<li><code>search/meta-&lt;hash&gt;.js</code>, <code>shard-*.js</code>, and merged <code>search.json</code></li>
+<li>declared static assets, custom CSS/JS, and template output</li>
+</ul>
+<p>Cleanup removes only files recorded by the previous generator manifest; caller-owned files in the output directory are preserved. Strict validation checks generated <code>href</code> and <code>src</code> targets, local file existence, and HTML fragment IDs.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../guide/overview/index.html"><small>&#8592; Previous</small><strong>Full guide</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">On this page</div><ul class="toc-list"><li class="toc-item has-children" data-toc="command-line"><div class="toc-row"><a href="#command-line" data-target="command-line">Command line</a><button class="toc-caret" data-toc="command-line" title="Expand / collapse"><span class="arrow">&#9662;</span></button></div><ul class="toc-sublist"><li class="toc-item" data-toc="single-file-and-batch-modes"><div class="toc-row"><a href="#single-file-and-batch-modes" data-target="single-file-and-batch-modes">Single-file and batch modes</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="site-options"><div class="toc-row"><a href="#site-options" data-target="site-options">Site options</a><span class="toc-caret-space"></span></div></li></ul></li><li class="toc-item" data-toc="python-entry-points"><div class="toc-row"><a href="#python-entry-points" data-target="python-entry-points">Python entry points</a><span class="toc-caret-space"></span></div></li><li class="toc-item has-children" data-toc="site-configuration"><div class="toc-row"><a href="#site-configuration" data-target="site-configuration">Site configuration</a><button class="toc-caret" data-toc="site-configuration" title="Expand / collapse"><span class="arrow">&#9662;</span></button></div><ul class="toc-sublist"><li class="toc-item" data-toc="build"><div class="toc-row"><a href="#build" data-target="build">build</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="settings"><div class="toc-row"><a href="#settings" data-target="settings">settings</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="markdown"><div class="toc-row"><a href="#markdown" data-target="markdown">markdown</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="components"><div class="toc-row"><a href="#components" data-target="components">components</a><span class="toc-caret-space"></span></div></li></ul></li><li class="toc-item has-children" data-toc="pages-and-navigation"><div class="toc-row"><a href="#pages-and-navigation" data-target="pages-and-navigation">Pages and navigation</a><button class="toc-caret" data-toc="pages-and-navigation" title="Expand / collapse"><span class="arrow">&#9662;</span></button></div><ul class="toc-sublist"><li class="toc-item" data-toc="chapter-splitting"><div class="toc-row"><a href="#chapter-splitting" data-target="chapter-splitting">Chapter splitting</a><span class="toc-caret-space"></span></div></li></ul></li><li class="toc-item" data-toc="home"><div class="toc-row"><a href="#home" data-target="home">Home</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="locales-and-versions-variants"><div class="toc-row"><a href="#locales-and-versions-variants" data-target="locales-and-versions-variants">Locales and versions: variants</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="templates-and-front-end-assets"><div class="toc-row"><a href="#templates-and-front-end-assets" data-target="templates-and-front-end-assets">Templates and front-end assets</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="markdown-extensions"><div class="toc-row"><a href="#markdown-extensions" data-target="markdown-extensions">Markdown extensions</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="output-and-validation"><div class="toc-row"><a href="#output-and-validation" data-target="output-and-validation">Output and validation</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>Generated with md2html</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># md2html API and configuration reference
+
+This reference documents the `mdapi2html.py` CLI, Python entry points, and the JSON model used by `--site`.
+
+## Command line
+
+```text
+python mdapi2html.py input.md output.html [options]
+python mdapi2html.py --site site.json --outdir dist/ [options]
+```
+
+### Single-file and batch modes
+
+| Option | Description |
+| --- | --- |
+| `input` | A Markdown file or a directory |
+| `output` | Output HTML file; in site mode it can also be an output directory |
+| `--all` | Convert every Markdown file under a directory |
+| `--outdir DIR` | Output directory for batch or site mode |
+| `--toc-depth N` | Outline depth; defaults to `3` in normal mode |
+| `--theme light\|dark\|auto` | Default theme; `light` in normal mode |
+| `--lang zh\|en` | UI language; `zh` in normal mode |
+| `--var KEY=VALUE` | Replace `{{KEY}}` in Markdown and site config, repeatable |
+| `--icon PATH` | Local icon path or URL |
+
+### Site options
+
+| Option | Description |
+| --- | --- |
+| `--site SITE_JSON` | Build a multi-page static site from JSON |
+| `--check` | Validate local links, assets, and fragments strictly |
+| `--strict` / `--no-strict` | Override config strict validation |
+| `--clean` / `--no-clean` | Override stale generated-file cleanup |
+| `--shared-runtime` / `--no-shared-runtime` | Override shared hashed CSS/JS |
+
+Explicit CLI values override the config file. `--check` returns a non-zero exit status on any issue.
+
+## Python entry points
+
+```python
+import mdapi2html
+
+mdapi2html.convert_file(
+    "guide.md",
+    "guide.html",
+    toc_depth=3,
+    theme="light",
+    lang="zh",
+    variables={"VERSION": "1.0"},
+    icon=None,
+)
+
+mdapi2html.build_site(
+    "docs-site/site.json",
+    out_dir="_site",
+    check=True,
+    variables={"VERSION": "1.0"},
+)
+```
+
+`convert_all()` accepts an input directory, output directory, and the same options as single-file conversion. Functions raise on failure; the CLI reports the error and exits non-zero.
+
+## Site configuration
+
+All paths are resolved relative to `site.json`:
+
+```json
+{
+  "title": "My Docs",
+  "description": "Documentation summary",
+  "version": "v1.0",
+  "layout": "docs",
+  "theme": "light",
+  "repo_url": "https://github.com/example/project",
+  "repo_label": "Repository",
+  "icon": "icon.ico",
+  "build": {},
+  "settings": {},
+  "markdown": {},
+  "components": {},
+  "assets": [],
+  "styles": [],
+  "scripts": [],
+  "templates": {},
+  "home": {},
+  "nav": [],
+  "variants": []
+}
+```
+
+### `build`
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `out_dir` | `site/` | Output used when the CLI does not specify one |
+| `theme` | `light` | `light`, `dark`, or `auto` |
+| `lang` | `zh` | Default UI language |
+| `toc_depth` | `3` | Heading depth used by the page outline |
+| `strict` | `false` | Fail on broken local references or fragments |
+| `clean` | `true` | Remove stale files recorded by the previous build |
+| `shared_runtime` | `true` | Emit content-hashed shared CSS/JS |
+| `variables` | `{}` | Placeholder values for config and Markdown |
+| `search` | `{}` | Shard size, weights, and prefix options |
+
+`build.search`:
+
+```json
+{
+  "shard_size": 120,
+  "prefix": true,
+  "weights": {
+    "title": 10,
+    "page": 4,
+    "group": 2,
+    "description": 2,
+    "text": 1,
+    "prefix": 4
+  }
+}
+```
+
+Shards load on the first search. Results are ranked by field weight, exact matches, and prefix matches.
+
+### `settings`
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `reading_aid` | `false` | Show the raw Markdown reading aid by default |
+| `code_wrap` | `false` | Wrap long code lines by default |
+| `motion` | `true` | Enable interface transitions |
+
+These values provide the initial browser state. The top-bar settings panel lets each visitor toggle them; choices persist in `localStorage`. `components.settings` controls the panel, while `components.reading_aid` controls whether the hidden reading-aid node exists.
+
+### `markdown`
+
+```json
+{
+  "extensions": ["footnotes", "def_list", "attr_list"],
+  "configs": {
+    "toc": { "permalink": false }
+  }
+}
+```
+
+`extensions` and `configs` are passed to Python-Markdown. `tables` is always enabled. An unavailable extension fails the build.
+
+### `components`
+
+The `docs` preset accepts: `sidebar`, `topbar`, `search`, `theme`, `settings`, `variant_switcher`, `toc`, `reading_aid`, `page_actions`, `page_navigation`, `footer`, and `back_to_top`.
+
+Disabling `search` omits search shards. Disabling `settings` omits the settings panel. Disabling `reading_aid` omits the reading-aid node entirely.
+
+## Pages and navigation
+
+Navigation nodes may nest recursively through `children`:
+
+```json
+{
+  "title": "Start",
+  "items": [
+    {
+      "title": "Guides",
+      "children": [
+        {
+          "title": "Install",
+          "source": "docs/install.md",
+          "route": "guide/install/"
+        }
+      ]
+    }
+  ]
+}
+```
+
+A node containing only `children` is a section label and does not create a page. Page nodes accept `title`, `description`, `source`, `route`, `split_chapters`, `children`, and external `href`. A flat manifest can replace `nav` with `"pages": [...]`.
+
+### Chapter splitting
+
+```markdown
+# Documentation
+
+###chapter: Quick start | First steps | quick-start
+## Install
+
+###chapter: Configuration | Complete field reference | configuration
+## Fields
+```
+
+The three directive segments are title, summary, and optional route slug. Without a slug, chapter routes use `1/`, `2/`, and so on. The overview uses the page's base route.
+
+## Home
+
+```json
+{
+  "eyebrow": "C++ / CLI",
+  "title": "First line\nSecond line",
+  "description": "Home summary",
+  "primary_label": "Quick start",
+  "primary_href": "guide/quick-start/",
+  "secondary_label": "API",
+  "secondary_href": "api/",
+  "sample": {
+    "title": "hello.py",
+    "language": "python",
+    "source": "hello.py",
+    "note": "Complete example"
+  },
+  "paths_title": "Start by task",
+  "paths": [],
+  "links": []
+}
+```
+
+Links may target site routes or external URLs. Without `paths`, cards are generated from navigation groups. For arbitrary Markdown use `"home": { "source": "docs/home.md" }`. Omitting `home` omits the root home page.
+
+## Locales and versions: `variants`
+
+```json
+{
+  "variants": [
+    {
+      "id": "zh-v1",
+      "locale": "zh",
+      "locale_label": "简体中文",
+      "version": "v1",
+      "version_label": "v1",
+      "prefix": "v1/zh/",
+      "lang": "zh-CN",
+      "ui_lang": "zh",
+      "nav": []
+    },
+    {
+      "id": "en-v1",
+      "locale": "en",
+      "locale_label": "English",
+      "version": "v1",
+      "version_label": "v1",
+      "prefix": "v1/en/",
+      "lang": "en",
+      "ui_lang": "en",
+      "nav": []
+    }
+  ]
+}
+```
+
+A variant may override `title`, `description`, `home`, `nav` / `pages`, `theme`, and other top-level fields. `prefix` is also the variant's home route. Locale and version selectors appear in the top bar. Search merges all variants; previous/next links stay within the current variant.
+
+## Templates and front-end assets
+
+```json
+{
+  "layout": "custom",
+  "templates": {
+    "page": "templates/page.html",
+    "home": "templates/home.html"
+  },
+  "styles": ["theme/custom.css"],
+  "scripts": ["theme/custom.js"]
+}
+```
+
+Custom templates use literal `{{TOKEN}}` placeholders:
+
+- Shared: `TITLE`, `DESCRIPTION`, `HTML_LANG`, `THEME`, `ROOT`, `ROUTE`, `BODY_CLASSES`, `ICON`, `STYLES`, `SCRIPTS`, `EXTRA_STYLES`, `EXTRA_SCRIPTS`
+- Page: `PAGE_TITLE`, `SIDEBAR`, `TOPBAR`, `BREADCRUMB`, `SETTINGS`, `CONTENT`, `PAGE_BODY`, `PREVNEXT`, `TOC`, `RAW_SOURCE`, `FOOTER`
+- Home: `HOME_CONTENT`
+
+Omitting a placeholder omits that component from the output. `STYLES` and `SCRIPTS` may also be omitted for a completely caller-owned design. The `docs` preset uses shared runtime assets; `--no-shared-runtime` restores per-page inline assets.
+
+## Markdown extensions
+
+The converter adds semantic blocks:
+
+- `###block_green_start` / `###block_green_end`: recommendations and success notes
+- `###block_orange_start` / `###block_orange_end`: cautions
+- `###block_red_start` / `###block_red_end`: pitfalls and danger notes
+- `###block_list_start` / `###block_list_end`: feature-card grid
+- `###block_item_start` / `###block_item_end`: one feature card
+- `###block_ul_start` / `###block_ul_end`: compact list
+
+Blocks nest and preserve highlighted, copyable fenced code.
+
+## Output and validation
+
+Site output contains:
+
+- `index.html` and raw Markdown `index.md` for every route
+- `.md2html-manifest.json` with the generated relative file set
+- `.nojekyll`
+- `assets/md2html/runtime-&lt;hash&gt;.css|js` when shared runtime is enabled
+- `search/meta-&lt;hash&gt;.js`, `shard-*.js`, and merged `search.json`
+- declared static assets, custom CSS/JS, and template output
+
+Cleanup removes only files recorded by the previous generator manifest; caller-owned files in the output directory are preserved. Strict validation checks generated `href` and `src` targets, local file existence, and HTML fragment IDs.
+
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-d91e371f67.js";</script>
+    <script src="../../assets/md2html/runtime-cc4c4c5c00.js"></script>
+</body>
+</html>

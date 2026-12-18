@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-site-sidebar="expanded" data-site-motion="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="从单文件转换到可组合的多页文档站。">
+    <title>完整说明 · md2html</title>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('md2html-theme');
+                if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+                else if (root.dataset.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+            try {
+                var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
+                if (sidebar) {
+                    if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="../../assets/md2html/runtime-1ecd4be2e2.css">
+</head>
+<body class="site-body " data-root="../../" data-route="guide/overview/">
+<script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
+    <div class="site-app">
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="index.html" aria-current="page">完整说明</a>    </section>    <section class="site-nav-group"><h2>参考</h2>    <a class="site-nav-link" href="../../api/index.html">API 与配置参考</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+        <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
+        <div class="site-workspace">
+            <header class="site-topbar">
+                <button class="site-icon-button" id="siteNavToggle" type="button" aria-controls="siteSidebar" aria-expanded="true" aria-label="收起侧边栏">&#9776;</button>
+                <div class="site-breadcrumb">
+<a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>开始使用</span><span class="site-sep">&#8250;</span><span class="site-current">完整说明</span><span class="site-version">v2.0</span>
+                </div>
+<div class="site-variant-selectors"><label class="site-variant-control"><span>语言</span><select aria-label="语言" onchange="if(this.value)window.location.href=this.value"><option value="../../index.html" selected>简体中文</option><option value="../../en/index.html">English</option></select></label></div>
+                <div class="site-search" id="siteSearch">
+                    <div class="site-search-input-wrap">
+                        <input id="siteSearchInput" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+                        <kbd>Ctrl K</kbd>
+                    </div>
+                    <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
+                </div>
+                <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
+<div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
+            </header>
+            <main class="site-main">
+<article class="site-sheet"><div class="site-doc-layout"><div class="site-doc-main"><header class="site-doc-header"><div class="site-doc-kicker"><span class="dot"></span>开始使用</div><h1>完整说明</h1><p class="site-doc-lead">从单文件转换到可组合的多页文档站。</p><div class="site-page-actions"><button class="site-action" type="button" data-copy-source="#siteRawSource">复制 Markdown</button><a class="site-action" href="index.md" download>下载 Markdown</a></div></header><div class="reading-aid"><button class="reading-aid-toggle" id="readingAidToggle"><span class="ra-icon">&#9656;</span> 阅读辅助 · 查看本页原始 Markdown</button><div class="reading-aid-body"><pre># mdapi2html
+
+&gt; 一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。
+
+&gt; 语言：**简体中文** · [English](README.en.md)
+
+把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
+
+**在线文档（推荐阅读）：** &lt;https://zhc9968.github.io/md2html/&gt;
+
+- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：&lt;https://zhc9968.github.io/md2html/api/&gt;）
+
+- 仓库：GitHub &lt;https://github.com/zhc9968/md2html&gt; · Gitee &lt;https://gitee.com/zhc9968/md2html&gt;
+- 许可证：GPL-2.0
+
+## 特性
+
+- **自动大纲（本页总览）**：自动提取 `h1`–`h3` 标题生成侧边目录，**按标题层级缩进**，随页面滚动**高亮当前章节并自动滚动到可见位置**，点击平滑跳转；每一级都**可单独折叠**，折叠状态会被记住。窄屏时自动折叠，给正文让位。
+- **章节化（多页文档）**：用一个指令 `###chapter:` 就能把一篇长文拆成多个章节页，自动生成索引页、章节预览卡片、侧边章节列表，以及**上一章 / 下一章跳转框**。
+- **可组合的多页文档工具**：`--site site.json` 只规定页面、路由和资源的数据模型；布局预设、每个部件、首页内容和 HTML 模板都由调用者选择。内置 `docs` 预设沿用原有蓝色主题、字体与代码块样式，也可完全换成调用者自己的模板和 CSS/JS。
+- **主题切换**：右上角一键在**浅色 / 深色**之间切换，选择会写入 `localStorage`，下次打开保持；未选择时跟随系统 `prefers-color-scheme`。
+- **兼容文件跳转**：文档里写 `[看这里](api.md#某个小节)`，转换后会自动变成 `api.html#某个小节`。配合 `--all` 可以把整个目录一次性转成可互相跳转的 HTML 站点。
+- **代码高亮 + 复制**：基于 Pygments；每个代码块右上角有「复制」按钮，悬停时**放大高亮**，点击后提示「已复制」。
+- **阅读辅助（面向 AI）**：每个页面 / 章节顶部都有一个可折叠的「阅读辅助」框，展开即可查看**本页原始 Markdown 源码**；同时页面顶部内嵌一段**对 AI 智能体的隐藏提示**，引导 AI 直接读取该原始内容，用更低的噪声快速理解内容。
+- **顶部统一搜索**：所有页共享一个搜索框，自动生成 `&lt;文档名&gt;.search.json` 索引，跨章节按标题/正文搜索；结果直达对应章节锚点。
+- **完整 Markdown 入口**：章节化文档的索引页提供“查看完整 Markdown”，同时把源文件复制为 `&lt;文档名&gt;.md`，可直接阅读/下载完整原文。
+- **中英文模式**：`--lang zh|en` 切换界面文案（目录、章节、本页总览、上一章/下一章、复制等）。
+
+## 安装依赖
+
+```bash
+pip install markdown pygments beautifulsoup4
+```
+
+## 快速开始
+
+转换单个文件：
+
+```bash
+python mdapi2html.py input.md output.html
+```
+
+输出的 `output.html` 已包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
+
+## 章节化文档
+
+在一篇 Markdown 里用下面的指令划分章节（一行一个，忽略代码块内的同名内容）：
+
+```markdown
+# 我的文档
+
+这里是前言，会显示在索引页顶部。
+
+###chapter: 第一章名称 | 一句话简介
+## 小节 A
+正文……
+
+###chapter: 第二章名称 | 另一句简介
+## 小节 B
+正文……
+```
+
+执行 `python mdapi2html.py guide.md guide.html` 会生成：
+
+```text
+guide.html       # 索引页：前言 + 章节预览卡片
+guide.1.html     # 第 1 章
+guide.2.html     # 第 2 章
+...
+```
+
+每个章节页都带：面包屑、页头（序号/名称/简介）、左侧章节列表、本页大纲、底部上一章/下一章跳转框。
+
+## 命令行参数
+
+| 参数 | 说明 |
+| --- | --- |
+| `input` | 输入 Markdown 文件，或目录（目录等价于 `--all`） |
+| `output` | 输出 HTML 文件 |
+| `--toc-depth N` | 大纲提取层级，默认 `3`（即 h1–h3） |
+| `--theme light\|dark\|auto` | 默认主题，默认 `light` |
+| `--lang zh\|en` | 界面文案语言，默认 `zh` |
+| `--all` | 批量转换目录下所有 `.md` / `.markdown` |
+| `--outdir DIR` | 批量模式下的输出目录（保持相对目录结构） |
+| `--site SITE_JSON` | 从 JSON 清单构建完整多页文档站；可与 `--outdir` 搭配 |
+
+## 批量转换：生成可互相跳转的文档站点
+
+```text
+docs/
+├── README.md        # 里面写着 [API 文档](api.md)
+└── api.md
+```
+
+```bash
+python mdapi2html.py --all docs/ --outdir site/
+```
+
+所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。
+
+## 多页文档站模式
+
+`--all` 适合批量转换若干独立单页。`--site` 的职责是读取调用者提供的页面、路由、资源和可选布局，不会要求 API 文档必须长成某个固定样子：
+
+```bash
+python mdapi2html.py --site site.json --outdir dist/
+```
+
+清单示例：
+
+```json
+{
+  "title": "My Product",
+  "description": "产品文档",
+  "version": "v1.0",
+  "build": {
+    "theme": "light",
+    "lang": "zh",
+    "toc_depth": 3,
+    "strict": true,
+    "clean": true,
+    "shared_runtime": true,
+    "search": {
+      "shard_size": 120,
+      "prefix": true,
+      "weights": { "title": 10, "page": 4, "group": 2, "text": 1 }
+    }
+  },
+  "settings": {
+    "reading_aid": false,
+    "code_wrap": false,
+    "motion": true
+  },
+  "markdown": {
+    "extensions": ["footnotes", "def_list", "attr_list"]
+  },
+  "repo_url": "https://github.com/example/project",
+  "layout": "docs",
+  "components": {
+    "sidebar": true,
+    "topbar": true,
+    "search": true,
+    "toc": true,
+    "reading_aid": false,
+    "page_navigation": true
+  },
+  "assets": [
+    { "source": "images", "dest": "images" }
+  ],
+  "home": {
+    "eyebrow": "DOCS / C++20",
+    "title": "第一行标题\n第二行标题",
+    "description": "首页简介。",
+    "primary_label": "快速开始",
+    "primary_href": "guide/start/",
+    "sample": {
+      "title": "hello.cpp",
+      "language": "cpp",
+      "source": "examples/hello.cpp",
+      "note": "完整示例"
+    }
+  },
+  "nav": [
+    {
+      "title": "开始使用",
+      "description": "先了解基本概念。",
+      "items": [
+        {
+          "title": "快速开始",
+          "description": "一分钟完成第一个示例。",
+          "source": "docs/start.md",
+          "route": "guide/start/"
+        }
+      ]
+    },
+    {
+      "title": "API 参考",
+      "items": [
+        {
+          "title": "API",
+          "source": "docs/api.md",
+          "route": "api/",
+          "split_chapters": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+清单中的路径都相对于 `site.json` 所在目录。每个页面输出到 `route/index.html`，同时复制一份 `index.md` 作为复制/下载入口；`split_chapters: true` 会复用 `###chapter:` 指令，把总览输出到基础路由，并将各章输出到指定 slug 或 `1/`、`2/` 等子路由。章节指令的第三段是可选 slug：`###chapter: 名称 | 简介 | custom-slug`。`assets` 中的目录会原样复制，Markdown 内指向清单页面的 `.md` 链接也会改写到对应路由。搜索索引按 `build.search.shard_size` 分片，页面首次搜索时才加载，并按字段权重与前缀匹配排序；同时保留合并版 `search.json`。
+
+文档不需要分组时，可省略 `nav`，直接提供 `"pages": [...]`；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。
+
+导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.md2html-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
+
+`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/md2html/runtime-&lt;hash&gt;.css|js`，避免每一页重复内嵌。
+
+`layout: "docs"` 只是可选的布局预设。`components` 可逐项选择 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`；未指定的组件保持该预设的默认值。不提供 `home` 时不会擅自生成首页；若需要完全自定义首页内容，可写 `"home": { "source": "docs/home.md" }`，它会按普通 Markdown 转换，而不是套 Hero 模板。
+
+多语言和版本文档通过 `variants` 建模，每个 variant 可覆盖 `title`、`home`、`nav` / `pages`、`lang` 与 `ui_lang`，并输出到自己的 `prefix`：
+
+```json
+{
+  "variants": [
+    { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN" },
+    { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
+    { "id": "zh-v2", "locale": "zh", "locale_label": "简体中文", "version": "v2", "version_label": "v2", "prefix": "v2/zh/", "lang": "zh-CN" }
+  ]
+}
+```
+
+有多个语言或版本时，顶栏会生成对应选择器；搜索索引会把全部 variant 合并进去，而上一篇/下一篇只在当前 variant 内流转。
+
+要完全接管 HTML 结构，将 `layout` 设为 `"custom"`，并在 `templates` 中指定调用者自己的页面模板（以及启用首页时的首页模板）：
+
+```json
+{
+  "layout": "custom",
+  "templates": {
+    "page": "templates/page.html",
+    "home": "templates/home.html"
+  },
+  "styles": ["theme/custom.css"],
+  "scripts": ["theme/custom.js"]
+}
+```
+
+模板按字面替换双花括号占位符，页面模板可使用：`TITLE`、`PAGE_TITLE`、`DESCRIPTION`、`ROOT`、`ROUTE`、`SIDEBAR`、`TOPBAR`、`CONTENT`、`PREVNEXT`、`TOC`、`RAW_SOURCE`、`FOOTER`、`STYLES`、`SCRIPTS`（以及对应的 `EXTRA_STYLES`、`EXTRA_SCRIPTS`、`SEARCH_SCRIPT`）。首页模板使用 `HOME_CONTENT`。模板不写某个占位符，就不会把该部件塞进页面；`STYLES` / `SCRIPTS` 也可省略，完全使用自己的资源。`styles` 与 `scripts` 会复制到输出目录，并使用相对页面根目录的路径。
+
+## 自定义区块
+
+除标准 Markdown 外，还支持几种语义化区块（用 `###block_*_start` / `###block_*_end` 包裹）：
+
+- `green` / `orange` / `red`：带左侧色条的提示 / 警告 / 危险区块；
+- `list` + `item`：自动排成响应式网格的**特性卡片**；
+- `ul`：渲染成简洁的无序列表。
+
+示例：
+
+```markdown
+###block_green_start
+绿色提示：一段成功的说明。
+###block_green_end
+```
+
+## 工作原理
+
+1. 先按 `###chapter:` 指令把文档切分为前言与各章节（忽略代码块内的同名行）；
+2. 每个片段内：先高亮围栏代码块并替换为占位符；
+3. 处理自定义区块（可嵌套），内部内容递归转换；
+4. 用 Python-Markdown 转换剩余 Markdown；
+5. 用 BeautifulSoup 给标题加锚点、生成大纲树、改写 `.md` 链接；
+6. 套用内置 HTML 模板（内联 CSS/JS），章节模式下额外生成索引页与章节页。
+
+## 项目结构
+
+```text
+md2html/
+├── mdapi2html.py     # 主程序（单文件）
+├── README.md         # 本文件（中文）
+├── README.en.md      # 英文说明
+├── README.html       # 由本工具生成的文档（中文）
+├── README.en.html    # 由本工具生成的文档（英文）
+├── docs/             # API 与配置参考（中英双语）
+├── docs-site/        # 当前在线文档站的站点配置与示例
+├── tests/            # 站点构建与兼容性回归测试
+└── LICENSE           # GPL-2.0
+```
+
+## 许可证
+
+本项目采用 **GPL-2.0** 许可证，详见 [LICENSE](LICENSE)。
+</pre></div></div><div class="site-prose">
+<blockquote>
+<p>一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。</p>
+<p>语言：<strong>简体中文</strong> · <a href="../../en/guide/overview/index.html">English</a></p>
+</blockquote>
+<p>把 <code>.md</code> 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，<strong>可以按章节拆分成多页</strong>，并且文档之间的链接会自动从 <code>.md</code> 改写为 <code>.html</code>。</p>
+<p><strong>在线文档（推荐阅读）：</strong> <a href="https://zhc9968.github.io/md2html/">https://zhc9968.github.io/md2html/</a></p>
+<ul>
+<li>
+<p>API 与配置参考：<a href="../../api/index.html">中文</a> · <a href="../../en/api/index.html">English</a>（在线：<a href="https://zhc9968.github.io/md2html/api/">https://zhc9968.github.io/md2html/api/</a>）</p>
+</li>
+<li>
+<p>仓库：GitHub <a href="https://github.com/zhc9968/md2html">https://github.com/zhc9968/md2html</a> · Gitee <a href="https://gitee.com/zhc9968/md2html">https://gitee.com/zhc9968/md2html</a></p>
+</li>
+<li>许可证：GPL-2.0</li>
+</ul>
+<h2 id="特性">特性</h2>
+<ul>
+<li><strong>自动大纲（本页总览）</strong>：自动提取 <code>h1</code>–<code>h3</code> 标题生成侧边目录，<strong>按标题层级缩进</strong>，随页面滚动<strong>高亮当前章节并自动滚动到可见位置</strong>，点击平滑跳转；每一级都<strong>可单独折叠</strong>，折叠状态会被记住。窄屏时自动折叠，给正文让位。</li>
+<li><strong>章节化（多页文档）</strong>：用一个指令 <code>###chapter:</code> 就能把一篇长文拆成多个章节页，自动生成索引页、章节预览卡片、侧边章节列表，以及<strong>上一章 / 下一章跳转框</strong>。</li>
+<li><strong>可组合的多页文档工具</strong>：<code>--site site.json</code> 只规定页面、路由和资源的数据模型；布局预设、每个部件、首页内容和 HTML 模板都由调用者选择。内置 <code>docs</code> 预设沿用原有蓝色主题、字体与代码块样式，也可完全换成调用者自己的模板和 CSS/JS。</li>
+<li><strong>主题切换</strong>：右上角一键在<strong>浅色 / 深色</strong>之间切换，选择会写入 <code>localStorage</code>，下次打开保持；未选择时跟随系统 <code>prefers-color-scheme</code>。</li>
+<li><strong>兼容文件跳转</strong>：文档里写 <code>[看这里](api.md#某个小节)</code>，转换后会自动变成 <code>api.html#某个小节</code>。配合 <code>--all</code> 可以把整个目录一次性转成可互相跳转的 HTML 站点。</li>
+<li><strong>代码高亮 + 复制</strong>：基于 Pygments；每个代码块右上角有「复制」按钮，悬停时<strong>放大高亮</strong>，点击后提示「已复制」。</li>
+<li><strong>阅读辅助（面向 AI）</strong>：每个页面 / 章节顶部都有一个可折叠的「阅读辅助」框，展开即可查看<strong>本页原始 Markdown 源码</strong>；同时页面顶部内嵌一段<strong>对 AI 智能体的隐藏提示</strong>，引导 AI 直接读取该原始内容，用更低的噪声快速理解内容。</li>
+<li><strong>顶部统一搜索</strong>：所有页共享一个搜索框，自动生成 <code>&lt;文档名&gt;.search.json</code> 索引，跨章节按标题/正文搜索；结果直达对应章节锚点。</li>
+<li><strong>完整 Markdown 入口</strong>：章节化文档的索引页提供“查看完整 Markdown”，同时把源文件复制为 <code>&lt;文档名&gt;.md</code>，可直接阅读/下载完整原文。</li>
+<li><strong>中英文模式</strong>：<code>--lang zh|en</code> 切换界面文案（目录、章节、本页总览、上一章/下一章、复制等）。</li>
+</ul>
+<h2 id="安装依赖">安装依赖</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-dc0cf72d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
+</pre></div>
+<pre id="code-dc0cf72d" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+</div>
+<h2 id="快速开始">快速开始</h2>
+<p>转换单个文件：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-a08e42fb', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
+</pre></div>
+<pre id="code-a08e42fb" style="display: none;">python mdapi2html.py input.md output.html</pre>
+</div>
+<p>输出的 <code>output.html</code> 已包含内联的 CSS / JS，<strong>无需任何外部资源</strong>，直接双击或丢到静态服务器即可。</p>
+<h2 id="章节化文档">章节化文档</h2>
+<p>在一篇 Markdown 里用下面的指令划分章节（一行一个，忽略代码块内的同名内容）：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">markdown</span>
+<button class="copy-btn" onclick="copyCode('code-9669eb33', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="gh"># 我的文档</span>
+
+这里是前言，会显示在索引页顶部。
+
+<span class="gu">###chapter: 第一章名称 | 一句话简介</span>
+<span class="gu">## 小节 A</span>
+正文……
+
+<span class="gu">###chapter: 第二章名称 | 另一句简介</span>
+<span class="gu">## 小节 B</span>
+正文……
+</pre></div>
+<pre id="code-9669eb33" style="display: none;"># 我的文档
+
+这里是前言，会显示在索引页顶部。
+
+###chapter: 第一章名称 | 一句话简介
+## 小节 A
+正文……
+
+###chapter: 第二章名称 | 另一句简介
+## 小节 B
+正文……</pre>
+</div>
+<p>执行 <code>python mdapi2html.py guide.md guide.html</code> 会生成：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">text</span>
+<button class="copy-btn" onclick="copyCode('code-54cc8b4d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>guide.html       # 索引页：前言 + 章节预览卡片
+guide.1.html     # 第 1 章
+guide.2.html     # 第 2 章
+...
+</pre></div>
+<pre id="code-54cc8b4d" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
+guide.1.html     # 第 1 章
+guide.2.html     # 第 2 章
+...</pre>
+</div>
+<p>每个章节页都带：面包屑、页头（序号/名称/简介）、左侧章节列表、本页大纲、底部上一章/下一章跳转框。</p>
+<h2 id="命令行参数">命令行参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input</code></td>
+<td>输入 Markdown 文件，或目录（目录等价于 <code>--all</code>）</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>输出 HTML 文件</td>
+</tr>
+<tr>
+<td><code>--toc-depth N</code></td>
+<td>大纲提取层级，默认 <code>3</code>（即 h1–h3）</td>
+</tr>
+<tr>
+<td><code>--theme light\|dark\|auto</code></td>
+<td>默认主题，默认 <code>light</code></td>
+</tr>
+<tr>
+<td><code>--lang zh\|en</code></td>
+<td>界面文案语言，默认 <code>zh</code></td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>批量转换目录下所有 <code>.md</code> / <code>.markdown</code></td>
+</tr>
+<tr>
+<td><code>--outdir DIR</code></td>
+<td>批量模式下的输出目录（保持相对目录结构）</td>
+</tr>
+<tr>
+<td><code>--site SITE_JSON</code></td>
+<td>从 JSON 清单构建完整多页文档站；可与 <code>--outdir</code> 搭配</td>
+</tr>
+</tbody>
+</table>
+<h2 id="批量转换生成可互相跳转的文档站点">批量转换：生成可互相跳转的文档站点</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">text</span>
+<button class="copy-btn" onclick="copyCode('code-99b3d968', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>docs/
+├── README.md        # 里面写着 [API 文档](api.md)
+└── api.md
+</pre></div>
+<pre id="code-99b3d968" style="display: none;">docs/
+├── README.md        # 里面写着 [API 文档](api.md)
+└── api.md</pre>
+</div>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-ab2903aa', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
+</pre></div>
+<pre id="code-ab2903aa" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
+</div>
+<p>所有指向 <code>api.md</code> 的链接都会被改写成 <code>api.html</code>，带锚点的 <code>api.md#标题</code> 也会保留锚点。</p>
+<h2 id="多页文档站模式">多页文档站模式</h2>
+<p><code>--all</code> 适合批量转换若干独立单页。<code>--site</code> 的职责是读取调用者提供的页面、路由、资源和可选布局，不会要求 API 文档必须长成某个固定样子：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">bash</span>
+<button class="copy-btn" onclick="copyCode('code-8b778d80', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
+</pre></div>
+<pre id="code-8b778d80" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
+</div>
+<p>清单示例：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-8eb52b87', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Product"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"产品文档"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"build"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"toc_depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"strict"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"clean"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"shared_runtime"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"search"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"shard_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"weights"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"reading_aid"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"code_wrap"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"motion"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"markdown"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"footnotes"</span><span class="p">,</span><span class="w"> </span><span class="s2">"def_list"</span><span class="p">,</span><span class="w"> </span><span class="s2">"attr_list"</span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"repo_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/example/project"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"components"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"sidebar"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"topbar"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"search"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"toc"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reading_aid"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"page_navigation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"assets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"images"</span><span class="p">,</span><span class="w"> </span><span class="nt">"dest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"images"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"eyebrow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DOCS / C++20"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"第一行标题\n第二行标题"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"首页简介。"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"primary_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"快速开始"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"primary_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guide/start/"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"sample"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hello.cpp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"examples/hello.cpp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"完整示例"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"nav"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"开始使用"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"先了解基本概念。"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"快速开始"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"一分钟完成第一个示例。"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/start.md"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guide/start/"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API 参考"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/api.md"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"route"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api/"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"split_chapters"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-8eb52b87" style="display: none;">{
+  "title": "My Product",
+  "description": "产品文档",
+  "version": "v1.0",
+  "build": {
+    "theme": "light",
+    "lang": "zh",
+    "toc_depth": 3,
+    "strict": true,
+    "clean": true,
+    "shared_runtime": true,
+    "search": {
+      "shard_size": 120,
+      "prefix": true,
+      "weights": { "title": 10, "page": 4, "group": 2, "text": 1 }
+    }
+  },
+  "settings": {
+    "reading_aid": false,
+    "code_wrap": false,
+    "motion": true
+  },
+  "markdown": {
+    "extensions": ["footnotes", "def_list", "attr_list"]
+  },
+  "repo_url": "https://github.com/example/project",
+  "layout": "docs",
+  "components": {
+    "sidebar": true,
+    "topbar": true,
+    "search": true,
+    "toc": true,
+    "reading_aid": false,
+    "page_navigation": true
+  },
+  "assets": [
+    { "source": "images", "dest": "images" }
+  ],
+  "home": {
+    "eyebrow": "DOCS / C++20",
+    "title": "第一行标题\n第二行标题",
+    "description": "首页简介。",
+    "primary_label": "快速开始",
+    "primary_href": "guide/start/",
+    "sample": {
+      "title": "hello.cpp",
+      "language": "cpp",
+      "source": "examples/hello.cpp",
+      "note": "完整示例"
+    }
+  },
+  "nav": [
+    {
+      "title": "开始使用",
+      "description": "先了解基本概念。",
+      "items": [
+        {
+          "title": "快速开始",
+          "description": "一分钟完成第一个示例。",
+          "source": "docs/start.md",
+          "route": "guide/start/"
+        }
+      ]
+    },
+    {
+      "title": "API 参考",
+      "items": [
+        {
+          "title": "API",
+          "source": "docs/api.md",
+          "route": "api/",
+          "split_chapters": true
+        }
+      ]
+    }
+  ]
+}</pre>
+</div>
+<p>清单中的路径都相对于 <code>site.json</code> 所在目录。每个页面输出到 <code>route/index.html</code>，同时复制一份 <code>index.md</code> 作为复制/下载入口；<code>split_chapters: true</code> 会复用 <code>###chapter:</code> 指令，把总览输出到基础路由，并将各章输出到指定 slug 或 <code>1/</code>、<code>2/</code> 等子路由。章节指令的第三段是可选 slug：<code>###chapter: 名称 | 简介 | custom-slug</code>。<code>assets</code> 中的目录会原样复制，Markdown 内指向清单页面的 <code>.md</code> 链接也会改写到对应路由。搜索索引按 <code>build.search.shard_size</code> 分片，页面首次搜索时才加载，并按字段权重与前缀匹配排序；同时保留合并版 <code>search.json</code>。</p>
+<p>文档不需要分组时，可省略 <code>nav</code>，直接提供 <code>"pages": [...]</code>；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。</p>
+<p>导航项可以有任意深度的 <code>children</code>；只写 <code>children</code> 的节点会作为侧栏分组标题，不强行生成页面。<code>build</code> 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：<code>theme</code>、<code>lang</code>、<code>toc_depth</code>、<code>out_dir</code>、<code>variables</code>、<code>strict</code>、<code>clean</code>、<code>shared_runtime</code>。<code>markdown.extensions</code> / <code>markdown.configs</code> 直接传给 Python-Markdown，<code>tables</code> 始终保留。<code>clean</code> 依据 <code>.md2html-manifest.json</code> 只清理上次由生成器创建、本次不再产生的文件；<code>strict</code> 或 <code>--check</code> 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。</p>
+<p><code>settings</code> 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。<code>build.shared_runtime</code> 默认开启，公共 CSS/JS 会输出到 <code>assets/md2html/runtime-&lt;hash&gt;.css|js</code>，避免每一页重复内嵌。</p>
+<p><code>layout: "docs"</code> 只是可选的布局预设。<code>components</code> 可逐项选择 <code>sidebar</code>、<code>topbar</code>、<code>search</code>、<code>theme</code>、<code>settings</code>、<code>variant_switcher</code>、<code>toc</code>、<code>reading_aid</code>、<code>page_actions</code>、<code>page_navigation</code>、<code>footer</code>、<code>back_to_top</code>；未指定的组件保持该预设的默认值。不提供 <code>home</code> 时不会擅自生成首页；若需要完全自定义首页内容，可写 <code>"home": { "source": "docs/home.md" }</code>，它会按普通 Markdown 转换，而不是套 Hero 模板。</p>
+<p>多语言和版本文档通过 <code>variants</code> 建模，每个 variant 可覆盖 <code>title</code>、<code>home</code>、<code>nav</code> / <code>pages</code>、<code>lang</code> 与 <code>ui_lang</code>，并输出到自己的 <code>prefix</code>：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-0a5ed2cc', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh-v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh"</span><span class="p">,</span><span class="w"> </span><span class="nt">"locale_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"简体中文"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1/zh/"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh-CN"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en-v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span><span class="w"> </span><span class="nt">"locale_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"English"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1/en/"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ui_lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh-v2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh"</span><span class="p">,</span><span class="w"> </span><span class="nt">"locale_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"简体中文"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v2/zh/"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zh-CN"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-0a5ed2cc" style="display: none;">{
+  "variants": [
+    { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN" },
+    { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
+    { "id": "zh-v2", "locale": "zh", "locale_label": "简体中文", "version": "v2", "version_label": "v2", "prefix": "v2/zh/", "lang": "zh-CN" }
+  ]
+}</pre>
+</div>
+<p>有多个语言或版本时，顶栏会生成对应选择器；搜索索引会把全部 variant 合并进去，而上一篇/下一篇只在当前 variant 内流转。</p>
+<p>要完全接管 HTML 结构，将 <code>layout</code> 设为 <code>"custom"</code>，并在 <code>templates</code> 中指定调用者自己的页面模板（以及启用首页时的首页模板）：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">json</span>
+<button class="copy-btn" onclick="copyCode('code-46c604df', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"templates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="s2">"templates/page.html"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"home"</span><span class="p">:</span><span class="w"> </span><span class="s2">"templates/home.html"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"styles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.css"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<pre id="code-46c604df" style="display: none;">{
+  "layout": "custom",
+  "templates": {
+    "page": "templates/page.html",
+    "home": "templates/home.html"
+  },
+  "styles": ["theme/custom.css"],
+  "scripts": ["theme/custom.js"]
+}</pre>
+</div>
+<p>模板按字面替换双花括号占位符，页面模板可使用：<code>TITLE</code>、<code>PAGE_TITLE</code>、<code>DESCRIPTION</code>、<code>ROOT</code>、<code>ROUTE</code>、<code>SIDEBAR</code>、<code>TOPBAR</code>、<code>CONTENT</code>、<code>PREVNEXT</code>、<code>TOC</code>、<code>RAW_SOURCE</code>、<code>FOOTER</code>、<code>STYLES</code>、<code>SCRIPTS</code>（以及对应的 <code>EXTRA_STYLES</code>、<code>EXTRA_SCRIPTS</code>、<code>SEARCH_SCRIPT</code>）。首页模板使用 <code>HOME_CONTENT</code>。模板不写某个占位符，就不会把该部件塞进页面；<code>STYLES</code> / <code>SCRIPTS</code> 也可省略，完全使用自己的资源。<code>styles</code> 与 <code>scripts</code> 会复制到输出目录，并使用相对页面根目录的路径。</p>
+<h2 id="自定义区块">自定义区块</h2>
+<p>除标准 Markdown 外，还支持几种语义化区块（用 <code>###block_*_start</code> / <code>###block_*_end</code> 包裹）：</p>
+<ul>
+<li><code>green</code> / <code>orange</code> / <code>red</code>：带左侧色条的提示 / 警告 / 危险区块；</li>
+<li><code>list</code> + <code>item</code>：自动排成响应式网格的<strong>特性卡片</strong>；</li>
+<li><code>ul</code>：渲染成简洁的无序列表。</li>
+</ul>
+<p>示例：</p>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">markdown</span>
+<button class="copy-btn" onclick="copyCode('code-1e57a7ca', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
+绿色提示：一段成功的说明。
+<span class="gu">###block_green_end</span>
+</pre></div>
+<pre id="code-1e57a7ca" style="display: none;"><div class="green">
+<p>绿色提示：一段成功的说明。</p>
+</div></pre>
+</div>
+<h2 id="工作原理">工作原理</h2>
+<ol>
+<li>先按 <code>###chapter:</code> 指令把文档切分为前言与各章节（忽略代码块内的同名行）；</li>
+<li>每个片段内：先高亮围栏代码块并替换为占位符；</li>
+<li>处理自定义区块（可嵌套），内部内容递归转换；</li>
+<li>用 Python-Markdown 转换剩余 Markdown；</li>
+<li>用 BeautifulSoup 给标题加锚点、生成大纲树、改写 <code>.md</code> 链接；</li>
+<li>套用内置 HTML 模板（内联 CSS/JS），章节模式下额外生成索引页与章节页。</li>
+</ol>
+<h2 id="项目结构">项目结构</h2>
+<div class="code-container">
+<div class="code-header">
+<span class="code-language">text</span>
+<button class="copy-btn" onclick="copyCode('code-a663a71f', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+</div>
+<div class="highlight"><pre><span></span>md2html/
+├── mdapi2html.py     # 主程序（单文件）
+├── README.md         # 本文件（中文）
+├── README.en.md      # 英文说明
+├── README.html       # 由本工具生成的文档（中文）
+├── README.en.html    # 由本工具生成的文档（英文）
+├── docs/             # API 与配置参考（中英双语）
+├── docs-site/        # 当前在线文档站的站点配置与示例
+├── tests/            # 站点构建与兼容性回归测试
+└── LICENSE           # GPL-2.0
+</pre></div>
+<pre id="code-a663a71f" style="display: none;">md2html/
+├── mdapi2html.py     # 主程序（单文件）
+├── README.md         # 本文件（中文）
+├── README.en.md      # 英文说明
+├── README.html       # 由本工具生成的文档（中文）
+├── README.en.html    # 由本工具生成的文档（英文）
+├── docs/             # API 与配置参考（中英双语）
+├── docs-site/        # 当前在线文档站的站点配置与示例
+├── tests/            # 站点构建与兼容性回归测试
+└── LICENSE           # GPL-2.0</pre>
+</div>
+<h2 id="许可证">许可证</h2>
+<p>本项目采用 <strong>GPL-2.0</strong> 许可证，详见 <a href="../../LICENSE/.">LICENSE</a>。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="next next-only" href="../../api/index.html"><small>下一篇 &#8594;</small><strong>API 与配置参考</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-title">本页目录</div><ul class="toc-list"><li class="toc-item" data-toc="特性"><div class="toc-row"><a href="#特性" data-target="特性">特性</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="安装依赖"><div class="toc-row"><a href="#安装依赖" data-target="安装依赖">安装依赖</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="快速开始"><div class="toc-row"><a href="#快速开始" data-target="快速开始">快速开始</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="章节化文档"><div class="toc-row"><a href="#章节化文档" data-target="章节化文档">章节化文档</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="命令行参数"><div class="toc-row"><a href="#命令行参数" data-target="命令行参数">命令行参数</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="批量转换生成可互相跳转的文档站点"><div class="toc-row"><a href="#批量转换生成可互相跳转的文档站点" data-target="批量转换生成可互相跳转的文档站点">批量转换：生成可互相跳转的文档站点</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="多页文档站模式"><div class="toc-row"><a href="#多页文档站模式" data-target="多页文档站模式">多页文档站模式</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="自定义区块"><div class="toc-row"><a href="#自定义区块" data-target="自定义区块">自定义区块</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="工作原理"><div class="toc-row"><a href="#工作原理" data-target="工作原理">工作原理</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="项目结构"><div class="toc-row"><a href="#项目结构" data-target="项目结构">项目结构</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="许可证"><div class="toc-row"><a href="#许可证" data-target="许可证">许可证</a><span class="toc-caret-space"></span></div></li></ul></aside></div></article>
+            </main>
+            <footer class="site-footer">
+                <span>md2html</span>
+                <span>由 md2html 生成</span>
+            </footer>
+        </div>
+    </div>
+    <button class="site-back-top" id="siteBackTop" type="button" title="返回顶部" aria-label="返回顶部">&#8593;</button>
+<pre class="site-raw-source" id="siteRawSource"># mdapi2html
+
+&gt; 一个单文件的 Markdown → HTML 转换器，专为 API 文档和项目说明设计。
+
+&gt; 语言：**简体中文** · [English](README.en.md)
+
+把 `.md` 变成一套漂亮、可交互、能互相跳转的 HTML 文档：自动生成侧边大纲、支持深浅主题切换、代码高亮一键复制，**可以按章节拆分成多页**，并且文档之间的链接会自动从 `.md` 改写为 `.html`。
+
+**在线文档（推荐阅读）：** &lt;https://zhc9968.github.io/md2html/&gt;
+
+- API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：&lt;https://zhc9968.github.io/md2html/api/&gt;）
+
+- 仓库：GitHub &lt;https://github.com/zhc9968/md2html&gt; · Gitee &lt;https://gitee.com/zhc9968/md2html&gt;
+- 许可证：GPL-2.0
+
+## 特性
+
+- **自动大纲（本页总览）**：自动提取 `h1`–`h3` 标题生成侧边目录，**按标题层级缩进**，随页面滚动**高亮当前章节并自动滚动到可见位置**，点击平滑跳转；每一级都**可单独折叠**，折叠状态会被记住。窄屏时自动折叠，给正文让位。
+- **章节化（多页文档）**：用一个指令 `###chapter:` 就能把一篇长文拆成多个章节页，自动生成索引页、章节预览卡片、侧边章节列表，以及**上一章 / 下一章跳转框**。
+- **可组合的多页文档工具**：`--site site.json` 只规定页面、路由和资源的数据模型；布局预设、每个部件、首页内容和 HTML 模板都由调用者选择。内置 `docs` 预设沿用原有蓝色主题、字体与代码块样式，也可完全换成调用者自己的模板和 CSS/JS。
+- **主题切换**：右上角一键在**浅色 / 深色**之间切换，选择会写入 `localStorage`，下次打开保持；未选择时跟随系统 `prefers-color-scheme`。
+- **兼容文件跳转**：文档里写 `[看这里](api.md#某个小节)`，转换后会自动变成 `api.html#某个小节`。配合 `--all` 可以把整个目录一次性转成可互相跳转的 HTML 站点。
+- **代码高亮 + 复制**：基于 Pygments；每个代码块右上角有「复制」按钮，悬停时**放大高亮**，点击后提示「已复制」。
+- **阅读辅助（面向 AI）**：每个页面 / 章节顶部都有一个可折叠的「阅读辅助」框，展开即可查看**本页原始 Markdown 源码**；同时页面顶部内嵌一段**对 AI 智能体的隐藏提示**，引导 AI 直接读取该原始内容，用更低的噪声快速理解内容。
+- **顶部统一搜索**：所有页共享一个搜索框，自动生成 `&lt;文档名&gt;.search.json` 索引，跨章节按标题/正文搜索；结果直达对应章节锚点。
+- **完整 Markdown 入口**：章节化文档的索引页提供“查看完整 Markdown”，同时把源文件复制为 `&lt;文档名&gt;.md`，可直接阅读/下载完整原文。
+- **中英文模式**：`--lang zh|en` 切换界面文案（目录、章节、本页总览、上一章/下一章、复制等）。
+
+## 安装依赖
+
+```bash
+pip install markdown pygments beautifulsoup4
+```
+
+## 快速开始
+
+转换单个文件：
+
+```bash
+python mdapi2html.py input.md output.html
+```
+
+输出的 `output.html` 已包含内联的 CSS / JS，**无需任何外部资源**，直接双击或丢到静态服务器即可。
+
+## 章节化文档
+
+在一篇 Markdown 里用下面的指令划分章节（一行一个，忽略代码块内的同名内容）：
+
+```markdown
+# 我的文档
+
+这里是前言，会显示在索引页顶部。
+
+###chapter: 第一章名称 | 一句话简介
+## 小节 A
+正文……
+
+###chapter: 第二章名称 | 另一句简介
+## 小节 B
+正文……
+```
+
+执行 `python mdapi2html.py guide.md guide.html` 会生成：
+
+```text
+guide.html       # 索引页：前言 + 章节预览卡片
+guide.1.html     # 第 1 章
+guide.2.html     # 第 2 章
+...
+```
+
+每个章节页都带：面包屑、页头（序号/名称/简介）、左侧章节列表、本页大纲、底部上一章/下一章跳转框。
+
+## 命令行参数
+
+| 参数 | 说明 |
+| --- | --- |
+| `input` | 输入 Markdown 文件，或目录（目录等价于 `--all`） |
+| `output` | 输出 HTML 文件 |
+| `--toc-depth N` | 大纲提取层级，默认 `3`（即 h1–h3） |
+| `--theme light\|dark\|auto` | 默认主题，默认 `light` |
+| `--lang zh\|en` | 界面文案语言，默认 `zh` |
+| `--all` | 批量转换目录下所有 `.md` / `.markdown` |
+| `--outdir DIR` | 批量模式下的输出目录（保持相对目录结构） |
+| `--site SITE_JSON` | 从 JSON 清单构建完整多页文档站；可与 `--outdir` 搭配 |
+
+## 批量转换：生成可互相跳转的文档站点
+
+```text
+docs/
+├── README.md        # 里面写着 [API 文档](api.md)
+└── api.md
+```
+
+```bash
+python mdapi2html.py --all docs/ --outdir site/
+```
+
+所有指向 `api.md` 的链接都会被改写成 `api.html`，带锚点的 `api.md#标题` 也会保留锚点。
+
+## 多页文档站模式
+
+`--all` 适合批量转换若干独立单页。`--site` 的职责是读取调用者提供的页面、路由、资源和可选布局，不会要求 API 文档必须长成某个固定样子：
+
+```bash
+python mdapi2html.py --site site.json --outdir dist/
+```
+
+清单示例：
+
+```json
+{
+  "title": "My Product",
+  "description": "产品文档",
+  "version": "v1.0",
+  "build": {
+    "theme": "light",
+    "lang": "zh",
+    "toc_depth": 3,
+    "strict": true,
+    "clean": true,
+    "shared_runtime": true,
+    "search": {
+      "shard_size": 120,
+      "prefix": true,
+      "weights": { "title": 10, "page": 4, "group": 2, "text": 1 }
+    }
+  },
+  "settings": {
+    "reading_aid": false,
+    "code_wrap": false,
+    "motion": true
+  },
+  "markdown": {
+    "extensions": ["footnotes", "def_list", "attr_list"]
+  },
+  "repo_url": "https://github.com/example/project",
+  "layout": "docs",
+  "components": {
+    "sidebar": true,
+    "topbar": true,
+    "search": true,
+    "toc": true,
+    "reading_aid": false,
+    "page_navigation": true
+  },
+  "assets": [
+    { "source": "images", "dest": "images" }
+  ],
+  "home": {
+    "eyebrow": "DOCS / C++20",
+    "title": "第一行标题\n第二行标题",
+    "description": "首页简介。",
+    "primary_label": "快速开始",
+    "primary_href": "guide/start/",
+    "sample": {
+      "title": "hello.cpp",
+      "language": "cpp",
+      "source": "examples/hello.cpp",
+      "note": "完整示例"
+    }
+  },
+  "nav": [
+    {
+      "title": "开始使用",
+      "description": "先了解基本概念。",
+      "items": [
+        {
+          "title": "快速开始",
+          "description": "一分钟完成第一个示例。",
+          "source": "docs/start.md",
+          "route": "guide/start/"
+        }
+      ]
+    },
+    {
+      "title": "API 参考",
+      "items": [
+        {
+          "title": "API",
+          "source": "docs/api.md",
+          "route": "api/",
+          "split_chapters": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+清单中的路径都相对于 `site.json` 所在目录。每个页面输出到 `route/index.html`，同时复制一份 `index.md` 作为复制/下载入口；`split_chapters: true` 会复用 `###chapter:` 指令，把总览输出到基础路由，并将各章输出到指定 slug 或 `1/`、`2/` 等子路由。章节指令的第三段是可选 slug：`###chapter: 名称 | 简介 | custom-slug`。`assets` 中的目录会原样复制，Markdown 内指向清单页面的 `.md` 链接也会改写到对应路由。搜索索引按 `build.search.shard_size` 分片，页面首次搜索时才加载，并按字段权重与前缀匹配排序；同时保留合并版 `search.json`。
+
+文档不需要分组时，可省略 `nav`，直接提供 `"pages": [...]`；生成器会把它当作一份平铺页面清单，而不是强迫调用者先设计分组。
+
+导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.md2html-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
+
+`settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/md2html/runtime-&lt;hash&gt;.css|js`，避免每一页重复内嵌。
+
+`layout: "docs"` 只是可选的布局预设。`components` 可逐项选择 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`；未指定的组件保持该预设的默认值。不提供 `home` 时不会擅自生成首页；若需要完全自定义首页内容，可写 `"home": { "source": "docs/home.md" }`，它会按普通 Markdown 转换，而不是套 Hero 模板。
+
+多语言和版本文档通过 `variants` 建模，每个 variant 可覆盖 `title`、`home`、`nav` / `pages`、`lang` 与 `ui_lang`，并输出到自己的 `prefix`：
+
+```json
+{
+  "variants": [
+    { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN" },
+    { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
+    { "id": "zh-v2", "locale": "zh", "locale_label": "简体中文", "version": "v2", "version_label": "v2", "prefix": "v2/zh/", "lang": "zh-CN" }
+  ]
+}
+```
+
+有多个语言或版本时，顶栏会生成对应选择器；搜索索引会把全部 variant 合并进去，而上一篇/下一篇只在当前 variant 内流转。
+
+要完全接管 HTML 结构，将 `layout` 设为 `"custom"`，并在 `templates` 中指定调用者自己的页面模板（以及启用首页时的首页模板）：
+
+```json
+{
+  "layout": "custom",
+  "templates": {
+    "page": "templates/page.html",
+    "home": "templates/home.html"
+  },
+  "styles": ["theme/custom.css"],
+  "scripts": ["theme/custom.js"]
+}
+```
+
+模板按字面替换双花括号占位符，页面模板可使用：`TITLE`、`PAGE_TITLE`、`DESCRIPTION`、`ROOT`、`ROUTE`、`SIDEBAR`、`TOPBAR`、`CONTENT`、`PREVNEXT`、`TOC`、`RAW_SOURCE`、`FOOTER`、`STYLES`、`SCRIPTS`（以及对应的 `EXTRA_STYLES`、`EXTRA_SCRIPTS`、`SEARCH_SCRIPT`）。首页模板使用 `HOME_CONTENT`。模板不写某个占位符，就不会把该部件塞进页面；`STYLES` / `SCRIPTS` 也可省略，完全使用自己的资源。`styles` 与 `scripts` 会复制到输出目录，并使用相对页面根目录的路径。
+
+## 自定义区块
+
+除标准 Markdown 外，还支持几种语义化区块（用 `###block_*_start` / `###block_*_end` 包裹）：
+
+- `green` / `orange` / `red`：带左侧色条的提示 / 警告 / 危险区块；
+- `list` + `item`：自动排成响应式网格的**特性卡片**；
+- `ul`：渲染成简洁的无序列表。
+
+示例：
+
+```markdown
+###block_green_start
+绿色提示：一段成功的说明。
+###block_green_end
+```
+
+## 工作原理
+
+1. 先按 `###chapter:` 指令把文档切分为前言与各章节（忽略代码块内的同名行）；
+2. 每个片段内：先高亮围栏代码块并替换为占位符；
+3. 处理自定义区块（可嵌套），内部内容递归转换；
+4. 用 Python-Markdown 转换剩余 Markdown；
+5. 用 BeautifulSoup 给标题加锚点、生成大纲树、改写 `.md` 链接；
+6. 套用内置 HTML 模板（内联 CSS/JS），章节模式下额外生成索引页与章节页。
+
+## 项目结构
+
+```text
+md2html/
+├── mdapi2html.py     # 主程序（单文件）
+├── README.md         # 本文件（中文）
+├── README.en.md      # 英文说明
+├── README.html       # 由本工具生成的文档（中文）
+├── README.en.html    # 由本工具生成的文档（英文）
+├── docs/             # API 与配置参考（中英双语）
+├── docs-site/        # 当前在线文档站的站点配置与示例
+├── tests/            # 站点构建与兼容性回归测试
+└── LICENSE           # GPL-2.0
+```
+
+## 许可证
+
+本项目采用 **GPL-2.0** 许可证，详见 [LICENSE](LICENSE)。
+</pre>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-d91e371f67.js";</script>
+    <script src="../../assets/md2html/runtime-4d344a8cef.js"></script>
+</body>
+</html>
