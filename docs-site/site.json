@@ -70,25 +70,103 @@
   "nav": [
     {
       "title": "开始使用",
-      "description": "功能、安装、命令和转换规则。",
+      "description": "先完成一次转换，再了解所有命令入口。",
       "items": [
         {
           "title": "完整说明",
           "description": "从单文件转换到可组合的多页文档站。",
           "source": "../README.md",
           "route": "guide/overview/"
+        },
+        {
+          "title": "快速开始",
+          "description": "安装、第一次转换与第一次建站。",
+          "source": "../docs/guide/quick-start.md",
+          "route": "guide/quick-start/"
+        },
+        {
+          "title": "命令行与 Python",
+          "description": "参数、优先级、返回状态和函数入口。",
+          "source": "../docs/guide/cli.md",
+          "route": "guide/cli/"
         }
       ]
     },
     {
-      "title": "参考",
-      "description": "CLI、Python 入口与 JSON 配置模型。",
+      "title": "配置手册",
+      "description": "按字段层次理解站点配置。",
       "items": [
         {
-          "title": "API 与配置参考",
-          "description": "站点清单、构建配置、Markdown、模板和输出契约。",
+          "title": "配置结构总览",
+          "description": "顶层字段、变量和资源映射。",
+          "source": "../docs/config/overview.md",
+          "route": "config/overview/"
+        },
+        {
+          "title": "构建、设置与搜索",
+          "description": "构建开关、浏览器设置与分片检索。",
+          "source": "../docs/config/build.md",
+          "route": "config/build/"
+        },
+        {
+          "title": "页面、导航与首页",
+          "description": "递归树、章节拆分和首页结构。",
+          "source": "../docs/config/navigation.md",
+          "route": "config/navigation/"
+        },
+        {
+          "title": "多语言、版本与模板",
+          "description": "Variant、资源路径和自定义骨架。",
+          "source": "../docs/config/variants.md",
+          "route": "config/variants/"
+        }
+      ]
+    },
+    {
+      "title": "语法手册",
+      "description": "每一种 Markdown 语法的写法与结果。",
+      "items": [
+        {
+          "title": "Markdown 完整语法",
+          "description": "章节、代码、区块、链接与变量。",
+          "source": "../docs/syntax/markdown.md",
+          "route": "syntax/markdown/"
+        }
+      ]
+    },
+    {
+      "title": "实现说明",
+      "description": "生成器真正如何转换、构建和检查。",
+      "items": [
+        {
+          "title": "参考手册总览",
+          "description": "按任务进入完整的配置与实现说明。",
           "source": "../docs/API.md",
           "route": "api/"
+        },
+        {
+          "title": "转换流水线",
+          "description": "章节、代码、区块、Markdown 与目录增强。",
+          "source": "../docs/internals/pipeline.md",
+          "route": "internals/pipeline/"
+        },
+        {
+          "title": "站点构建流程",
+          "description": "Variant、两遍渲染、路由与搜索生成。",
+          "source": "../docs/internals/site-build.md",
+          "route": "internals/site-build/"
+        },
+        {
+          "title": "输出、校验与清理",
+          "description": "构建清单、安全删除和引用检查。",
+          "source": "../docs/internals/output.md",
+          "route": "internals/output/"
+        },
+        {
+          "title": "视觉与 Fluent 动效",
+          "description": "设计变量、渐变态和动效开关。",
+          "source": "../docs/internals/design.md",
+          "route": "internals/design/"
         }
       ]
     }
@@ -147,25 +225,103 @@
       "nav": [
         {
           "title": "Getting started",
-          "description": "Features, installation, commands, and conversion rules.",
+          "description": "Finish one conversion, then learn every entry point.",
           "items": [
             {
               "title": "Full guide",
               "description": "From single-file conversion to composable multi-page docs.",
               "source": "../README.en.md",
               "route": "guide/overview/"
+            },
+            {
+              "title": "Quick start",
+              "description": "Install, convert one file, and build the first site.",
+              "source": "../docs/en/guide/quick-start.md",
+              "route": "guide/quick-start/"
+            },
+            {
+              "title": "CLI and Python",
+              "description": "Flags, precedence, exit behavior, and functions.",
+              "source": "../docs/en/guide/cli.md",
+              "route": "guide/cli/"
             }
           ]
         },
         {
-          "title": "Reference",
-          "description": "CLI, Python entry points, and the JSON configuration model.",
+          "title": "Configuration",
+          "description": "Understand the manifest one layer at a time.",
           "items": [
             {
-              "title": "API and configuration",
-              "description": "Manifest, build settings, Markdown, templates, and output contracts.",
+              "title": "Configuration model",
+              "description": "Top-level fields, variables, and assets.",
+              "source": "../docs/en/config/overview.md",
+              "route": "config/overview/"
+            },
+            {
+              "title": "Build, settings, and search",
+              "description": "Validation, cleanup, browser settings, and shards.",
+              "source": "../docs/en/config/build.md",
+              "route": "config/build/"
+            },
+            {
+              "title": "Pages, navigation, and home",
+              "description": "Recursive trees, chapter slugs, and landing pages.",
+              "source": "../docs/en/config/navigation.md",
+              "route": "config/navigation/"
+            },
+            {
+              "title": "Locales, versions, and templates",
+              "description": "Variants, resource paths, and custom shells.",
+              "source": "../docs/en/config/variants.md",
+              "route": "config/variants/"
+            }
+          ]
+        },
+        {
+          "title": "Syntax",
+          "description": "Every Markdown extension with its syntax and result.",
+          "items": [
+            {
+              "title": "Markdown syntax",
+              "description": "Chapters, code, blocks, links, and variables.",
+              "source": "../docs/en/syntax/markdown.md",
+              "route": "syntax/markdown/"
+            }
+          ]
+        },
+        {
+          "title": "Internals",
+          "description": "How conversion, building, validation, and motion work.",
+          "items": [
+            {
+              "title": "Reference overview",
+              "description": "Choose a manual page by task.",
               "source": "../docs/API.en.md",
               "route": "api/"
+            },
+            {
+              "title": "Conversion pipeline",
+              "description": "Chapters, code, blocks, Markdown, and outline.",
+              "source": "../docs/en/internals/pipeline.md",
+              "route": "internals/pipeline/"
+            },
+            {
+              "title": "Site build pipeline",
+              "description": "Variants, two-pass rendering, routes, and search.",
+              "source": "../docs/en/internals/site-build.md",
+              "route": "internals/site-build/"
+            },
+            {
+              "title": "Output, validation, and cleanup",
+              "description": "Manifests, safe deletion, and reference checks.",
+              "source": "../docs/en/internals/output.md",
+              "route": "internals/output/"
+            },
+            {
+              "title": "Visuals and Fluent motion",
+              "description": "Design variables, hover transitions, and motion.",
+              "source": "../docs/en/internals/design.md",
+              "route": "internals/design/"
             }
           ]
         }
