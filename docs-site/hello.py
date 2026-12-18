@@ -1,6 +1,6 @@
-import mdapi2html
+import lumora
 
-mdapi2html.build_site(
+lumora.build_site(
     "docs-site/site.json",
     out_dir="_site",
     check=True,

@@ -1,4 +1,4 @@
-# md2html reference
+# Lumora reference
 
 The public interface consists of the command line, Python functions, and the `site.json` model. This manual is split into task-oriented pages so the sidebar and each page outline remain useful as the project grows.
 

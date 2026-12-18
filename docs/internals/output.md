@@ -2,11 +2,11 @@
 
 ## 输出文件
 
-每个文档路由生成 `index.html` 和 `index.md`。站点根还包含 `.nojekyll`、`.md2html-manifest.json`、合并搜索 `search.json`、哈希运行时和搜索分片。配置声明的资源、样式、脚本与图标一并复制。
+每个文档路由生成 `index.html` 和 `index.md`。站点根还包含 `.nojekyll`、`.lumora-manifest.json`、合并搜索 `search.json`、哈希运行时和搜索分片。配置声明的资源、样式、脚本与图标一并复制。
 
 ## 文件跟踪
 
-生成器在构建开始时创建内存跟踪集合。正文写入、Markdown 副本、资源复制、图标与运行时写入都会登记绝对路径。构建结束时把仍在磁盘上的跟踪文件转成相对路径并排序，写入 `.md2html-manifest.json`。
+生成器在构建开始时创建内存跟踪集合。正文写入、Markdown 副本、资源复制、图标与运行时写入都会登记绝对路径。构建结束时把仍在磁盘上的跟踪文件转成相对路径并排序，写入 `.lumora-manifest.json`。
 
 ## 旧文件清理
 

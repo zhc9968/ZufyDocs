@@ -20,3 +20,7 @@ bin-release/
 # 生成的文档：部署到 GitHub Pages，不纳入仓库
 /README.html
 /README.en.html
+
+# Python
+__pycache__/
+*.pyc

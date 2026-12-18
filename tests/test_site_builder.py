@@ -8,7 +8,7 @@ import unittest
 from bs4 import BeautifulSoup
 
 
-SCRIPT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "mdapi2html.py"))
+SCRIPT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "lumora.py"))
 
 
 class SiteBuilderTests(unittest.TestCase):
@@ -119,6 +119,14 @@ class SiteBuilderTests(unittest.TestCase):
                                 for name in os.listdir(search_dir)))
             self.assertTrue(any(name.startswith("shard-") and name.endswith(".js")
                                 for name in os.listdir(search_dir)))
+            meta_name = next(name for name in os.listdir(search_dir)
+                             if name.startswith("meta-") and name.endswith(".js"))
+            shard_name = next(name for name in os.listdir(search_dir)
+                              if name.startswith("shard-") and name.endswith(".js"))
+            with open(os.path.join(search_dir, meta_name), encoding="utf-8") as f:
+                self.assertIn('"version":"', f.read())
+            with open(os.path.join(search_dir, shard_name), encoding="utf-8") as f:
+                self.assertIn('"path":"search/shard-', f.read())
 
             with open(os.path.join(out, "guide", "start", "index.html"), encoding="utf-8") as f:
                 html = f.read()
@@ -374,7 +382,7 @@ class SiteBuilderTests(unittest.TestCase):
             self.assertIn("--ui-toc-width:204px", html)
             self.assertIn("--ui-main-padding-x:12px", html)
             self.assertIn("--ui-doc-padding-inline:40px", html)
-            self.assertIn("window.MD2HTML_UI=", html)
+            self.assertIn("window.LUMORA_UI=", html)
             self.assertNotIn("site-show-reading-aid", soup.body.get("class", []))
             self.assertIsNotNone(soup.select_one(".footnote"))
             self.assertIsNotNone(soup.select_one("dl"))
@@ -383,7 +391,7 @@ class SiteBuilderTests(unittest.TestCase):
                                 (node.get("href") or "").endswith("assets/demo.svg")
                                 for node in soup.find_all("link")))
             self.assertIsNone(soup.select_one(".site-doc-layout > style"))
-            self.assertTrue(any((node.get("href") or "").startswith("../../assets/md2html/runtime-")
+            self.assertTrue(any((node.get("href") or "").startswith("../../assets/lumora/runtime-")
                                 and (node.get("href") or "").endswith(".css") for node in soup.find_all("link")))
             self.assertTrue(os.path.isfile(os.path.join(out, "guide", "deep", "index.html")))
             self.assertTrue(os.path.isfile(os.path.join(out, "api", "manifest-guide", "index.html")))
@@ -392,7 +400,7 @@ class SiteBuilderTests(unittest.TestCase):
             shards = [name for name in os.listdir(os.path.join(out, "search"))
                       if name.startswith("shard-") and name.endswith(".js")]
             self.assertGreater(len(shards), 1)
-            self.assertTrue(os.path.isfile(os.path.join(out, ".md2html-manifest.json")))
+            self.assertTrue(os.path.isfile(os.path.join(out, ".lumora-manifest.json")))
 
     def test_cleanup_uses_manifest_and_strict_link_check_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -461,7 +469,7 @@ class SiteBuilderTests(unittest.TestCase):
                 english_html = f.read()
             self.assertIn("Site settings", english_html)
             self.assertIn('lang="en"', english_html)
-            self.assertNotIn("md2html-site-locale", english_html)
+            self.assertNotIn("lumora-site-locale", english_html)
             soup = BeautifulSoup(html, "html.parser")
             self.assertIsNotNone(soup.select_one("#siteLocalePicker"))
             self.assertEqual(len(soup.select(".site-locale-option")), 2)
@@ -512,8 +520,8 @@ class SiteBuilderTests(unittest.TestCase):
                 english_html = f.read()
             self.assertIn('"fallback":"en"', default_html)
             self.assertIn('"en":"en/index.html"', default_html)
-            self.assertIn("md2html-site-locale", default_html)
-            self.assertNotIn("md2html-site-locale", english_html)
+            self.assertIn("lumora-site-locale", default_html)
+            self.assertNotIn("lumora-site-locale", english_html)
             soup = BeautifulSoup(default_html, "html.parser")
             self.assertEqual(len(soup.select(".site-locale-option")), 2)
             self.assertIn("data-locale=\"en\"", default_html)
