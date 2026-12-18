@@ -6,9 +6,11 @@
     <meta name="description" content="From single-file conversion to composable multi-page docs.">
     <title>Full guide · md2html</title>
     <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
+            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
                 var theme = localStorage.getItem('md2html-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
@@ -18,18 +20,19 @@
                 var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
-                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
                 }
             } catch (e) {}
         })();
     </script>
 
-    <link rel="stylesheet" href="../../../assets/md2html/runtime-ed0c762d8d.css">
+    <link rel="stylesheet" href="../../../assets/md2html/runtime-7554d86efe.css">
+    <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../../" data-route="en/guide/overview/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation">    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="index.html" aria-current="page">Full guide</a>    <a class="site-nav-link" href="../quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="index.html" aria-current="page">Full guide</a>    <a class="site-nav-link" href="../quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../../internals/output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="../../internals/design/index.html">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
@@ -37,7 +40,6 @@
                 <div class="site-breadcrumb">
 <a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Getting started</span><span class="site-sep">&#8250;</span><span class="site-current">Full guide</span>
                 </div>
-<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="Language" hidden><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="zh" data-href="../../../guide/overview/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><b aria-hidden="true"></b></button><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="en" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><b aria-hidden="true">&#10003;</b></button></div></div></div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
                         <span class="site-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg></span>
@@ -46,6 +48,7 @@
                     </div>
                     <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
                 </div>
+<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="Language" hidden><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="zh" data-href="../../../guide/overview/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span></button><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="en" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span></button></div></div></div>
                 <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="Toggle theme (light / dark)">&#9789;</button>
 <div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="Site settings" aria-label="Open site settings">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>Site settings</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="Close site settings">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>Show reading aid</strong><small>Adds the raw Markdown reading entry to each page</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Wrap code lines</strong><small>Wrap long code lines instead of scrolling horizontally</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Enable interface motion</strong><small>Turns off sidebar, card, and smooth-scroll transitions</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">Settings are saved in this browser</span><button class="site-settings-reset" id="siteSettingsReset" type="button">Restore defaults</button></div></div></div>
             </header>
@@ -63,7 +66,7 @@ Turn a `.md` file into a set of beautiful, interactive, cross-linked HTML docs: 
 - API and configuration reference: [English](docs/API.en.md) · [简体中文](docs/API.md) (online: &lt;https://zhc9968.github.io/md2html/en/api/&gt;)
 
 - Repository: GitHub &lt;https://github.com/zhc9968/md2html&gt; · Gitee &lt;https://gitee.com/zhc9968/md2html&gt;
-- License: GPL-2.0
+- License: MIT
 
 ## Features
 
@@ -244,6 +247,8 @@ When the documents do not need groups, omit `nav` and provide `"pages": [...]` d
 
 Navigation nodes support `children` at arbitrary depth. A node with only `children` acts as a section label. Every `build` option can come from the config file; explicit CLI flags override it. `clean` uses `.md2html-manifest.json` to remove only files previously generated by md2html and no longer produced. `strict` / `--check` validates all generated local links, assets, and fragments. `build.shared_runtime` emits content-addressed shared CSS/JS under `assets/md2html/`.
 
+Page layout parameters live under `ui.layout` and `ui.spacing`: sidebar width limits, top-bar height, sheet/document max widths, page-outline width and collapsed width, main-area padding, and document/home spacing are caller-configurable. List rows, indicators, corners, colors, control sizes, and motion are part of the built-in ZufyUI language and are intentionally not exposed as layout configuration.
+
 `settings` contains runtime defaults. The reading aid is hidden by default; enabling it in the site settings panel shows it on every page and persists the choice in the browser. The panel also toggles code wrapping and interface motion.
 
 `layout: "docs"` is only an optional preset. `components` independently enables or disables `sidebar`, `topbar`, `search`, `theme`, `settings`, `variant_switcher`, `toc`, `reading_aid`, `page_actions`, `page_navigation`, `footer`, and `back_to_top`. Omitting `home` does not invent a landing page. For arbitrary Markdown on the home route, use `"home": { "source": "docs/home.md" }`.
@@ -314,12 +319,12 @@ md2html/
 ├── docs/             # bilingual API and configuration reference
 ├── docs-site/        # manifest and sample used by the published docs site
 ├── tests/            # site-builder and compatibility regression tests
-└── LICENSE           # GPL-2.0
+└── LICENSE           # MIT
 ```
 
 ## License
 
-This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
+This project is licensed under the **MIT License**; see [LICENSE](LICENSE) for details.
 </pre></div></div><div class="site-prose">
 <blockquote>
 <p>A single-file Markdown → HTML converter, designed for API documentation and project guides.</p>
@@ -334,7 +339,7 @@ This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
 <li>
 <p>Repository: GitHub <a href="https://github.com/zhc9968/md2html">https://github.com/zhc9968/md2html</a> · Gitee <a href="https://gitee.com/zhc9968/md2html">https://gitee.com/zhc9968/md2html</a></p>
 </li>
-<li>License: GPL-2.0</li>
+<li>License: MIT</li>
 </ul>
 <h2 id="features">Features</h2>
 <ul>
@@ -353,22 +358,22 @@ This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-757ac371', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-59851fdc', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-757ac371" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-59851fdc" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <h2 id="quick-start">Quick start</h2>
 <p>Convert a single file:</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-4aaf074e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-2371b2ec', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-4aaf074e" style="display: none;">python mdapi2html.py input.md output.html</pre>
+<pre id="code-2371b2ec" style="display: none;">python mdapi2html.py input.md output.html</pre>
 </div>
 <p>The output <code>output.html</code> already contains inlined CSS/JS — <strong>no external resources needed</strong>; just double-click it or drop it on a static server.</p>
 <h2 id="chapters-multi-page-docs">Chapters (multi-page docs)</h2>
@@ -376,7 +381,7 @@ This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-82f85a3d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-ecc32b9a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># My Document</span>
 
@@ -390,7 +395,7 @@ Body...
 <span class="gu">## Section B</span>
 Body...
 </pre></div>
-<pre id="code-82f85a3d" style="display: none;"># My Document
+<pre id="code-ecc32b9a" style="display: none;"># My Document
 
 This preamble appears at the top of the index page.
 
@@ -406,14 +411,14 @@ Body...</pre>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-166c7e88', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-70e9d443', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>guide.html       # index page: preamble + chapter preview cards
 guide.1.html     # chapter 1
 guide.2.html     # chapter 2
 ...
 </pre></div>
-<pre id="code-166c7e88" style="display: none;">guide.html       # index page: preamble + chapter preview cards
+<pre id="code-70e9d443" style="display: none;">guide.html       # index page: preamble + chapter preview cards
 guide.1.html     # chapter 1
 guide.2.html     # chapter 2
 ...</pre>
@@ -466,24 +471,24 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-8763f7b5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-c428eec1', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>docs/
 ├── README.md        # contains [API docs](api.md)
 └── api.md
 </pre></div>
-<pre id="code-8763f7b5" style="display: none;">docs/
+<pre id="code-c428eec1" style="display: none;">docs/
 ├── README.md        # contains [API docs](api.md)
 └── api.md</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-385f2370', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-a746126e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
 </pre></div>
-<pre id="code-385f2370" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
+<pre id="code-a746126e" style="display: none;">python mdapi2html.py --all docs/ --outdir site/</pre>
 </div>
 <p>All links to <code>api.md</code> are rewritten to <code>api.html</code>, and anchored links like <code>api.md#section</code> keep their anchor.</p>
 <h2 id="full-documentation-site-mode">Full documentation-site mode</h2>
@@ -491,17 +496,17 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-5eacb350', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-4fb2c08b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>mdapi2html.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
 </pre></div>
-<pre id="code-5eacb350" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
+<pre id="code-4fb2c08b" style="display: none;">python mdapi2html.py --site site.json --outdir dist/</pre>
 </div>
 <p>Example manifest:</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-c2bf5335', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-2ef05aef', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Product"</span><span class="p">,</span>
@@ -579,7 +584,7 @@ guide.2.html     # chapter 2
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-c2bf5335" style="display: none;">{
+<pre id="code-2ef05aef" style="display: none;">{
   "title": "My Product",
   "description": "Product documentation",
   "version": "v1.0",
@@ -658,13 +663,14 @@ guide.2.html     # chapter 2
 <p>Manifest paths are resolved relative to <code>site.json</code>. Each page is written to <code>route/index.html</code> alongside <code>index.md</code> for copy/download actions. With <code>split_chapters: true</code>, <code>###chapter:</code> directives create an overview and chapter routes; a third directive segment is an optional slug: <code>###chapter: Title | Summary | custom-slug</code>, otherwise numeric routes are used. Asset directories are copied as-is and Markdown links are rewritten to output routes. Search data is split into lazy-loaded shards, scored by configured field weights and prefix matches; <code>search.json</code> is still available as a merged integration index.</p>
 <p>When the documents do not need groups, omit <code>nav</code> and provide <code>"pages": [...]</code> directly. The generator treats that as a flat page list instead of forcing a taxonomy first.</p>
 <p>Navigation nodes support <code>children</code> at arbitrary depth. A node with only <code>children</code> acts as a section label. Every <code>build</code> option can come from the config file; explicit CLI flags override it. <code>clean</code> uses <code>.md2html-manifest.json</code> to remove only files previously generated by md2html and no longer produced. <code>strict</code> / <code>--check</code> validates all generated local links, assets, and fragments. <code>build.shared_runtime</code> emits content-addressed shared CSS/JS under <code>assets/md2html/</code>.</p>
+<p>Page layout parameters live under <code>ui.layout</code> and <code>ui.spacing</code>: sidebar width limits, top-bar height, sheet/document max widths, page-outline width and collapsed width, main-area padding, and document/home spacing are caller-configurable. List rows, indicators, corners, colors, control sizes, and motion are part of the built-in ZufyUI language and are intentionally not exposed as layout configuration.</p>
 <p><code>settings</code> contains runtime defaults. The reading aid is hidden by default; enabling it in the site settings panel shows it on every page and persists the choice in the browser. The panel also toggles code wrapping and interface motion.</p>
 <p><code>layout: "docs"</code> is only an optional preset. <code>components</code> independently enables or disables <code>sidebar</code>, <code>topbar</code>, <code>search</code>, <code>theme</code>, <code>settings</code>, <code>variant_switcher</code>, <code>toc</code>, <code>reading_aid</code>, <code>page_actions</code>, <code>page_navigation</code>, <code>footer</code>, and <code>back_to_top</code>. Omitting <code>home</code> does not invent a landing page. For arbitrary Markdown on the home route, use <code>"home": { "source": "docs/home.md" }</code>.</p>
 <p>Multi-language and versioned docs use <code>variants</code>. Each variant may override <code>title</code>, <code>home</code>, <code>nav</code> / <code>pages</code>, <code>lang</code>, and <code>ui_lang</code>, and writes under its own <code>prefix</code>:</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-1a678bf7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-4948687a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -673,7 +679,7 @@ guide.2.html     # chapter 2
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-1a678bf7" style="display: none;">{
+<pre id="code-4948687a" style="display: none;">{
   "variants": [
     { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
     { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN", "ui_lang": "zh" }
@@ -685,7 +691,7 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-2ba489ff', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-5f426635', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
@@ -697,7 +703,7 @@ guide.2.html     # chapter 2
 <span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-2ba489ff" style="display: none;">{
+<pre id="code-5f426635" style="display: none;">{
   "layout": "custom",
   "templates": {
     "page": "templates/page.html",
@@ -719,13 +725,13 @@ guide.2.html     # chapter 2
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-5dc6b3fb', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-a4b36a82', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 Green tip: a note about something that went well.
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-5dc6b3fb" style="display: none;"><div class="green">
+<pre id="code-a4b36a82" style="display: none;"><div class="green">
 <p>Green tip: a note about something that went well.</p>
 </div></pre>
 </div>
@@ -742,7 +748,7 @@ Green tip: a note about something that went well.
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-b0467850', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-6706e5b2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
 <div class="highlight"><pre><span></span>md2html/
 ├── mdapi2html.py     # main program (single file)
@@ -753,9 +759,9 @@ Green tip: a note about something that went well.
 ├── docs/             # bilingual API and configuration reference
 ├── docs-site/        # manifest and sample used by the published docs site
 ├── tests/            # site-builder and compatibility regression tests
-└── LICENSE           # GPL-2.0
+└── LICENSE           # MIT
 </pre></div>
-<pre id="code-b0467850" style="display: none;">md2html/
+<pre id="code-6706e5b2" style="display: none;">md2html/
 ├── mdapi2html.py     # main program (single file)
 ├── README.md         # Chinese README
 ├── README.en.md      # this file
@@ -764,10 +770,10 @@ Green tip: a note about something that went well.
 ├── docs/             # bilingual API and configuration reference
 ├── docs-site/        # manifest and sample used by the published docs site
 ├── tests/            # site-builder and compatibility regression tests
-└── LICENSE           # GPL-2.0</pre>
+└── LICENSE           # MIT</pre>
 </div>
 <h2 id="license">License</h2>
-<p>This project is licensed under <strong>GPL-2.0</strong>; see <a href="../../../LICENSE/.">LICENSE</a> for details.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="next next-only" href="../quick-start/index.html"><small>Next &#8594;</small><strong>Quick start</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">On this page</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="Collapse contents" aria-label="Collapse contents"><span>&#8250;</span></button></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="features"><div class="toc-row"><a href="#features" data-target="features">Features</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="install-dependencies"><div class="toc-row"><a href="#install-dependencies" data-target="install-dependencies">Install dependencies</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="quick-start"><div class="toc-row"><a href="#quick-start" data-target="quick-start">Quick start</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="chapters-multi-page-docs"><div class="toc-row"><a href="#chapters-multi-page-docs" data-target="chapters-multi-page-docs">Chapters (multi-page docs)</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="cli-options"><div class="toc-row"><a href="#cli-options" data-target="cli-options">CLI options</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="batch-conversion-build-a-cross-linked-site"><div class="toc-row"><a href="#batch-conversion-build-a-cross-linked-site" data-target="batch-conversion-build-a-cross-linked-site">Batch conversion: build a cross-linked site</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="full-documentation-site-mode"><div class="toc-row"><a href="#full-documentation-site-mode" data-target="full-documentation-site-mode">Full documentation-site mode</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="custom-blocks"><div class="toc-row"><a href="#custom-blocks" data-target="custom-blocks">Custom blocks</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="how-it-works"><div class="toc-row"><a href="#how-it-works" data-target="how-it-works">How it works</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="project-layout"><div class="toc-row"><a href="#project-layout" data-target="project-layout">Project layout</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="license"><div class="toc-row"><a href="#license" data-target="license">License</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
+<p>This project is licensed under the <strong>MIT License</strong>; see <a href="../../../LICENSE/.">LICENSE</a> for details.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="next next-only" href="../quick-start/index.html"><small>Next &#8594;</small><strong>Quick start</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">On this page</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="Collapse contents" aria-label="Collapse contents"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="features"><div class="toc-row"><a href="#features" data-target="features">Features</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="install-dependencies"><div class="toc-row"><a href="#install-dependencies" data-target="install-dependencies">Install dependencies</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="quick-start"><div class="toc-row"><a href="#quick-start" data-target="quick-start">Quick start</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="chapters-multi-page-docs"><div class="toc-row"><a href="#chapters-multi-page-docs" data-target="chapters-multi-page-docs">Chapters (multi-page docs)</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="cli-options"><div class="toc-row"><a href="#cli-options" data-target="cli-options">CLI options</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="batch-conversion-build-a-cross-linked-site"><div class="toc-row"><a href="#batch-conversion-build-a-cross-linked-site" data-target="batch-conversion-build-a-cross-linked-site">Batch conversion: build a cross-linked site</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="full-documentation-site-mode"><div class="toc-row"><a href="#full-documentation-site-mode" data-target="full-documentation-site-mode">Full documentation-site mode</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="custom-blocks"><div class="toc-row"><a href="#custom-blocks" data-target="custom-blocks">Custom blocks</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="how-it-works"><div class="toc-row"><a href="#how-it-works" data-target="how-it-works">How it works</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="project-layout"><div class="toc-row"><a href="#project-layout" data-target="project-layout">Project layout</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="license"><div class="toc-row"><a href="#license" data-target="license">License</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -789,7 +795,7 @@ Turn a `.md` file into a set of beautiful, interactive, cross-linked HTML docs: 
 - API and configuration reference: [English](docs/API.en.md) · [简体中文](docs/API.md) (online: &lt;https://zhc9968.github.io/md2html/en/api/&gt;)
 
 - Repository: GitHub &lt;https://github.com/zhc9968/md2html&gt; · Gitee &lt;https://gitee.com/zhc9968/md2html&gt;
-- License: GPL-2.0
+- License: MIT
 
 ## Features
 
@@ -970,6 +976,8 @@ When the documents do not need groups, omit `nav` and provide `"pages": [...]` d
 
 Navigation nodes support `children` at arbitrary depth. A node with only `children` acts as a section label. Every `build` option can come from the config file; explicit CLI flags override it. `clean` uses `.md2html-manifest.json` to remove only files previously generated by md2html and no longer produced. `strict` / `--check` validates all generated local links, assets, and fragments. `build.shared_runtime` emits content-addressed shared CSS/JS under `assets/md2html/`.
 
+Page layout parameters live under `ui.layout` and `ui.spacing`: sidebar width limits, top-bar height, sheet/document max widths, page-outline width and collapsed width, main-area padding, and document/home spacing are caller-configurable. List rows, indicators, corners, colors, control sizes, and motion are part of the built-in ZufyUI language and are intentionally not exposed as layout configuration.
+
 `settings` contains runtime defaults. The reading aid is hidden by default; enabling it in the site settings panel shows it on every page and persists the choice in the browser. The panel also toggles code wrapping and interface motion.
 
 `layout: "docs"` is only an optional preset. `components` independently enables or disables `sidebar`, `topbar`, `search`, `theme`, `settings`, `variant_switcher`, `toc`, `reading_aid`, `page_actions`, `page_navigation`, `footer`, and `back_to_top`. Omitting `home` does not invent a landing page. For arbitrary Markdown on the home route, use `"home": { "source": "docs/home.md" }`.
@@ -1040,14 +1048,14 @@ md2html/
 ├── docs/             # bilingual API and configuration reference
 ├── docs-site/        # manifest and sample used by the published docs site
 ├── tests/            # site-builder and compatibility regression tests
-└── LICENSE           # GPL-2.0
+└── LICENSE           # MIT
 ```
 
 ## License
 
-This project is licensed under **GPL-2.0**; see [LICENSE](LICENSE) for details.
+This project is licensed under the **MIT License**; see [LICENSE](LICENSE) for details.
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-a3d0ba556e.js";</script>
-    <script src="../../../assets/md2html/runtime-414b588842.js"></script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-08beca7f71.js";</script>
+    <script src="../../../assets/md2html/runtime-ac862de491.js"></script>
 </body>
 </html>

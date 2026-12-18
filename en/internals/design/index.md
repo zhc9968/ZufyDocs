@@ -8,26 +8,28 @@ The built-in `docs` preset keeps md2html's blue identity and code styling while 
 
 Light mode uses translucent white surfaces; dark mode uses deep blue-gray acrylic. The top bar and sidebar blur content behind them, while the reading canvas stays more opaque for legibility.
 
-## Gradient hover states
+## State layers
 
 Buttons, navigation links, action chips, and cards share flat state tokens instead of decorative gradients:
 
 ```css
---fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;
+--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;
 ```
 
-Hover, pressed, and selected states use their token and transition the color smoothly. Selected navigation and outline entries use a 3px indicator bar rather than movement or shadow.
+Hover, pressed, and selected states map directly to ZufyUI `Theme::Light()` roles: `ControlHover`, `ControlPressed`, `Selection`, `Text`, and `Accent`. Dark mode uses the matching `Theme::Dark()` roles. List rows are 28px high with 4px button corners, selected text keeps the theme text color, and the indicator is a 3px capsule at 60% row height. The 30px search field uses `SurfaceAlt` and a soft border at rest, then blends smoothly to `Surface` and `Accent`. It has no browser-style outer focus ring. Its bottom state follows the TextBox clipping algorithm: a 2.5px Accent rounded stroke around an inset rectangle, clipped to the last 2.5px, so the full bottom edge and both lower corners become blue.
+
+The list indicator keeps the `ListView` exponential form and uses web-tuned speed `18`: `1 - exp(-dt * 18)`. Navigation keeps its previous position in session storage and the next page chases the target with `requestAnimationFrame`; keyboard search selection shares this function. A non-accent `Button` uses `Control → ControlHover → ControlPressed`, 100ms EaseOutCubic, and no border. The `ComboBox` button and option hover use 80ms Fluent decelerate; popup and chevron use 110ms decelerate, with the popup attached to the button's left and lower edges.
 
 ## Easing
 
 ```css
---fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;
+--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;
 ```
 
 Color and border transitions use the fast duration. Layout and panel state transitions use the normal duration. Flyouts and the page canvas fade and scale from 99.5% to 100%. Hover states never translate upward.

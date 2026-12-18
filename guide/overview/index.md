@@ -11,7 +11,7 @@
 - API 与配置参考：[中文](docs/API.md) · [English](docs/API.en.md)（在线：<https://zhc9968.github.io/md2html/api/>）
 
 - 仓库：GitHub <https://github.com/zhc9968/md2html> · Gitee <https://gitee.com/zhc9968/md2html>
-- 许可证：GPL-2.0
+- 许可证：MIT
 
 ## 特性
 
@@ -194,6 +194,8 @@ python mdapi2html.py --site site.json --outdir dist/
 
 导航项可以有任意深度的 `children`；只写 `children` 的节点会作为侧栏分组标题，不强行生成页面。`build` 中的设置都可由配置文件提供，命令行参数只有在显式传入时才覆盖：`theme`、`lang`、`toc_depth`、`out_dir`、`variables`、`strict`、`clean`、`shared_runtime`。`markdown.extensions` / `markdown.configs` 直接传给 Python-Markdown，`tables` 始终保留。`clean` 依据 `.md2html-manifest.json` 只清理上次由生成器创建、本次不再产生的文件；`strict` 或 `--check` 会检查生成的 HTML 中所有本地链接、资源与锚点，发现问题即失败。
 
+页面级布局参数放在 `ui.layout` 与 `ui.spacing`：侧栏宽度范围、顶栏高度、画布/正文最大宽度、页内目录宽度和折叠宽度、主区域及文档/首页四周间距都可由调用者设置。列表行高、指示器、圆角、颜色、控件尺寸与动画属于内置的 ZufyUI 风格，不混入页面布局配置。
+
 `settings` 保存站点默认交互设置。辅助阅读默认关闭，但页面仍保留安全的隐藏节点；开启后会在每页显示，且选择保存在当前浏览器。设置面板当前可切换阅读辅助、代码自动换行和界面动画。`build.shared_runtime` 默认开启，公共 CSS/JS 会输出到 `assets/md2html/runtime-<hash>.css|js`，避免每一页重复内嵌。
 
 `layout: "docs"` 只是可选的布局预设。`components` 可逐项选择 `sidebar`、`topbar`、`search`、`theme`、`settings`、`variant_switcher`、`toc`、`reading_aid`、`page_actions`、`page_navigation`、`footer`、`back_to_top`；未指定的组件保持该预设的默认值。不提供 `home` 时不会擅自生成首页；若需要完全自定义首页内容，可写 `"home": { "source": "docs/home.md" }`，它会按普通 Markdown 转换，而不是套 Hero 模板。
@@ -265,9 +267,9 @@ md2html/
 ├── docs/             # API 与配置参考（中英双语）
 ├── docs-site/        # 当前在线文档站的站点配置与示例
 ├── tests/            # 站点构建与兼容性回归测试
-└── LICENSE           # GPL-2.0
+└── LICENSE           # MIT
 ```
 
 ## 许可证
 
-本项目采用 **GPL-2.0** 许可证，详见 [LICENSE](LICENSE)。
+本项目采用 **MIT** 许可证，详见 [LICENSE](LICENSE)。

@@ -6,9 +6,11 @@
     <meta name="description" content="Design variables, hover transitions, and motion.">
     <title>Visuals and Fluent motion · md2html</title>
     <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
+            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
                 var theme = localStorage.getItem('md2html-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
@@ -18,18 +20,19 @@
                 var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
-                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
                 }
             } catch (e) {}
         })();
     </script>
 
-    <link rel="stylesheet" href="../../../assets/md2html/runtime-ed0c762d8d.css">
+    <link rel="stylesheet" href="../../../assets/md2html/runtime-7554d86efe.css">
+    <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../../" data-route="en/internals/design/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation">    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="index.html" aria-current="page">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>Documentation</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="Documentation"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>Documentation</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>Getting started</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">Full guide</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">Quick start</a>    <a class="site-nav-link" href="../../guide/cli/index.html">CLI and Python</a>    </section>    <section class="site-nav-group"><h2>Configuration</h2>    <a class="site-nav-link" href="../../config/overview/index.html">Configuration model</a>    <a class="site-nav-link" href="../../config/build/index.html">Build, settings, and search</a>    <a class="site-nav-link" href="../../config/navigation/index.html">Pages, navigation, and home</a>    <a class="site-nav-link" href="../../config/variants/index.html">Locales, versions, and templates</a>    </section>    <section class="site-nav-group"><h2>Syntax</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown syntax</a>    </section>    <section class="site-nav-group"><h2>Internals</h2>    <a class="site-nav-link" href="../../api/index.html">Reference overview</a>    <a class="site-nav-link" href="../pipeline/index.html">Conversion pipeline</a>    <a class="site-nav-link" href="../site-build/index.html">Site build pipeline</a>    <a class="site-nav-link" href="../output/index.html">Output, validation, and cleanup</a>    <a class="site-nav-link" href="index.html" aria-current="page">Visuals and Fluent motion</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>Version</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub repository</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
@@ -37,7 +40,6 @@
                 <div class="site-breadcrumb">
 <a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>Internals</span><span class="site-sep">&#8250;</span><span class="site-current">Visuals and Fluent motion</span>
                 </div>
-<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="Language" hidden><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="zh" data-href="../../../internals/design/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><b aria-hidden="true"></b></button><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="en" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><b aria-hidden="true">&#10003;</b></button></div></div></div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
                         <span class="site-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg></span>
@@ -46,6 +48,7 @@
                     </div>
                     <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
                 </div>
+<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="Language" hidden><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="zh" data-href="../../../internals/design/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span></button><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="en" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span></button></div></div></div>
                 <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="Toggle theme (light / dark)">&#9789;</button>
 <div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="Site settings" aria-label="Open site settings">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>Site settings</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="Close site settings">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>Show reading aid</strong><small>Adds the raw Markdown reading entry to each page</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Wrap code lines</strong><small>Wrap long code lines instead of scrolling horizontally</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>Enable interface motion</strong><small>Turns off sidebar, card, and smooth-scroll transitions</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">Settings are saved in this browser</span><button class="site-settings-reset" id="siteSettingsReset" type="button">Restore defaults</button></div></div></div>
             </header>
@@ -60,26 +63,28 @@ The built-in `docs` preset keeps md2html's blue identity and code styling while 
 
 Light mode uses translucent white surfaces; dark mode uses deep blue-gray acrylic. The top bar and sidebar blur content behind them, while the reading canvas stays more opaque for legibility.
 
-## Gradient hover states
+## State layers
 
 Buttons, navigation links, action chips, and cards share flat state tokens instead of decorative gradients:
 
 ```css
---fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;
+--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;
 ```
 
-Hover, pressed, and selected states use their token and transition the color smoothly. Selected navigation and outline entries use a 3px indicator bar rather than movement or shadow.
+Hover, pressed, and selected states map directly to ZufyUI `Theme::Light()` roles: `ControlHover`, `ControlPressed`, `Selection`, `Text`, and `Accent`. Dark mode uses the matching `Theme::Dark()` roles. List rows are 28px high with 4px button corners, selected text keeps the theme text color, and the indicator is a 3px capsule at 60% row height. The 30px search field uses `SurfaceAlt` and a soft border at rest, then blends smoothly to `Surface` and `Accent`. It has no browser-style outer focus ring. Its bottom state follows the TextBox clipping algorithm: a 2.5px Accent rounded stroke around an inset rectangle, clipped to the last 2.5px, so the full bottom edge and both lower corners become blue.
+
+The list indicator keeps the `ListView` exponential form and uses web-tuned speed `18`: `1 - exp(-dt * 18)`. Navigation keeps its previous position in session storage and the next page chases the target with `requestAnimationFrame`; keyboard search selection shares this function. A non-accent `Button` uses `Control → ControlHover → ControlPressed`, 100ms EaseOutCubic, and no border. The `ComboBox` button and option hover use 80ms Fluent decelerate; popup and chevron use 110ms decelerate, with the popup attached to the button's left and lower edges.
 
 ## Easing
 
 ```css
---fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;
+--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;
 ```
 
 Color and border transitions use the fast duration. Layout and panel state transitions use the normal duration. Flyouts and the page canvas fade and scale from 99.5% to 100%. Hover states never translate upward.
@@ -95,44 +100,45 @@ The page outline uses a narrower 188px column, a 3px active indicator, and a hea
 <p>The built-in <code>docs</code> preset keeps md2html's blue identity and code styling while using Fluent interaction principles: acrylic surfaces, solid state layers, subtle borders, soft elevation, clear focus rings, and short continuous easing.</p>
 <h2 id="surfaces-and-color">Surfaces and color</h2>
 <p>Light mode uses translucent white surfaces; dark mode uses deep blue-gray acrylic. The top bar and sidebar blur content behind them, while the reading canvas stays more opaque for legibility.</p>
-<h2 id="gradient-hover-states">Gradient hover states</h2>
+<h2 id="state-layers">State layers</h2>
 <p>Buttons, navigation links, action chips, and cards share flat state tokens instead of decorative gradients:</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">css</span>
-<button class="copy-btn" onclick="copyCode('code-bab8a7a5', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-608f7fae', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
-<div class="highlight"><pre><span></span><span class="nt">--fluent-state-hover</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">eef5fa</span><span class="o">;</span>
-<span class="nt">--fluent-state-pressed</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">e3eff7</span><span class="o">;</span>
-<span class="nt">--fluent-state-selected</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">dceefa</span><span class="o">;</span>
-<span class="nt">--fluent-selected-fg</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">1f6fa8</span><span class="o">;</span>
-<span class="nt">--fluent-indicator</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">3498db</span><span class="o">;</span>
+<div class="highlight"><pre><span></span><span class="nt">--fluent-state-hover</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">e6e6e6</span><span class="o">;</span>
+<span class="nt">--fluent-state-pressed</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">d6d6d6</span><span class="o">;</span>
+<span class="nt">--fluent-state-selected</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">b2d9ff</span><span class="o">;</span>
+<span class="nt">--fluent-selected-fg</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">000000</span><span class="o">;</span>
+<span class="nt">--fluent-indicator</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">0078d6</span><span class="o">;</span>
 </pre></div>
-<pre id="code-bab8a7a5" style="display: none;">--fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;</pre>
+<pre id="code-608f7fae" style="display: none;">--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;</pre>
 </div>
-<p>Hover, pressed, and selected states use their token and transition the color smoothly. Selected navigation and outline entries use a 3px indicator bar rather than movement or shadow.</p>
+<p>Hover, pressed, and selected states map directly to ZufyUI <code>Theme::Light()</code> roles: <code>ControlHover</code>, <code>ControlPressed</code>, <code>Selection</code>, <code>Text</code>, and <code>Accent</code>. Dark mode uses the matching <code>Theme::Dark()</code> roles. List rows are 28px high with 4px button corners, selected text keeps the theme text color, and the indicator is a 3px capsule at 60% row height. The 30px search field uses <code>SurfaceAlt</code> and a soft border at rest, then blends smoothly to <code>Surface</code> and <code>Accent</code>. It has no browser-style outer focus ring. Its bottom state follows the TextBox clipping algorithm: a 2.5px Accent rounded stroke around an inset rectangle, clipped to the last 2.5px, so the full bottom edge and both lower corners become blue.</p>
+<p>The list indicator keeps the <code>ListView</code> exponential form and uses web-tuned speed <code>18</code>: <code>1 - exp(-dt * 18)</code>. Navigation keeps its previous position in session storage and the next page chases the target with <code>requestAnimationFrame</code>; keyboard search selection shares this function. A non-accent <code>Button</code> uses <code>Control → ControlHover → ControlPressed</code>, 100ms EaseOutCubic, and no border. The <code>ComboBox</code> button and option hover use 80ms Fluent decelerate; popup and chevron use 110ms decelerate, with the popup attached to the button's left and lower edges.</p>
 <h2 id="easing">Easing</h2>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">css</span>
-<button class="copy-btn" onclick="copyCode('code-546678e7', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
+<button class="copy-btn" onclick="copyCode('code-d16c947a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">Copy</button>
 </div>
-<div class="highlight"><pre><span></span><span class="nt">--fluent-ease</span><span class="o">:</span><span class="w"> </span><span class="nt">cubic-bezier</span><span class="o">(</span><span class="p">.</span><span class="nc">1</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">9</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">2</span><span class="o">,</span><span class="w"> </span><span class="nt">1</span><span class="o">);</span>
-<span class="nt">--fluent-fast</span><span class="o">:</span><span class="w"> </span><span class="nt">140ms</span><span class="o">;</span>
-<span class="nt">--fluent-normal</span><span class="o">:</span><span class="w"> </span><span class="nt">200ms</span><span class="o">;</span>
+<div class="highlight"><pre><span></span><span class="nt">--fluent-ease</span><span class="o">:</span><span class="w"> </span><span class="nt">cubic-bezier</span><span class="o">(</span><span class="p">.</span><span class="nc">215</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">61</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">355</span><span class="o">,</span><span class="w"> </span><span class="nt">1</span><span class="o">);</span>
+<span class="nt">--fluent-fast</span><span class="o">:</span><span class="w"> </span><span class="nt">80ms</span><span class="o">;</span>
+<span class="nt">--fluent-normal</span><span class="o">:</span><span class="w"> </span><span class="nt">140ms</span><span class="o">;</span>
 </pre></div>
-<pre id="code-546678e7" style="display: none;">--fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;</pre>
+<pre id="code-d16c947a" style="display: none;">--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;</pre>
 </div>
 <p>Color and border transitions use the fast duration. Layout and panel state transitions use the normal duration. Flyouts and the page canvas fade and scale from 99.5% to 100%. Hover states never translate upward.</p>
 <h2 id="focus-and-motion-settings">Focus and motion settings</h2>
 <p>Keyboard focus uses a 2px primary-color outline. The browser motion setting sets <code>data-site-motion="off"</code> and disables all site transitions, animations, and smooth scrolling. <code>prefers-reduced-motion</code> provides an independent system-level reduction.</p>
-<p>The page outline uses a narrower 188px column, a 3px active indicator, and a header button that collapses the entire rail to 38px while remembering the choice. Branch folding remains independent. The version badge lives at the bottom of the sidebar instead of competing with breadcrumbs in the top bar.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../output/index.html"><small>&#8592; Previous</small><strong>Output, validation, and cleanup</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">On this page</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="Collapse contents" aria-label="Collapse contents"><span>&#8250;</span></button></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="design-goals"><div class="toc-row"><a href="#design-goals" data-target="design-goals">Design goals</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="surfaces-and-color"><div class="toc-row"><a href="#surfaces-and-color" data-target="surfaces-and-color">Surfaces and color</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="gradient-hover-states"><div class="toc-row"><a href="#gradient-hover-states" data-target="gradient-hover-states">Gradient hover states</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="easing"><div class="toc-row"><a href="#easing" data-target="easing">Easing</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="focus-and-motion-settings"><div class="toc-row"><a href="#focus-and-motion-settings" data-target="focus-and-motion-settings">Focus and motion settings</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
+<p>The page outline uses a narrower 188px column, a 3px active indicator, and a header button that collapses the entire rail to 38px while remembering the choice. Branch folding remains independent. The version badge lives at the bottom of the sidebar instead of competing with breadcrumbs in the top bar.</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../output/index.html"><small>&#8592; Previous</small><strong>Output, validation, and cleanup</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">On this page</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="Collapse contents" aria-label="Collapse contents"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="design-goals"><div class="toc-row"><a href="#design-goals" data-target="design-goals">Design goals</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="surfaces-and-color"><div class="toc-row"><a href="#surfaces-and-color" data-target="surfaces-and-color">Surfaces and color</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="state-layers"><div class="toc-row"><a href="#state-layers" data-target="state-layers">State layers</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="easing"><div class="toc-row"><a href="#easing" data-target="easing">Easing</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="focus-and-motion-settings"><div class="toc-row"><a href="#focus-and-motion-settings" data-target="focus-and-motion-settings">Focus and motion settings</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -151,26 +157,28 @@ The built-in `docs` preset keeps md2html's blue identity and code styling while 
 
 Light mode uses translucent white surfaces; dark mode uses deep blue-gray acrylic. The top bar and sidebar blur content behind them, while the reading canvas stays more opaque for legibility.
 
-## Gradient hover states
+## State layers
 
 Buttons, navigation links, action chips, and cards share flat state tokens instead of decorative gradients:
 
 ```css
---fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;
+--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;
 ```
 
-Hover, pressed, and selected states use their token and transition the color smoothly. Selected navigation and outline entries use a 3px indicator bar rather than movement or shadow.
+Hover, pressed, and selected states map directly to ZufyUI `Theme::Light()` roles: `ControlHover`, `ControlPressed`, `Selection`, `Text`, and `Accent`. Dark mode uses the matching `Theme::Dark()` roles. List rows are 28px high with 4px button corners, selected text keeps the theme text color, and the indicator is a 3px capsule at 60% row height. The 30px search field uses `SurfaceAlt` and a soft border at rest, then blends smoothly to `Surface` and `Accent`. It has no browser-style outer focus ring. Its bottom state follows the TextBox clipping algorithm: a 2.5px Accent rounded stroke around an inset rectangle, clipped to the last 2.5px, so the full bottom edge and both lower corners become blue.
+
+The list indicator keeps the `ListView` exponential form and uses web-tuned speed `18`: `1 - exp(-dt * 18)`. Navigation keeps its previous position in session storage and the next page chases the target with `requestAnimationFrame`; keyboard search selection shares this function. A non-accent `Button` uses `Control → ControlHover → ControlPressed`, 100ms EaseOutCubic, and no border. The `ComboBox` button and option hover use 80ms Fluent decelerate; popup and chevron use 110ms decelerate, with the popup attached to the button's left and lower edges.
 
 ## Easing
 
 ```css
---fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;
+--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;
 ```
 
 Color and border transitions use the fast duration. Layout and panel state transitions use the normal duration. Flyouts and the page canvas fade and scale from 99.5% to 100%. Hover states never translate upward.
@@ -182,7 +190,7 @@ Keyboard focus uses a 2px primary-color outline. The browser motion setting sets
 The page outline uses a narrower 188px column, a 3px active indicator, and a header button that collapses the entire rail to 38px while remembering the choice. Branch folding remains independent. The version badge lives at the bottom of the sidebar instead of competing with breadcrumbs in the top bar.
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-a3d0ba556e.js";</script>
-    <script src="../../../assets/md2html/runtime-414b588842.js"></script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../../search/meta-08beca7f71.js";</script>
+    <script src="../../../assets/md2html/runtime-ac862de491.js"></script>
 </body>
 </html>

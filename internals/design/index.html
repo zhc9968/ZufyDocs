@@ -6,9 +6,11 @@
     <meta name="description" content="设计变量、渐变态和动效开关。">
     <title>视觉与 Fluent 动效 · md2html</title>
     <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
+            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
                 var theme = localStorage.getItem('md2html-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
@@ -18,18 +20,19 @@
                 var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
-                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
                 }
             } catch (e) {}
         })();
     </script>
 <script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/internals/design/index.html"}};try{var saved=localStorage.getItem("md2html-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/md2html/runtime-ed0c762d8d.css">
+    <link rel="stylesheet" href="../../assets/md2html/runtime-7554d86efe.css">
+    <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="internals/design/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="index.html" aria-current="page">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="../../config/overview/index.html">配置结构总览</a>    <a class="site-nav-link" href="../../config/build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../../config/navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../../config/variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="index.html" aria-current="page">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
@@ -37,7 +40,6 @@
                 <div class="site-breadcrumb">
 <a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>实现说明</span><span class="site-sep">&#8250;</span><span class="site-current">视觉与 Fluent 动效</span>
                 </div>
-<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="语言" hidden><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="zh" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><b aria-hidden="true">&#10003;</b></button><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="en" data-href="../../en/internals/design/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><b aria-hidden="true"></b></button></div></div></div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
                         <span class="site-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg></span>
@@ -46,6 +48,7 @@
                     </div>
                     <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
                 </div>
+<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="语言" hidden><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="zh" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span></button><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="en" data-href="../../en/internals/design/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span></button></div></div></div>
                 <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
 <div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
             </header>
@@ -63,23 +66,25 @@
 主按钮、普通按钮、导航项和卡片共享一组纯色状态令牌，不使用装饰性渐变：
 
 ```css
---fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;
+--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;
 ```
 
-悬停、按下和选中分别使用对应令牌，颜色改变由 transition 平滑完成。选中导航和页内目录通过 3px 指示条表达，不依靠阴影或位移。
+这些值直接对应 ZufyUI 的 `Theme::Light()`：`ControlHover`、`ControlPressed`、`Selection`、`Text` 与 `Accent`。深色主题使用 `Theme::Dark()` 对应色。列表行高 28px、圆角 4px，选中文字保持主题文本色；指示器为 3px 宽、60% 行高的圆角条。搜索框高 30px、圆角 4px，默认 `SurfaceAlt` 与柔和描边，悬停平滑变为 `Surface` 和 `Accent`。它不绘制浏览器外焦点环；底部按 TextBox 的裁剪算法绘制 2.5px Accent 圆角描边，只保留整个矩形最下方 2.5px，因此底边和左右下圆角都会变成蓝色。
+
+列表指示器沿用 `ListView` 的指数插值形式，并在网页端将速度调到 `18`：`1 - exp(-dt * 18)`。页面切换时通过会话存储保留旧位置，新页面用 `requestAnimationFrame` 追逐目标；搜索结果键盘选择复用同一函数。非强调 `Button` 使用 `Control → ControlHover → ControlPressed`、100ms EaseOutCubic 且无边框。`ComboBox` 按钮与选项悬停改为 80ms Fluent decelerate，弹层与箭头为 110ms decelerate，弹层从按钮左下贴边展开。
 
 ## 缓动
 
 核心变量：
 
 ```css
---fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;
+--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;
 ```
 
 颜色、描边和阴影使用快速时长；布局宽度与面板状态使用常规时长。主题切换、侧栏展开、代码复制、搜索、语言菜单和设置面板都复用这组变量。
@@ -109,35 +114,36 @@
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">css</span>
-<button class="copy-btn" onclick="copyCode('code-0ad025b1', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-ce60f316', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span><span class="nt">--fluent-state-hover</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">eef5fa</span><span class="o">;</span>
-<span class="nt">--fluent-state-pressed</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">e3eff7</span><span class="o">;</span>
-<span class="nt">--fluent-state-selected</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">dceefa</span><span class="o">;</span>
-<span class="nt">--fluent-selected-fg</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">1f6fa8</span><span class="o">;</span>
-<span class="nt">--fluent-indicator</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">3498db</span><span class="o">;</span>
+<div class="highlight"><pre><span></span><span class="nt">--fluent-state-hover</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">e6e6e6</span><span class="o">;</span>
+<span class="nt">--fluent-state-pressed</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">d6d6d6</span><span class="o">;</span>
+<span class="nt">--fluent-state-selected</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">b2d9ff</span><span class="o">;</span>
+<span class="nt">--fluent-selected-fg</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">000000</span><span class="o">;</span>
+<span class="nt">--fluent-indicator</span><span class="o">:</span><span class="w"> </span><span class="p">#</span><span class="nn">0078d6</span><span class="o">;</span>
 </pre></div>
-<pre id="code-0ad025b1" style="display: none;">--fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;</pre>
+<pre id="code-ce60f316" style="display: none;">--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;</pre>
 </div>
-<p>悬停、按下和选中分别使用对应令牌，颜色改变由 transition 平滑完成。选中导航和页内目录通过 3px 指示条表达，不依靠阴影或位移。</p>
+<p>这些值直接对应 ZufyUI 的 <code>Theme::Light()</code>：<code>ControlHover</code>、<code>ControlPressed</code>、<code>Selection</code>、<code>Text</code> 与 <code>Accent</code>。深色主题使用 <code>Theme::Dark()</code> 对应色。列表行高 28px、圆角 4px，选中文字保持主题文本色；指示器为 3px 宽、60% 行高的圆角条。搜索框高 30px、圆角 4px，默认 <code>SurfaceAlt</code> 与柔和描边，悬停平滑变为 <code>Surface</code> 和 <code>Accent</code>。它不绘制浏览器外焦点环；底部按 TextBox 的裁剪算法绘制 2.5px Accent 圆角描边，只保留整个矩形最下方 2.5px，因此底边和左右下圆角都会变成蓝色。</p>
+<p>列表指示器沿用 <code>ListView</code> 的指数插值形式，并在网页端将速度调到 <code>18</code>：<code>1 - exp(-dt * 18)</code>。页面切换时通过会话存储保留旧位置，新页面用 <code>requestAnimationFrame</code> 追逐目标；搜索结果键盘选择复用同一函数。非强调 <code>Button</code> 使用 <code>Control → ControlHover → ControlPressed</code>、100ms EaseOutCubic 且无边框。<code>ComboBox</code> 按钮与选项悬停改为 80ms Fluent decelerate，弹层与箭头为 110ms decelerate，弹层从按钮左下贴边展开。</p>
 <h2 id="缓动">缓动</h2>
 <p>核心变量：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">css</span>
-<button class="copy-btn" onclick="copyCode('code-22035199', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-1c3c7a5d', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
-<div class="highlight"><pre><span></span><span class="nt">--fluent-ease</span><span class="o">:</span><span class="w"> </span><span class="nt">cubic-bezier</span><span class="o">(</span><span class="p">.</span><span class="nc">1</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">9</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">2</span><span class="o">,</span><span class="w"> </span><span class="nt">1</span><span class="o">);</span>
-<span class="nt">--fluent-fast</span><span class="o">:</span><span class="w"> </span><span class="nt">140ms</span><span class="o">;</span>
-<span class="nt">--fluent-normal</span><span class="o">:</span><span class="w"> </span><span class="nt">200ms</span><span class="o">;</span>
+<div class="highlight"><pre><span></span><span class="nt">--fluent-ease</span><span class="o">:</span><span class="w"> </span><span class="nt">cubic-bezier</span><span class="o">(</span><span class="p">.</span><span class="nc">215</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">61</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">355</span><span class="o">,</span><span class="w"> </span><span class="nt">1</span><span class="o">);</span>
+<span class="nt">--fluent-fast</span><span class="o">:</span><span class="w"> </span><span class="nt">80ms</span><span class="o">;</span>
+<span class="nt">--fluent-normal</span><span class="o">:</span><span class="w"> </span><span class="nt">140ms</span><span class="o">;</span>
 </pre></div>
-<pre id="code-22035199" style="display: none;">--fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;</pre>
+<pre id="code-1c3c7a5d" style="display: none;">--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;</pre>
 </div>
 <p>颜色、描边和阴影使用快速时长；布局宽度与面板状态使用常规时长。主题切换、侧栏展开、代码复制、搜索、语言菜单和设置面板都复用这组变量。</p>
 <h2 id="悬停与按压">悬停与按压</h2>
@@ -147,7 +153,7 @@
 <p><code>settings.motion</code> 决定根节点初始 <code>data-site-motion</code>。用户关闭后，运行时根节点落入 <code>off</code> 状态，CSS 统一关闭整个站点的动画、过渡与平滑滚动；重新开启立即恢复，不需要重新构建。</p>
 <p>系统 <code>prefers-reduced-motion</code> 与浏览器端动效开关相互独立，均能关闭非必要运动。</p>
 <h2 id="轨道与信息密度">轨道与信息密度</h2>
-<p>页内目录固定为较窄的 188px 列，并通过 3px 指示条标记当前章节。标题右侧按钮可以整栏折叠为 38px 轨道，状态写入浏览器；每个有子标题的目录节点仍可单独折叠。版本从顶栏移到左下角侧栏页脚，顶栏只保留面包屑、语言、版本、搜索和设置等当前任务入口。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../output/index.html"><small>&#8592; 上一篇</small><strong>输出、校验与清理</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="设计目标"><div class="toc-row"><a href="#设计目标" data-target="设计目标">设计目标</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="颜色与表面"><div class="toc-row"><a href="#颜色与表面" data-target="颜色与表面">颜色与表面</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="缓动"><div class="toc-row"><a href="#缓动" data-target="缓动">缓动</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="悬停与按压"><div class="toc-row"><a href="#悬停与按压" data-target="悬停与按压">悬停与按压</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="动效开关"><div class="toc-row"><a href="#动效开关" data-target="动效开关">动效开关</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="轨道与信息密度"><div class="toc-row"><a href="#轨道与信息密度" data-target="轨道与信息密度">轨道与信息密度</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
+<p>页内目录固定为较窄的 188px 列，并通过 3px 指示条标记当前章节。标题右侧按钮可以整栏折叠为 38px 轨道，状态写入浏览器；每个有子标题的目录节点仍可单独折叠。版本从顶栏移到左下角侧栏页脚，顶栏只保留面包屑、语言、版本、搜索和设置等当前任务入口。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../output/index.html"><small>&#8592; 上一篇</small><strong>输出、校验与清理</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="设计目标"><div class="toc-row"><a href="#设计目标" data-target="设计目标">设计目标</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="颜色与表面"><div class="toc-row"><a href="#颜色与表面" data-target="颜色与表面">颜色与表面</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="缓动"><div class="toc-row"><a href="#缓动" data-target="缓动">缓动</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="悬停与按压"><div class="toc-row"><a href="#悬停与按压" data-target="悬停与按压">悬停与按压</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="动效开关"><div class="toc-row"><a href="#动效开关" data-target="动效开关">动效开关</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="轨道与信息密度"><div class="toc-row"><a href="#轨道与信息密度" data-target="轨道与信息密度">轨道与信息密度</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -169,23 +175,25 @@
 主按钮、普通按钮、导航项和卡片共享一组纯色状态令牌，不使用装饰性渐变：
 
 ```css
---fluent-state-hover: #eef5fa;
---fluent-state-pressed: #e3eff7;
---fluent-state-selected: #dceefa;
---fluent-selected-fg: #1f6fa8;
---fluent-indicator: #3498db;
+--fluent-state-hover: #e6e6e6;
+--fluent-state-pressed: #d6d6d6;
+--fluent-state-selected: #b2d9ff;
+--fluent-selected-fg: #000000;
+--fluent-indicator: #0078d6;
 ```
 
-悬停、按下和选中分别使用对应令牌，颜色改变由 transition 平滑完成。选中导航和页内目录通过 3px 指示条表达，不依靠阴影或位移。
+这些值直接对应 ZufyUI 的 `Theme::Light()`：`ControlHover`、`ControlPressed`、`Selection`、`Text` 与 `Accent`。深色主题使用 `Theme::Dark()` 对应色。列表行高 28px、圆角 4px，选中文字保持主题文本色；指示器为 3px 宽、60% 行高的圆角条。搜索框高 30px、圆角 4px，默认 `SurfaceAlt` 与柔和描边，悬停平滑变为 `Surface` 和 `Accent`。它不绘制浏览器外焦点环；底部按 TextBox 的裁剪算法绘制 2.5px Accent 圆角描边，只保留整个矩形最下方 2.5px，因此底边和左右下圆角都会变成蓝色。
+
+列表指示器沿用 `ListView` 的指数插值形式，并在网页端将速度调到 `18`：`1 - exp(-dt * 18)`。页面切换时通过会话存储保留旧位置，新页面用 `requestAnimationFrame` 追逐目标；搜索结果键盘选择复用同一函数。非强调 `Button` 使用 `Control → ControlHover → ControlPressed`、100ms EaseOutCubic 且无边框。`ComboBox` 按钮与选项悬停改为 80ms Fluent decelerate，弹层与箭头为 110ms decelerate，弹层从按钮左下贴边展开。
 
 ## 缓动
 
 核心变量：
 
 ```css
---fluent-ease: cubic-bezier(.1, .9, .2, 1);
---fluent-fast: 140ms;
---fluent-normal: 200ms;
+--fluent-ease: cubic-bezier(.215, .61, .355, 1);
+--fluent-fast: 80ms;
+--fluent-normal: 140ms;
 ```
 
 颜色、描边和阴影使用快速时长；布局宽度与面板状态使用常规时长。主题切换、侧栏展开、代码复制、搜索、语言菜单和设置面板都复用这组变量。
@@ -207,7 +215,7 @@
 页内目录固定为较窄的 188px 列，并通过 3px 指示条标记当前章节。标题右侧按钮可以整栏折叠为 38px 轨道，状态写入浏览器；每个有子标题的目录节点仍可单独折叠。版本从顶栏移到左下角侧栏页脚，顶栏只保留面包屑、语言、版本、搜索和设置等当前任务入口。
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-a3d0ba556e.js";</script>
-    <script src="../../assets/md2html/runtime-30392f6ccb.js"></script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-08beca7f71.js";</script>
+    <script src="../../assets/md2html/runtime-e54adac8d0.js"></script>
 </body>
 </html>

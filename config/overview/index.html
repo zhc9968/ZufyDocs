@@ -6,9 +6,11 @@
     <meta name="description" content="顶层字段、变量和资源映射。">
     <title>配置结构总览 · md2html</title>
     <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<script>window.MD2HTML_UI={"layout":{"sidebarWidth":268,"sidebarMinWidth":220,"sidebarMaxWidth":360,"topbarHeight":64,"sheetMaxWidth":1480,"docMainMaxWidth":900,"tocWidth":188,"tocCollapsedWidth":38},"spacing":{"mainPaddingX":18,"mainPaddingTop":14,"sheetMinHeightOffset":34,"docPaddingTop":50,"docPaddingBottom":68,"docPaddingInline":64,"docColumnGap":48,"homeHeroPaddingTop":84,"homeHeroPaddingBottom":54,"homePaddingInline":86,"homeSectionPaddingTop":32,"homeSectionPaddingBottom":38}};</script>
     <script>
         (function () {
             var root = document.documentElement;
+            var ui = window.MD2HTML_UI || { layout: { sidebarMinWidth: 220, sidebarMaxWidth: 360 } };
             try {
                 var theme = localStorage.getItem('md2html-theme');
                 if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
@@ -18,18 +20,19 @@
                 var sidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
                 if (sidebar) {
                     if (sidebar.collapsed === true) root.dataset.siteSidebar = 'collapsed';
-                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(360, Math.max(220, sidebar.width)) + 'px');
+                    if (Number.isFinite(sidebar.width)) root.style.setProperty('--site-sidebar-width', Math.min(ui.layout.sidebarMaxWidth, Math.max(ui.layout.sidebarMinWidth, sidebar.width)) + 'px');
                 }
             } catch (e) {}
         })();
     </script>
 <script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/config/overview/index.html"}};try{var saved=localStorage.getItem("md2html-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/md2html/runtime-ed0c762d8d.css">
+    <link rel="stylesheet" href="../../assets/md2html/runtime-7554d86efe.css">
+    <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="config/overview/">
 <script type="application/json" id="siteSettingsDefaults">{"readingAid":false,"codeWrap":false,"motion":true}</script>
     <div class="site-app">
-<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页">    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="index.html" aria-current="page">配置结构总览</a>    <a class="site-nav-link" href="../build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
+<aside class="site-sidebar" id="siteSidebar">  <a class="site-brand" href="../../index.html"><span class="site-brand-mark">M</span><span class="site-brand-copy"><strong>md2html</strong><small>文档首页</small></span></a>  <div class="site-sidebar-scroll"><nav aria-label="文档首页"><div class="site-nav-indicator" id="siteNavIndicator" aria-hidden="true"></div>    <a class="site-nav-home" href="../../index.html"><span>文档首页</span><span>&#8599;</span></a>    <section class="site-nav-group"><h2>开始使用</h2>    <a class="site-nav-link" href="../../guide/overview/index.html">完整说明</a>    <a class="site-nav-link" href="../../guide/quick-start/index.html">快速开始</a>    <a class="site-nav-link" href="../../guide/cli/index.html">命令行与 Python</a>    </section>    <section class="site-nav-group"><h2>配置手册</h2>    <a class="site-nav-link" href="index.html" aria-current="page">配置结构总览</a>    <a class="site-nav-link" href="../build/index.html">构建、设置与搜索</a>    <a class="site-nav-link" href="../navigation/index.html">页面、导航与首页</a>    <a class="site-nav-link" href="../variants/index.html">多语言、版本与模板</a>    </section>    <section class="site-nav-group"><h2>语法手册</h2>    <a class="site-nav-link" href="../../syntax/markdown/index.html">Markdown 完整语法</a>    </section>    <section class="site-nav-group"><h2>实现说明</h2>    <a class="site-nav-link" href="../../api/index.html">参考手册总览</a>    <a class="site-nav-link" href="../../internals/pipeline/index.html">转换流水线</a>    <a class="site-nav-link" href="../../internals/site-build/index.html">站点构建流程</a>    <a class="site-nav-link" href="../../internals/output/index.html">输出、校验与清理</a>    <a class="site-nav-link" href="../../internals/design/index.html">视觉与 Fluent 动效</a>    </section>  </nav></div>  <div class="site-sidebar-footer"><div class="site-sidebar-version"><span>版本</span><strong>v2.0</strong></div><a class="site-repo-link" href="https://github.com/zhc9968/md2html" target="_blank" rel="noreferrer"><span>GitHub 仓库</span><span>&#8599;</span></a></div>  <div class="site-resize-handle" id="siteResizeHandle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="360" aria-valuenow="268"></div></aside>
         <div class="site-mobile-overlay" id="siteMobileOverlay"></div>
         <div class="site-workspace">
             <header class="site-topbar">
@@ -37,7 +40,6 @@
                 <div class="site-breadcrumb">
 <a href="../../index.html">md2html</a><span class="site-sep">&#8250;</span><span>配置手册</span><span class="site-sep">&#8250;</span><span class="site-current">配置结构总览</span>
                 </div>
-<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="语言" hidden><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="zh" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><b aria-hidden="true">&#10003;</b></button><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="en" data-href="../../en/config/overview/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span><b aria-hidden="true"></b></button></div></div></div>
                 <div class="site-search" id="siteSearch">
                     <div class="site-search-input-wrap">
                         <span class="site-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg></span>
@@ -46,6 +48,7 @@
                     </div>
                     <div class="site-search-results" id="siteSearchResults" role="listbox"></div>
                 </div>
+<div class="site-variant-selectors"><div class="site-locale-picker" id="siteLocalePicker"><button class="site-locale-button" id="siteLocaleButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteLocaleMenu"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span><i aria-hidden="true">&#9662;</i></button><div class="site-locale-menu" id="siteLocaleMenu" role="listbox" aria-label="语言" hidden><button class="site-locale-option" type="button" role="option" aria-selected="true" data-locale="zh" data-href="index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#de2910"/><path d="m5 3 1 2.2 2.4.3-1.8 1.6.5 2.3L5 8.2 2.9 9.4l.5-2.3L1.6 5.5 4 5.2z" fill="#ffde00"/></svg><span>简体中文</span></button><button class="site-locale-option" type="button" role="option" aria-selected="false" data-locale="en" data-href="../../en/config/overview/index.html"><svg viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><path d="M0 2h24M0 6h24M0 10h24M0 14h24" stroke="#d9534f" stroke-width="2"/><rect width="11" height="8" rx="2" fill="#31569b"/><circle cx="3" cy="2.5" r=".7" fill="#fff"/><circle cx="7" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="5.5" r=".7" fill="#fff"/></svg><span>English</span></button></div></div></div>
                 <button class="site-icon-button site-theme-button" id="siteThemeToggle" type="button" title="切换主题（浅色/深色）">&#9789;</button>
 <div class="site-settings" id="siteSettings"><button class="site-icon-button" id="siteSettingsToggle" type="button" aria-controls="siteSettingsPanel" aria-expanded="false" title="站点设置" aria-label="打开站点设置">&#9881;</button><div class="site-settings-panel" id="siteSettingsPanel" hidden><div class="site-settings-head"><strong>站点设置</strong><button class="site-settings-close" id="siteSettingsClose" type="button" aria-label="关闭站点设置">&#10005;</button></div><label class="site-setting-row"><span class="site-setting-copy"><strong>显示阅读辅助</strong><small>在每页顶部提供原始 Markdown 阅读入口</small></span><input type="checkbox" data-site-setting="readingAid"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>自动换行代码</strong><small>长代码在正文宽度内换行，不横向滚动</small></span><input type="checkbox" data-site-setting="codeWrap"></label><label class="site-setting-row"><span class="site-setting-copy"><strong>启用界面动画</strong><small>关闭后减少侧栏、卡片和滚动动画</small></span><input type="checkbox" data-site-setting="motion" checked></label><div class="site-settings-foot"><span class="site-settings-note">设置会保存在当前浏览器</span><button class="site-settings-reset" id="siteSettingsReset" type="button">恢复默认设置</button></div></div></div>
             </header>
@@ -64,6 +67,7 @@
 | `build` | object | 构建、搜索、检查与清理 |
 | `settings` | object | 浏览器端设置默认值 |
 | `markdown` | object | Python-Markdown 扩展 |
+| `ui` | object | 页面布局、边距和栏宽 |
 | `components` | object | `docs` 预设的组件开关 |
 | `assets` | array | 静态资源复制映射 |
 | `styles` / `scripts` | array | 调用者 CSS / JS |
@@ -104,6 +108,12 @@
 ## 网站图标
 
 `icon` 接受本地文件或 URL。本地文件会复制到输出的 `assets/`，每个页面再按自身目录深度写入正确的相对 `&lt;link rel="icon"&gt;`。命令行 `--icon PATH` 可覆盖配置值；SVG、PNG 和 ICO 均可使用。
+
+## 页面布局 `ui`
+
+`ui.layout` 设置侧栏默认/最小/最大宽度、顶栏高度、画布最大宽度、正文最大宽度、页内目录宽度和折叠宽度。`ui.spacing` 设置主区域内边距、文档区上/下/两侧间距、两栏间距以及首页 Hero/分组区外边距。这些值由生成器写入 CSS 自定义属性，浏览器拖动侧栏时也读取同一个配置。
+
+列表行高、指示器、控件圆角、按钮尺寸、颜色和动画时长属于 ZufyUI 视觉语言，保留在生成器内置样式中，不作为页面布局配置暴露。
 
 ## 最小站点
 
@@ -163,6 +173,11 @@
 <td>Python-Markdown 扩展</td>
 </tr>
 <tr>
+<td><code>ui</code></td>
+<td>object</td>
+<td>页面布局、边距和栏宽</td>
+</tr>
+<tr>
 <td><code>components</code></td>
 <td>object</td>
 <td><code>docs</code> 预设的组件开关</td>
@@ -204,14 +219,14 @@
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-31c01164', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-b7e9e63e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v{{VERSION}}"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{PRODUCT}} Docs"</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-31c01164" style="display: none;">{
+<pre id="code-b7e9e63e" style="display: none;">{
   "version": "v{{VERSION}}",
   "title": "{{PRODUCT}} Docs"
 }</pre>
@@ -222,7 +237,7 @@
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-e56087cf', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-74cd81b9', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"assets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -232,7 +247,7 @@
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-e56087cf" style="display: none;">{
+<pre id="code-74cd81b9" style="display: none;">{
   "assets": [
     "images",
     { "source": "diagrams", "dest": "pictures/diagrams" },
@@ -243,12 +258,15 @@
 <p>目录会递归复制。Markdown 中以源文件位置解析得到的本地资源，只要位于某个已声明源目录内，就会被改写到对应输出位置。</p>
 <h2 id="网站图标">网站图标</h2>
 <p><code>icon</code> 接受本地文件或 URL。本地文件会复制到输出的 <code>assets/</code>，每个页面再按自身目录深度写入正确的相对 <code>&lt;link rel="icon"&gt;</code>。命令行 <code>--icon PATH</code> 可覆盖配置值；SVG、PNG 和 ICO 均可使用。</p>
+<h2 id="页面布局-ui">页面布局 <code>ui</code></h2>
+<p><code>ui.layout</code> 设置侧栏默认/最小/最大宽度、顶栏高度、画布最大宽度、正文最大宽度、页内目录宽度和折叠宽度。<code>ui.spacing</code> 设置主区域内边距、文档区上/下/两侧间距、两栏间距以及首页 Hero/分组区外边距。这些值由生成器写入 CSS 自定义属性，浏览器拖动侧栏时也读取同一个配置。</p>
+<p>列表行高、指示器、控件圆角、按钮尺寸、颜色和动画时长属于 ZufyUI 视觉语言，保留在生成器内置样式中，不作为页面布局配置暴露。</p>
 <h2 id="最小站点">最小站点</h2>
 <p>只提供标题和一个页面也能构建：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-cff0664a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-dcabae64', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Docs"</span><span class="p">,</span>
@@ -257,14 +275,14 @@
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-cff0664a" style="display: none;">{
+<pre id="code-dcabae64" style="display: none;">{
   "title": "Docs",
   "pages": [
     { "title": "Intro", "source": "intro.md", "route": "intro/" }
   ]
 }</pre>
 </div>
-<p>没有 <code>home</code> 时不会创建根 <code>index.html</code>；没有 <code>variants</code> 时按单站点处理。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; 上一篇</small><strong>命令行与 Python</strong></a><a class="next" href="../build/index.html"><small>下一篇 &#8594;</small><strong>构建、设置与搜索</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="顶层字段"><div class="toc-row"><a href="#顶层字段" data-target="顶层字段">顶层字段</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="占位符变量"><div class="toc-row"><a href="#占位符变量" data-target="占位符变量">占位符变量</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="资源映射"><div class="toc-row"><a href="#资源映射" data-target="资源映射">资源映射</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="网站图标"><div class="toc-row"><a href="#网站图标" data-target="网站图标">网站图标</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="最小站点"><div class="toc-row"><a href="#最小站点" data-target="最小站点">最小站点</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
+<p>没有 <code>home</code> 时不会创建根 <code>index.html</code>；没有 <code>variants</code> 时按单站点处理。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../guide/cli/index.html"><small>&#8592; 上一篇</small><strong>命令行与 Python</strong></a><a class="next" href="../build/index.html"><small>下一篇 &#8594;</small><strong>构建、设置与搜索</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="顶层字段"><div class="toc-row"><a href="#顶层字段" data-target="顶层字段">顶层字段</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="占位符变量"><div class="toc-row"><a href="#占位符变量" data-target="占位符变量">占位符变量</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="资源映射"><div class="toc-row"><a href="#资源映射" data-target="资源映射">资源映射</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="网站图标"><div class="toc-row"><a href="#网站图标" data-target="网站图标">网站图标</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="页面布局-ui"><div class="toc-row"><a href="#页面布局-ui" data-target="页面布局-ui">页面布局 ui</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="最小站点"><div class="toc-row"><a href="#最小站点" data-target="最小站点">最小站点</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>md2html</span>
@@ -287,6 +305,7 @@
 | `build` | object | 构建、搜索、检查与清理 |
 | `settings` | object | 浏览器端设置默认值 |
 | `markdown` | object | Python-Markdown 扩展 |
+| `ui` | object | 页面布局、边距和栏宽 |
 | `components` | object | `docs` 预设的组件开关 |
 | `assets` | array | 静态资源复制映射 |
 | `styles` / `scripts` | array | 调用者 CSS / JS |
@@ -328,6 +347,12 @@
 
 `icon` 接受本地文件或 URL。本地文件会复制到输出的 `assets/`，每个页面再按自身目录深度写入正确的相对 `&lt;link rel="icon"&gt;`。命令行 `--icon PATH` 可覆盖配置值；SVG、PNG 和 ICO 均可使用。
 
+## 页面布局 `ui`
+
+`ui.layout` 设置侧栏默认/最小/最大宽度、顶栏高度、画布最大宽度、正文最大宽度、页内目录宽度和折叠宽度。`ui.spacing` 设置主区域内边距、文档区上/下/两侧间距、两栏间距以及首页 Hero/分组区外边距。这些值由生成器写入 CSS 自定义属性，浏览器拖动侧栏时也读取同一个配置。
+
+列表行高、指示器、控件圆角、按钮尺寸、颜色和动画时长属于 ZufyUI 视觉语言，保留在生成器内置样式中，不作为页面布局配置暴露。
+
 ## 最小站点
 
 只提供标题和一个页面也能构建：
@@ -344,7 +369,7 @@
 没有 `home` 时不会创建根 `index.html`；没有 `variants` 时按单站点处理。
 
 </pre>
-    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-a3d0ba556e.js";</script>
-    <script src="../../assets/md2html/runtime-30392f6ccb.js"></script>
+    <script>window.MD2HTML_SEARCH_META_URL="../../search/meta-08beca7f71.js";</script>
+    <script src="../../assets/md2html/runtime-e54adac8d0.js"></script>
 </body>
 </html>

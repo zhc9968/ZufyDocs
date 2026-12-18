@@ -2,6 +2,9 @@
 (function () {
     var root = document.documentElement;
     var body = document.body;
+    var siteUi = window.MD2HTML_UI || {
+        layout: { sidebarWidth: 268, sidebarMinWidth: 220, sidebarMaxWidth: 360 }
+    };
 
     // -------- 主题 --------
     var themeBtn = document.getElementById('siteThemeToggle');
@@ -95,19 +98,28 @@
     var localePicker = document.getElementById('siteLocalePicker');
     var localeButton = document.getElementById('siteLocaleButton');
     var localeMenu = document.getElementById('siteLocaleMenu');
+    var localeCloseTimer = null;
     function setLocaleMenu(open) {
         if (!localeButton || !localeMenu) return;
-        localeMenu.hidden = !open;
         localeButton.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) {
+            clearTimeout(localeCloseTimer);
+            localeMenu.hidden = false;
+            localeMenu.classList.remove('closing');
             var option = localeMenu.querySelector('.site-locale-option');
             if (option) option.focus();
+        } else if (!localeMenu.hidden) {
+            localeMenu.classList.add('closing');
+            localeCloseTimer = setTimeout(function () {
+                localeMenu.hidden = true;
+                localeMenu.classList.remove('closing');
+            }, 110);
         }
     }
     if (localeButton && localeMenu) {
         localeButton.addEventListener('click', function (event) {
             event.stopPropagation();
-            setLocaleMenu(localeMenu.hidden);
+            setLocaleMenu(localeMenu.hidden || localeMenu.classList.contains('closing'));
         });
         localeMenu.querySelectorAll('.site-locale-option').forEach(function (option) {
             option.addEventListener('click', function () {
@@ -125,12 +137,12 @@
     var navToggle = document.getElementById('siteNavToggle');
     var navOverlay = document.getElementById('siteMobileOverlay');
     var resizeHandle = document.getElementById('siteResizeHandle');
-    var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: 268 };
+    var sidebarState = { collapsed: root.getAttribute('data-site-sidebar') === 'collapsed', width: siteUi.layout.sidebarWidth };
     try {
         var storedSidebar = JSON.parse(localStorage.getItem('md2html-site-sidebar') || 'null');
         if (storedSidebar) {
             sidebarState.collapsed = storedSidebar.collapsed === true;
-            if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(360, Math.max(220, storedSidebar.width));
+            if (Number.isFinite(storedSidebar.width)) sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, storedSidebar.width));
         }
     } catch (e) {}
     function saveSidebar() {
@@ -173,7 +185,7 @@
             var startWidth = sidebarState.width;
             resizeHandle.setPointerCapture(event.pointerId);
             function move(moveEvent) {
-                sidebarState.width = Math.min(360, Math.max(220, startWidth + moveEvent.clientX - startX));
+                sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, startWidth + moveEvent.clientX - startX));
                 root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
             }
             function finish() {
@@ -189,7 +201,7 @@
         resizeHandle.addEventListener('keydown', function (event) {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
-            sidebarState.width = Math.min(360, Math.max(220, sidebarState.width + (event.key === 'ArrowRight' ? 12 : -12)));
+            sidebarState.width = Math.min(siteUi.layout.sidebarMaxWidth, Math.max(siteUi.layout.sidebarMinWidth, sidebarState.width + (event.key === 'ArrowRight' ? 12 : -12)));
             root.style.setProperty('--site-sidebar-width', sidebarState.width + 'px');
             resizeHandle.setAttribute('aria-valuenow', String(sidebarState.width));
             saveSidebar();
@@ -202,6 +214,90 @@
     applySidebar();
     if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleViewportChange);
     else if (desktopQuery.addListener) desktopQuery.addListener(handleViewportChange);
+
+    // -------- 列表指示器：按 ListView 的指示器位置切换逻辑移动 --------
+    var navIndicator = document.getElementById('siteNavIndicator');
+    var navScroller = document.querySelector('.site-sidebar-scroll');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-sidebar .site-nav-home, .site-sidebar .site-nav-link'));
+    function saveNavScroll() {
+        if (!navScroller) return;
+        try { sessionStorage.setItem('md2html-nav-scroll', String(navScroller.scrollTop)); } catch (e) {}
+    }
+    if (navScroller) {
+        var savedNavScroll = NaN;
+        try { savedNavScroll = Number(sessionStorage.getItem('md2html-nav-scroll')); } catch (e) {}
+        if (Number.isFinite(savedNavScroll) && savedNavScroll >= 0) {
+            navScroller.scrollTop = savedNavScroll;
+            requestAnimationFrame(function () { navScroller.scrollTop = savedNavScroll; });
+        }
+        navScroller.addEventListener('scroll', saveNavScroll, { passive: true });
+    }
+    function navIndicatorGeometry(link) {
+        if (!link) return null;
+        return {
+            top: link.offsetTop + link.offsetHeight * 0.2,
+            left: link.offsetLeft + 4,
+            height: link.offsetHeight * 0.6
+        };
+    }
+    function animateListIndicator(element, targetTop, animate) {
+        if (!element) return;
+        if (element._indicatorFrame) cancelAnimationFrame(element._indicatorFrame);
+        var motion = element._indicatorMotion || { top: targetTop, last: 0 };
+        if (!animate) {
+            motion.top = targetTop;
+            element.style.top = targetTop + 'px';
+            element._indicatorMotion = motion;
+            return;
+        }
+        motion.last = performance.now();
+        function step(now) {
+            var dt = Math.min(0.1, Math.max(0, (now - motion.last) / 1000));
+            motion.last = now;
+            var factor = 1 - Math.exp(-dt * 18);
+            motion.top += (targetTop - motion.top) * factor;
+            if (Math.abs(targetTop - motion.top) < 0.01) motion.top = targetTop;
+            element.style.top = motion.top + 'px';
+            if (Math.abs(targetTop - motion.top) >= 0.01) {
+                element._indicatorFrame = requestAnimationFrame(step);
+            }
+        }
+        element._indicatorMotion = motion;
+        element._indicatorFrame = requestAnimationFrame(step);
+    }
+    function placeNavIndicator(geometry, animate) {
+        if (!navIndicator || !geometry) return;
+        navIndicator.style.left = geometry.left + 'px';
+        navIndicator.style.height = geometry.height + 'px';
+        navIndicator.style.opacity = '1';
+        animateListIndicator(navIndicator, geometry.top, animate === true);
+    }
+    var activeNavLink = document.querySelector('.site-sidebar .site-nav-home[aria-current="page"], .site-sidebar .site-nav-link[aria-current="page"]');
+    var currentNavGeometry = navIndicatorGeometry(activeNavLink);
+    if (navIndicator && currentNavGeometry) {
+        var previousNavGeometry = null;
+        try { previousNavGeometry = JSON.parse(sessionStorage.getItem('md2html-nav-indicator') || 'null'); } catch (e) {}
+        if (previousNavGeometry && Number.isFinite(previousNavGeometry.top)) {
+            navIndicator.style.left = previousNavGeometry.left + 'px';
+            navIndicator.style.height = previousNavGeometry.height + 'px';
+            navIndicator.style.opacity = '1';
+            animateListIndicator(navIndicator, previousNavGeometry.top, false);
+            requestAnimationFrame(function () { placeNavIndicator(currentNavGeometry, true); });
+        } else {
+            placeNavIndicator(currentNavGeometry, false);
+        }
+        navLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                var next = navIndicatorGeometry(link);
+                if (next && link.hasAttribute('href')) {
+                    try {
+                        sessionStorage.setItem('md2html-nav-indicator', JSON.stringify(currentNavGeometry || next));
+                        saveNavScroll();
+                    } catch (e) {}
+                }
+            });
+        });
+    }
 
     // -------- 页内目录：折叠、滚动高亮与平滑跳转 --------
     var tocCollapse = document.getElementById('siteTocCollapse');
@@ -216,6 +312,7 @@
     applyTocCollapsed(tocCollapsed);
     if (tocCollapse) tocCollapse.addEventListener('click', function () {
         applyTocCollapsed(!tocCollapsed);
+        requestAnimationFrame(refreshTocLayout);
     });
     var tocState = {};
     try { tocState = JSON.parse(localStorage.getItem('md2html-site-toc-state') || '{}'); } catch (e) { tocState = {}; }
@@ -229,11 +326,29 @@
             item.classList.toggle('collapsed');
             tocState[slug] = item.classList.contains('collapsed');
             try { localStorage.setItem('md2html-site-toc-state', JSON.stringify(tocState)); } catch (e) {}
+            requestAnimationFrame(refreshTocLayout);
         });
     });
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.site-toc .toc-list a[data-target]'));
     var tocTargets = tocLinks.map(function (link) { return document.getElementById(link.getAttribute('data-target')); });
     var tocScroller = document.getElementById('siteToc');
+    var tocIndicator = document.getElementById('siteTocIndicator');
+    var lastTocIndex = -2;
+    function placeTocIndicator(link, animate) {
+        if (!tocIndicator) return;
+        if (!link) {
+            tocIndicator.style.opacity = '0';
+            return;
+        }
+        tocIndicator.style.left = (link.offsetLeft + 4) + 'px';
+        tocIndicator.style.height = (link.offsetHeight * 0.6) + 'px';
+        tocIndicator.style.opacity = '1';
+        animateListIndicator(tocIndicator, link.offsetTop + link.offsetHeight * 0.2, animate === true);
+    }
+    function refreshTocLayout() {
+        spyToc();
+        if (tocLinks[lastTocIndex]) placeTocIndicator(tocLinks[lastTocIndex], false);
+    }
     function spyToc() {
         if (!tocLinks.length) return;
         var position = window.scrollY + 145;
@@ -242,7 +357,12 @@
             var target = tocTargets[i];
             if (target && target.offsetTop <= position) current = i;
         }
+        if (current < 0) current = 0;
         tocLinks.forEach(function (link, index) { link.classList.toggle('active', index === current); });
+        if (current !== lastTocIndex) {
+            placeTocIndicator(tocLinks[current], lastTocIndex >= 0);
+            lastTocIndex = current;
+        }
         if (current >= 0 && tocScroller) {
             var active = tocLinks[current];
             var linkRect = active.getBoundingClientRect();
@@ -373,11 +493,32 @@
         if (at === 0 || text.indexOf(' ' + query) >= 0) return weight + (prefixEnabled ? prefixWeight : 0);
         return weight;
     }
+    function moveSearchListIndicator(row) {
+        if (!searchResults) return;
+        var indicator = searchResults.querySelector('.site-search-list-indicator');
+        if (!indicator) {
+            indicator = document.createElement('div');
+            indicator.className = 'site-search-list-indicator';
+            indicator.setAttribute('aria-hidden', 'true');
+            searchResults.appendChild(indicator);
+        }
+        if (!row) {
+            indicator.style.opacity = '0';
+            return;
+        }
+        var targetTop = row.offsetTop + row.offsetHeight * 0.2;
+        var shouldAnimate = indicator.style.opacity === '1' && !!indicator._indicatorMotion;
+        indicator.style.height = (row.offsetHeight * 0.6) + 'px';
+        indicator.style.left = '4px';
+        indicator.style.opacity = '1';
+        animateListIndicator(indicator, targetTop, shouldAnimate);
+    }
     function setActiveResult(index) {
         var rows = searchResults.querySelectorAll('.site-search-result');
         if (!rows.length) return;
         activeResult = (index + rows.length) % rows.length;
         rows.forEach(function (row, i) { row.classList.toggle('active', i === activeResult); });
+        moveSearchListIndicator(rows[activeResult]);
         rows[activeResult].scrollIntoView({ block: 'nearest' });
     }
     function renderSearch() {
