@@ -467,6 +467,12 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
 .site-nav-children { margin: 0 0 8px 12px; padding-left: 10px; border-left: 1px solid var(--border-color); }
 .site-nav-children .site-nav-link { padding: 6px 10px; font-size: .81rem; }
 .site-sidebar-footer { flex: 0 0 auto; padding: 12px 14px 16px; border-top: 1px solid var(--border-color); }
+.site-sidebar-meta-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    margin-bottom: 7px;
+}
 .site-sidebar-version {
     display: flex;
     align-items: center;
@@ -478,6 +484,34 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     color: var(--muted-color);
     font-size: .7rem;
 }
+.site-sidebar-meta-row .site-sidebar-version {
+    min-height: 30px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--theme-border-soft);
+    border-radius: 4px;
+    justify-content: flex-start;
+}
+.site-source-button {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--theme-text);
+    background: var(--theme-selection);
+    text-decoration: none;
+    font-size: .76rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition: border-color var(--fluent-fast) var(--fluent-ease), background-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-source-button:hover { color: var(--theme-text); border-color: var(--theme-accent); background: var(--theme-selection); text-decoration: none; }
+.site-source-button:active { background: var(--theme-control-pressed); }
+.site-source-action { margin: 20px 0; }
 .site-sidebar-version strong {
     padding: 2px 7px;
     border: 1px solid var(--border-color);
