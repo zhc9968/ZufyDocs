@@ -63,7 +63,7 @@
 
 ## 完整文档源码
 
-`full_source.enabled` 默认为 `true`，按导航顺序把当前 variant 的全部页面合并为 `full_source.path`（默认 `source.md`）。侧栏左下角把版本压到左半边，右半边显示 `full_source.label` 或默认“浏览完整文档源码”按钮；点击直接打开纯 Markdown。`full_source.href` 可覆盖跳转目标，Markdown 中的 `###source_button: 自定义文字` 与该默认按钮共用同一目标。
+`full_source.enabled` 默认为 `true`，按导航顺序把当前 variant 的全部页面合并为 `full_source.path`（默认 `source.md`）。侧栏左下角把版本压到左半边、版本号靠右，右半边显示 `full_source.label` 或默认“文档源码”按钮；点击直接打开纯 Markdown。`full_source.href` 可覆盖跳转目标，Markdown 中的 `###source_button: 自定义文字` 与该默认按钮共用同一目标。
 
 ## 最小站点
 

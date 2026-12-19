@@ -490,7 +490,7 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     padding: 0 8px;
     border: 1px solid var(--theme-border-soft);
     border-radius: 4px;
-    justify-content: flex-start;
+    justify-content: space-between;
 }
 .site-source-button {
     min-height: 30px;

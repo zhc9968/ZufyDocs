@@ -477,7 +477,7 @@ zufydocs.build_site(
 
 ## 完整文档源码
 
-`full_source.enabled` 默认为 `true`，按导航顺序把当前 variant 的全部页面合并为 `full_source.path`（默认 `source.md`）。侧栏左下角把版本压到左半边，右半边显示 `full_source.label` 或默认“浏览完整文档源码”按钮；点击直接打开纯 Markdown。`full_source.href` 可覆盖跳转目标，Markdown 中的 `###source_button: 自定义文字` 与该默认按钮共用同一目标。
+`full_source.enabled` 默认为 `true`，按导航顺序把当前 variant 的全部页面合并为 `full_source.path`（默认 `source.md`）。侧栏左下角把版本压到左半边、版本号靠右，右半边显示 `full_source.label` 或默认“文档源码”按钮；点击直接打开纯 Markdown。`full_source.href` 可覆盖跳转目标，Markdown 中的 `###source_button: 自定义文字` 与该默认按钮共用同一目标。
 
 ## 最小站点
 
@@ -772,7 +772,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 在任意站点页面里单独写一行：
 
 ```markdown
-###source_button: 浏览完整文档源码
+###source_button: 文档源码
 ```
 
 会生成一个半强调色按钮，跳转到当前语言 variant 的 `source.md`。冒号后的文字可自定义；不写时使用 `full_source.label`。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。

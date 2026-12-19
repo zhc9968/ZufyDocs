@@ -68,7 +68,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 在任意站点页面里单独写一行：
 
 ```markdown
-###source_button: 浏览完整文档源码
+###source_button: 文档源码
 ```
 
 会生成一个半强调色按钮，跳转到当前语言 variant 的 `source.md`。冒号后的文字可自定义；不写时使用 `full_source.label`。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。

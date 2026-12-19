@@ -37,7 +37,7 @@ Single-file mode rewrites relative `.md` and `.markdown` targets to `.html`. Sit
 Place this on its own line in any site page:
 
 ```markdown
-###source_button: View full Markdown
+###source_button: Source
 ```
 
 It renders a semi-accent button targeting the current language variant's `source.md`. The text after the colon is optional; otherwise `full_source.label` is used. This custom Markdown entry and the default sidebar button share one target.
