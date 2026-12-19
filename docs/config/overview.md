@@ -13,6 +13,7 @@
 | `settings` | object | 浏览器端设置默认值 |
 | `markdown` | object | Python-Markdown 扩展 |
 | `ui` | object | 页面布局、边距和栏宽 |
+| `full_source` | object | 完整 Markdown 文件及侧栏入口 |
 | `components` | object | `docs` 预设的组件开关 |
 | `assets` | array | 静态资源复制映射 |
 | `styles` / `scripts` | array | 调用者 CSS / JS |
@@ -59,6 +60,10 @@
 `ui.layout` 设置侧栏默认/最小/最大宽度、顶栏高度、画布最大宽度、正文最大宽度、页内目录宽度和折叠宽度。`ui.spacing` 设置主区域内边距、文档区上/下/两侧间距、两栏间距以及首页 Hero/分组区外边距。这些值由生成器写入 CSS 自定义属性，浏览器拖动侧栏时也读取同一个配置。
 
 列表行高、指示器、控件圆角、按钮尺寸、颜色和动画时长属于 ZufyUI 视觉语言，保留在生成器内置样式中，不作为页面布局配置暴露。
+
+## 完整文档源码
+
+`full_source.enabled` 默认为 `true`，按导航顺序把当前 variant 的全部页面合并为 `full_source.path`（默认 `source.md`）。侧栏左下角把版本压到左半边，右半边显示 `full_source.label` 或默认“浏览完整文档源码”按钮；点击直接打开纯 Markdown。`full_source.href` 可覆盖跳转目标，Markdown 中的 `###source_button: 自定义文字` 与该默认按钮共用同一目标。
 
 ## 最小站点
 

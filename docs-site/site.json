@@ -63,6 +63,11 @@
       "homeSectionPaddingBottom": 38
     }
   },
+  "full_source": {
+    "enabled": true,
+    "label": "浏览完整文档源码",
+    "path": "source.md"
+  },
   "assets": [
     { "source": "../LICENSE", "dest": "LICENSE" }
   ],
@@ -218,6 +223,11 @@
       "prefix": "en/",
       "lang": "en",
       "ui_lang": "en",
+      "full_source": {
+        "enabled": true,
+        "label": "View full Markdown",
+        "path": "source.md"
+      },
       "title": "ZufyDocs",
       "description": "A single-file Markdown-to-HTML converter and composable static documentation-site generator.",
       "repo_label": "GitHub repository",

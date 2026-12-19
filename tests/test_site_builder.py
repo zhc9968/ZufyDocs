@@ -37,7 +37,8 @@ class SiteBuilderTests(unittest.TestCase):
                 "## 第一步\n\n"
                 "内容。\n\n"
                 "## 第二步\n\n"
-                "更多内容。\n"
+                "更多内容。\n\n"
+                "###source_button: Read full source\n"
             )
         with open(os.path.join(root, "pages", "api.md"), "w", encoding="utf-8") as f:
             f.write(
@@ -104,6 +105,7 @@ class SiteBuilderTests(unittest.TestCase):
                 ".nojekyll",
                 "index.html",
                 "search.json",
+                "source.md",
                 "assets/sample.json",
                 "assets/demo.svg",
                 "guide/start/index.html",
@@ -137,6 +139,14 @@ class SiteBuilderTests(unittest.TestCase):
             self.assertIn('class="site-toc"', html)
             self.assertIn('class="site-page-nav"', html)
             self.assertIn('data-root="../../"', html)
+            self.assertIn('class="site-source-button site-sidebar-source" href="../../source.md"', html)
+            self.assertIn('class="site-source-button" href="../../source.md"', html)
+            self.assertIn("Read full source", html)
+            with open(os.path.join(out, "source.md"), encoding="utf-8") as f:
+                full_source = f.read()
+            self.assertIn("Demo Docs 完整文档", full_source)
+            self.assertIn("# 快速开始", full_source)
+            self.assertIn("# 清单", full_source)
 
             soup = BeautifulSoup(html, "html.parser")
             self.assertEqual(len(soup.find_all("h1")), 1)

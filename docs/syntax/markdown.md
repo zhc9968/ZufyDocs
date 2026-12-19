@@ -63,6 +63,16 @@ HTML 标题由 BeautifulSoup 提取。已有 `id` 会保留，否则按小写文
 
 Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` 或 `build.variables` 替换。替换发生在 Markdown 解析之前，因此变量可以出现在标题、代码片段、链接和章节指令中。
 
+## 完整源码按钮
+
+在任意站点页面里单独写一行：
+
+```markdown
+###source_button: 浏览完整文档源码
+```
+
+会生成一个半强调色按钮，跳转到当前语言 variant 的 `source.md`。冒号后的文字可自定义；不写时使用 `full_source.label`。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。
+
 ## Python-Markdown 扩展
 
 `tables` 始终启用。其他扩展在 `markdown.extensions` 中声明，例如 `footnotes`、`def_list`、`attr_list`。扩展参数写入 `markdown.configs`。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。

@@ -98,6 +98,8 @@ I18N = {
         'site_clean_removed': '已清理 {n} 个过期的生成文件',
         'site_variant_locale': '语言',
         'site_variant_version': '版本',
+        'site_full_source': '浏览完整文档源码',
+        'site_full_source_open': '在新标签页打开完整 Markdown 源码',
     },
     'en': {
         'html_lang': 'en',
@@ -175,6 +177,8 @@ I18N = {
         'site_clean_removed': 'Removed {n} stale generated file(s)',
         'site_variant_locale': 'Language',
         'site_variant_version': 'Version',
+        'site_full_source': 'View full Markdown',
+        'site_full_source_open': 'Open the complete Markdown source in a new tab',
     },
 }
 
@@ -1206,6 +1210,12 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
 .site-nav-children { margin: 0 0 8px 12px; padding-left: 10px; border-left: 1px solid var(--border-color); }
 .site-nav-children .site-nav-link { padding: 6px 10px; font-size: .81rem; }
 .site-sidebar-footer { flex: 0 0 auto; padding: 12px 14px 16px; border-top: 1px solid var(--border-color); }
+.site-sidebar-meta-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    margin-bottom: 7px;
+}
 .site-sidebar-version {
     display: flex;
     align-items: center;
@@ -1217,6 +1227,34 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     color: var(--muted-color);
     font-size: .7rem;
 }
+.site-sidebar-meta-row .site-sidebar-version {
+    min-height: 30px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--theme-border-soft);
+    border-radius: 4px;
+    justify-content: flex-start;
+}
+.site-source-button {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--theme-text);
+    background: var(--theme-selection);
+    text-decoration: none;
+    font-size: .76rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition: border-color var(--fluent-fast) var(--fluent-ease), background-color var(--fluent-fast) var(--fluent-ease);
+}
+.site-source-button:hover { color: var(--theme-text); border-color: var(--theme-accent); background: var(--theme-selection); text-decoration: none; }
+.site-source-button:active { background: var(--theme-control-pressed); }
+.site-source-action { margin: 20px 0; }
 .site-sidebar-version strong {
     padding: 2px 7px;
     border: 1px solid var(--border-color);
@@ -3543,6 +3581,70 @@ def site_ui_script_markup(site):
     )
 
 
+def site_full_source_config(site):
+    raw = site.get('full_source', {})
+    if raw is False:
+        return {'enabled': False, 'label': '', 'path': '', 'href': ''}
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise ValueError("full_source must be an object or false")
+    prefix = site.get('_route_prefix') or ''
+    path = str(raw.get('path') or 'source.md').replace('\\', '/').lstrip('/')
+    if path.endswith('/'):
+        path += 'index.md'
+    normalized = posixpath.normpath(prefix + path)
+    if normalized in ('.', '..') or normalized.startswith('../') or posixpath.isabs(normalized):
+        raise ValueError("invalid full_source.path: %s" % path)
+    return {
+        'enabled': bool(raw.get('enabled', True)),
+        'label': str(raw.get('label') or t('site_full_source')),
+        'path': normalized,
+        'href': str(raw.get('href') or ''),
+    }
+
+
+def site_relative_file(from_route, target_file):
+    start = from_route.strip('/') or '.'
+    return posixpath.relpath(target_file.lstrip('/'), start=start)
+
+
+def build_full_source_text(site, pages):
+    title = str(site.get('title') or 'Docs')
+    language = str(site.get('_html_lang') or '')
+    english = language.lower().startswith('en')
+    heading = ('%s complete documentation' % title) if english else ('%s 完整文档' % title)
+    description = str(site.get('description') or '').strip()
+    parts = ['# ' + heading, '']
+    if description:
+        parts.extend(['> ' + description, ''])
+    for page in pages:
+        content = str(page.get('raw') or '').strip()
+        if not content:
+            content = '# %s' % page['title']
+        elif not re.match(r'^#\s+', content, re.UNICODE):
+            content = '# %s\n\n%s' % (page['title'], content)
+        parts.extend(['---', '', content, ''])
+    return '\n'.join(parts).rstrip() + '\n'
+
+
+def expand_site_source_buttons(markdown_text, site, current_route):
+    config = site_full_source_config(site)
+    if not config['enabled']:
+        return markdown_text
+    href = config['href'] or site_relative_file(current_route, config['path'])
+
+    def replace(match):
+        label = (match.group(1) or '').strip() or config['label']
+        return (
+            '<div class="site-source-action"><a class="site-source-button" href="%s" '
+            'target="_blank" rel="noreferrer">%s</a></div>'
+            % (escape_attr(href), escape_html(label))
+        )
+
+    return re.sub(r'^\s*###source_button(?:\s*:\s*(.*?))?\s*$', replace, markdown_text, flags=re.MULTILINE)
+
+
 def site_runtime_settings(config):
     raw = config.get('settings') or {}
     if not isinstance(raw, dict):
@@ -4076,11 +4178,33 @@ def build_site_sidebar(site, groups, current_route, page_routes, home_enabled=Tr
     repo_url = site.get('repo_url')
     version = str(site.get('version') or '').strip()
     footer_parts = []
+    full_source = site_full_source_config(site)
+    version_html = ''
     if version:
-        footer_parts.append(
+        version_html = (
             '<div class="site-sidebar-version"><span>%s</span><strong>%s</strong></div>'
             % (escape_html(t('site_variant_version')), escape_html(version))
         )
+    source_html = ''
+    if full_source['enabled']:
+        source_href = full_source['href'] or site_relative_file(
+            current_route or '', full_source['path']
+        )
+        source_html = (
+            '<a class="site-source-button site-sidebar-source" href="%s" target="_blank" '
+            'rel="noreferrer" title="%s">%s</a>'
+            % (
+                escape_attr(source_href),
+                escape_attr(t('site_full_source_open')),
+                escape_html(full_source['label']),
+            )
+        )
+    if version_html and source_html:
+        footer_parts.append('<div class="site-sidebar-meta-row">%s%s</div>' % (version_html, source_html))
+    elif version_html:
+        footer_parts.append(version_html)
+    elif source_html:
+        footer_parts.append(source_html)
     if repo_url:
         repo_label = site.get('repo_label') or t('site_repo')
         footer_parts.append(
@@ -4476,7 +4600,8 @@ def render_site_document(page, pages, page_index, site, groups, page_routes,
                          web_assets=None, home_enabled=True, runtime_assets=None, search_meta_path=''):
     web_assets = web_assets or []
     markdown_extensions, markdown_configs = site_markdown_config(site)
-    html_content = process_markdown(page['raw'], markdown_extensions, markdown_configs)
+    page_markdown = expand_site_source_buttons(page['raw'], site, page['route'])
+    html_content = process_markdown(page_markdown, markdown_extensions, markdown_configs)
     html_content = strip_site_page_title(html_content)
     soup, toc_html = enhance_content(html_content, toc_depth=toc_depth)
     rewrite_site_markup(
@@ -4776,6 +4901,7 @@ def render_site_home(site, config_dir, pages, groups, page_routes, out_dir, them
             raise FileNotFoundError("home Markdown source not found: %s" % home['source'])
         with open(source_path, 'r', encoding='utf-8-sig') as f:
             home_markdown = f.read()
+        home_markdown = expand_site_source_buttons(home_markdown, site, home_route)
         markdown_extensions, markdown_configs = site_markdown_config(site)
         home_html = process_markdown(home_markdown, markdown_extensions, markdown_configs)
         home_soup, _ = enhance_content(home_html, toc_depth=toc_depth)
@@ -5281,6 +5407,12 @@ def build_site(config_path, out_dir=None, toc_depth=None, theme=None, lang=None,
         groups = variant['groups']
         page_routes = {page['route'] for page in pages}
         search_meta_path = 'search/meta-pending.js' if site_component_enabled(site, 'search') else ''
+        full_source = site_full_source_config(site)
+        if full_source['enabled']:
+            write_file(
+                os.path.join(out_dir, *full_source['path'].split('/')),
+                build_full_source_text(site, pages),
+            )
         if meta['home_enabled']:
             all_search_items.extend(render_site_home(
                 site, config_dir, pages, groups, page_routes, out_dir, site_theme, icon_href,
