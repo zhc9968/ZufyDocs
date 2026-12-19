@@ -98,7 +98,7 @@ I18N = {
         'site_clean_removed': '已清理 {n} 个过期的生成文件',
         'site_variant_locale': '语言',
         'site_variant_version': '版本',
-        'site_full_source': '浏览完整文档源码',
+        'site_full_source': '文档源码',
         'site_full_source_open': '在新标签页打开完整 Markdown 源码',
     },
     'en': {
@@ -177,7 +177,7 @@ I18N = {
         'site_clean_removed': 'Removed {n} stale generated file(s)',
         'site_variant_locale': 'Language',
         'site_variant_version': 'Version',
-        'site_full_source': 'View full Markdown',
+        'site_full_source': 'Source',
         'site_full_source_open': 'Open the complete Markdown source in a new tab',
     },
 }
@@ -1233,7 +1233,7 @@ html[data-site-sidebar="collapsed"] .site-sidebar {
     padding: 0 8px;
     border: 1px solid var(--theme-border-soft);
     border-radius: 4px;
-    justify-content: flex-start;
+    justify-content: space-between;
 }
 .site-source-button {
     min-height: 30px;

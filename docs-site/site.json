@@ -65,7 +65,7 @@
   },
   "full_source": {
     "enabled": true,
-    "label": "浏览完整文档源码",
+    "label": "文档源码",
     "path": "source.md"
   },
   "assets": [
@@ -225,7 +225,7 @@
       "ui_lang": "en",
       "full_source": {
         "enabled": true,
-        "label": "View full Markdown",
+        "label": "Source",
         "path": "source.md"
       },
       "title": "ZufyDocs",
