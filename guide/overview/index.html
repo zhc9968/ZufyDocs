@@ -26,7 +26,7 @@
         })();
     </script>
 <script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/guide/overview/index.html"}};try{var saved=localStorage.getItem("zufydocs-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/zufydocs/runtime-5ae3bee019.css">
+    <link rel="stylesheet" href="../../assets/zufydocs/runtime-c4cc82d13b.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="guide/overview/">
@@ -361,22 +361,22 @@ ZufyDocs/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-f29b6029', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-3fa91f62', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>beautifulsoup4
 </pre></div>
-<pre id="code-f29b6029" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
+<pre id="code-3fa91f62" style="display: none;">pip install markdown pygments beautifulsoup4</pre>
 </div>
 <h2 id="快速开始">快速开始</h2>
 <p>转换单个文件：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-ec56afac', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-aa3d7d48', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>zufydocs.py<span class="w"> </span>input.md<span class="w"> </span>output.html
 </pre></div>
-<pre id="code-ec56afac" style="display: none;">python zufydocs.py input.md output.html</pre>
+<pre id="code-aa3d7d48" style="display: none;">python zufydocs.py input.md output.html</pre>
 </div>
 <p>输出的 <code>output.html</code> 已包含内联的 CSS / JS，<strong>无需任何外部资源</strong>，直接双击或丢到静态服务器即可。</p>
 <h2 id="章节化文档">章节化文档</h2>
@@ -384,7 +384,7 @@ ZufyDocs/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-67918c08', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-cf39b74c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gh"># 我的文档</span>
 
@@ -398,7 +398,7 @@ ZufyDocs/
 <span class="gu">## 小节 B</span>
 正文……
 </pre></div>
-<pre id="code-67918c08" style="display: none;"># 我的文档
+<pre id="code-cf39b74c" style="display: none;"># 我的文档
 
 这里是前言，会显示在索引页顶部。
 
@@ -414,14 +414,14 @@ ZufyDocs/
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-68e3cb2b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-e27c5f21', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...
 </pre></div>
-<pre id="code-68e3cb2b" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
+<pre id="code-e27c5f21" style="display: none;">guide.html       # 索引页：前言 + 章节预览卡片
 guide.1.html     # 第 1 章
 guide.2.html     # 第 2 章
 ...</pre>
@@ -474,24 +474,24 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-1947906e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-1826f6e4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md
 </pre></div>
-<pre id="code-1947906e" style="display: none;">docs/
+<pre id="code-1826f6e4" style="display: none;">docs/
 ├── README.md        # 里面写着 [API 文档](api.md)
 └── api.md</pre>
 </div>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-1c86a150', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-c9591cb8', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>zufydocs.py<span class="w"> </span>--all<span class="w"> </span>docs/<span class="w"> </span>--outdir<span class="w"> </span>site/
 </pre></div>
-<pre id="code-1c86a150" style="display: none;">python zufydocs.py --all docs/ --outdir site/</pre>
+<pre id="code-c9591cb8" style="display: none;">python zufydocs.py --all docs/ --outdir site/</pre>
 </div>
 <p>所有指向 <code>api.md</code> 的链接都会被改写成 <code>api.html</code>，带锚点的 <code>api.md#标题</code> 也会保留锚点。</p>
 <h2 id="多页文档站模式">多页文档站模式</h2>
@@ -499,17 +499,17 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">bash</span>
-<button class="copy-btn" onclick="copyCode('code-59c5c143', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-82c57c35', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>zufydocs.py<span class="w"> </span>--site<span class="w"> </span>site.json<span class="w"> </span>--outdir<span class="w"> </span>dist/
 </pre></div>
-<pre id="code-59c5c143" style="display: none;">python zufydocs.py --site site.json --outdir dist/</pre>
+<pre id="code-82c57c35" style="display: none;">python zufydocs.py --site site.json --outdir dist/</pre>
 </div>
 <p>清单示例：</p>
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-0ef78e16', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-8a797bf2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Product"</span><span class="p">,</span>
@@ -589,7 +589,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-0ef78e16" style="display: none;">{
+<pre id="code-8a797bf2" style="display: none;">{
   "title": "My Product",
   "description": "产品文档",
   "version": "v1.0",
@@ -677,7 +677,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-e3ddec12', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-64317ccf', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -687,7 +687,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-e3ddec12" style="display: none;">{
+<pre id="code-64317ccf" style="display: none;">{
   "variants": [
     { "id": "zh-v1", "locale": "zh", "locale_label": "简体中文", "version": "v1", "version_label": "v1", "prefix": "v1/zh/", "lang": "zh-CN" },
     { "id": "en-v1", "locale": "en", "locale_label": "English", "version": "v1", "version_label": "v1", "prefix": "v1/en/", "lang": "en", "ui_lang": "en" },
@@ -700,7 +700,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">json</span>
-<button class="copy-btn" onclick="copyCode('code-63a3055e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-9651e184', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom"</span><span class="p">,</span>
@@ -712,7 +712,7 @@ guide.2.html     # 第 2 章
 <span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"theme/custom.js"</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
-<pre id="code-63a3055e" style="display: none;">{
+<pre id="code-9651e184" style="display: none;">{
   "layout": "custom",
   "templates": {
     "page": "templates/page.html",
@@ -734,13 +734,13 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-f5582a8c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-e2d331b2', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 绿色提示：一段成功的说明。
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-f5582a8c" style="display: none;"><div class="green">
+<pre id="code-e2d331b2" style="display: none;"><div class="green">
 <p>绿色提示：一段成功的说明。</p>
 </div></pre>
 </div>
@@ -757,7 +757,7 @@ guide.2.html     # 第 2 章
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-15e68c35', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-506b5c2e', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>ZufyDocs/
 ├── zufydocs.py     # 主程序（单文件）
@@ -770,7 +770,7 @@ guide.2.html     # 第 2 章
 ├── tests/            # 站点构建与兼容性回归测试
 └── LICENSE           # MIT
 </pre></div>
-<pre id="code-15e68c35" style="display: none;">ZufyDocs/
+<pre id="code-506b5c2e" style="display: none;">ZufyDocs/
 ├── zufydocs.py     # 主程序（单文件）
 ├── README.md         # 本文件（中文）
 ├── README.en.md      # 英文说明
@@ -1067,7 +1067,7 @@ ZufyDocs/
 
 本项目采用 **MIT** 许可证，详见 [LICENSE](LICENSE)。
 </pre>
-    <script>window.ZUFYDOCS_SEARCH_META_URL="../../search/meta-5f0c6513ce.js";</script>
-    <script src="../../assets/zufydocs/runtime-f4ad99b479.js"></script>
+    <script>window.ZUFYDOCS_SEARCH_META_URL="../../search/meta-13e9626acc.js";</script>
+    <script src="../../assets/zufydocs/runtime-e96a541dba.js"></script>
 </body>
 </html>

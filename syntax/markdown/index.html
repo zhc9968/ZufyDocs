@@ -26,7 +26,7 @@
         })();
     </script>
 <script>(function(){var d={"current":"zh","fallback":"en","targets":{"zh":"index.html","en":"../../en/syntax/markdown/index.html"}};try{var saved=localStorage.getItem("zufydocs-site-locale");var prefs=saved?[saved]:(navigator.languages||[navigator.language||"en"]);var chosen="";for(var i=0;i<prefs.length&&!chosen;i++){var p=String(prefs[i]).toLowerCase();var keys=Object.keys(d.targets);for(var j=0;j<keys.length;j++){var k=keys[j].toLowerCase();if(p===k||p.indexOf(k+"-")===0){chosen=keys[j];break;}}}if(!chosen)chosen=d.fallback;if(!d.targets[chosen])chosen=d.current;if(chosen&&chosen!==d.current){location.replace(d.targets[chosen]+location.search+location.hash);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="../../assets/zufydocs/runtime-5ae3bee019.css">
+    <link rel="stylesheet" href="../../assets/zufydocs/runtime-c4cc82d13b.css">
     <style id="siteUiTokens">:root{--site-sidebar-width:268px;--site-sidebar-min-width:220px;--site-sidebar-max-width:360px;--site-topbar-height:64px;--ui-sheet-max-width:1480px;--ui-doc-main-max-width:900px;--ui-toc-width:188px;--ui-toc-collapsed-width:38px;--ui-main-padding-x:18px;--ui-main-padding-top:14px;--ui-sheet-min-height-offset:34px;--ui-doc-padding-top:50px;--ui-doc-padding-bottom:68px;--ui-doc-padding-inline:64px;--ui-doc-column-gap:48px;--ui-home-hero-padding-top:84px;--ui-home-hero-padding-bottom:54px;--ui-home-padding-inline:86px;--ui-home-section-padding-top:32px;--ui-home-section-padding-bottom:38px;}</style>
 </head>
 <body class="site-body " data-root="../../" data-route="syntax/markdown/">
@@ -128,6 +128,12 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 
 会生成一个半强调色按钮，跳转到当前语言 variant 的 `source.md`。冒号后的文字可自定义；不写时使用 `full_source.label`。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。
 
+## 图片预览
+
+正文中的标准 Markdown 图片会自动获得灯箱预览：点击图片或聚焦后按 Enter/空格打开；支持上一张/下一张、`+`/`-`/滚轮缩放、`0` 复位、放大后拖拽平移，以及 Esc、遮罩或关闭按钮退出。图片说明取自 Markdown 的 `alt` 文本。
+
+不想启用预览的图片可附加 `data-no-preview` 属性（例如 `attr_list` 扩展后的 `![说明](image.png){ data-no-preview }`）。
+
 ## Python-Markdown 扩展
 
 `tables` 始终启用。其他扩展在 `markdown.extensions` 中声明，例如 `footnotes`、`def_list`、`attr_list`。扩展参数写入 `markdown.configs`。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。
@@ -138,11 +144,11 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">text</span>
-<button class="copy-btn" onclick="copyCode('code-3e7bed2a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-0ddc6a2c', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>###chapter: 标题 | 摘要 | route-slug
 </pre></div>
-<pre id="code-3e7bed2a" style="display: none;">###chapter: 标题 | 摘要 | route-slug</pre>
+<pre id="code-0ddc6a2c" style="display: none;">###chapter: 标题 | 摘要 | route-slug</pre>
 </div>
 <p>标题和摘要可省略尾部字段；slug 只能包含字母、数字、点、下划线和短横线。旧的双段写法保持兼容。</p>
 <h2 id="围栏代码块">围栏代码块</h2>
@@ -150,11 +156,11 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">python</span>
-<button class="copy-btn" onclick="copyCode('code-72bde896', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-da13ec2b', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
 </pre></div>
-<pre id="code-72bde896" style="display: none;">print("hello")</pre>
+<pre id="code-da13ec2b" style="display: none;">print("hello")</pre>
 </div>
 <p>转换器先抽取围栏代码，交给 Pygments 高亮，再放回 Markdown 流中。代码块得到语言标签、复制按钮、隐藏纯文本副本；未识别的语言按 <code>text</code> 处理。</p>
 <h2 id="语义区块">语义区块</h2>
@@ -162,13 +168,13 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-bbeca8d4', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-8589ab45', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_green_start</span>
 这是推荐写法。
 <span class="gu">###block_green_end</span>
 </pre></div>
-<pre id="code-bbeca8d4" style="display: none;"><div class="green">
+<pre id="code-8589ab45" style="display: none;"><div class="green">
 <p>这是推荐写法。</p>
 </div></pre>
 </div>
@@ -177,7 +183,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-620fa947', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-7c6efc9a', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span><span class="gu">###block_list_start</span>
 <span class="gu">###block_item_start</span>
@@ -190,7 +196,7 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <span class="gu">###block_item_end</span>
 <span class="gu">###block_list_end</span>
 </pre></div>
-<pre id="code-620fa947" style="display: none;"><div class="feature-list">
+<pre id="code-7c6efc9a" style="display: none;"><div class="feature-list">
 <div class="feature-item" onmouseout="resetFeature(this)" onmouseover="animateFeature(this)">
 <h3 id="功能一">功能一</h3>
 <p>说明文字。</p>
@@ -214,15 +220,18 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 <div class="code-container">
 <div class="code-header">
 <span class="code-language">markdown</span>
-<button class="copy-btn" onclick="copyCode('code-f1dee621', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
+<button class="copy-btn" onclick="copyCode('code-f77d7299', this)" onmouseenter="animateButton(this)" onmouseleave="resetButton(this)">复制</button>
 </div>
 <div class="highlight"><pre><span></span>&lt;div class="site-source-action"&gt;&lt;a class="site-source-button" href="../../source.md" target="_blank" rel="noreferrer"&gt;文档源码&lt;/a&gt;&lt;/div&gt;
 </pre></div>
-<pre id="code-f1dee621" style="display: none;">&lt;div class="site-source-action"&gt;&lt;a class="site-source-button" href="../../source.md" target="_blank" rel="noreferrer"&gt;文档源码&lt;/a&gt;&lt;/div&gt;</pre>
+<pre id="code-f77d7299" style="display: none;">&lt;div class="site-source-action"&gt;&lt;a class="site-source-button" href="../../source.md" target="_blank" rel="noreferrer"&gt;文档源码&lt;/a&gt;&lt;/div&gt;</pre>
 </div>
 <p>会生成一个半强调色按钮，跳转到当前语言 variant 的 <code>source.md</code>。冒号后的文字可自定义；不写时使用 <code>full_source.label</code>。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。</p>
+<h2 id="图片预览">图片预览</h2>
+<p>正文中的标准 Markdown 图片会自动获得灯箱预览：点击图片或聚焦后按 Enter/空格打开；支持上一张/下一张、<code>+</code>/<code>-</code>/滚轮缩放、<code>0</code> 复位、放大后拖拽平移，以及 Esc、遮罩或关闭按钮退出。图片说明取自 Markdown 的 <code>alt</code> 文本。</p>
+<p>不想启用预览的图片可附加 <code>data-no-preview</code> 属性（例如 <code>attr_list</code> 扩展后的 <code>![说明](image.png){ data-no-preview }</code>）。</p>
 <h2 id="python-markdown-扩展">Python-Markdown 扩展</h2>
-<p><code>tables</code> 始终启用。其他扩展在 <code>markdown.extensions</code> 中声明，例如 <code>footnotes</code>、<code>def_list</code>、<code>attr_list</code>。扩展参数写入 <code>markdown.configs</code>。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../config/variants/index.html"><small>&#8592; 上一篇</small><strong>多语言、版本与模板</strong></a><a class="next" href="../../api/index.html"><small>下一篇 &#8594;</small><strong>参考手册总览</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="章节指令"><div class="toc-row"><a href="#章节指令" data-target="章节指令">章节指令</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="围栏代码块"><div class="toc-row"><a href="#围栏代码块" data-target="围栏代码块">围栏代码块</a><span class="toc-caret-space"></span></div></li><li class="toc-item has-children" data-toc="语义区块"><div class="toc-row"><a href="#语义区块" data-target="语义区块">语义区块</a><button class="toc-caret" data-toc="语义区块" title="折叠/展开"><span class="arrow">&#9662;</span></button></div><ul class="toc-sublist"><li class="toc-item" data-toc="功能一"><div class="toc-row"><a href="#功能一" data-target="功能一">功能一</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="功能二"><div class="toc-row"><a href="#功能二" data-target="功能二">功能二</a><span class="toc-caret-space"></span></div></li></ul></li><li class="toc-item" data-toc="标题与目录"><div class="toc-row"><a href="#标题与目录" data-target="标题与目录">标题与目录</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="链接重写"><div class="toc-row"><a href="#链接重写" data-target="链接重写">链接重写</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="变量替换"><div class="toc-row"><a href="#变量替换" data-target="变量替换">变量替换</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="完整源码按钮"><div class="toc-row"><a href="#完整源码按钮" data-target="完整源码按钮">完整源码按钮</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="python-markdown-扩展"><div class="toc-row"><a href="#python-markdown-扩展" data-target="python-markdown-扩展">Python-Markdown 扩展</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
+<p><code>tables</code> 始终启用。其他扩展在 <code>markdown.extensions</code> 中声明，例如 <code>footnotes</code>、<code>def_list</code>、<code>attr_list</code>。扩展参数写入 <code>markdown.configs</code>。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。</p></div><nav class="site-page-nav" aria-label="Document navigation"><a class="prev" href="../../config/variants/index.html"><small>&#8592; 上一篇</small><strong>多语言、版本与模板</strong></a><a class="next" href="../../api/index.html"><small>下一篇 &#8594;</small><strong>参考手册总览</strong></a></nav></div><aside class="site-toc" id="siteToc"><div class="site-toc-head"><div class="site-toc-title">本页目录</div><button class="site-toc-collapse" id="siteTocCollapse" type="button" aria-expanded="true" title="折叠目录" aria-label="折叠目录"><span>&#8250;</span></button></div><div class="site-toc-indicator" id="siteTocIndicator" aria-hidden="true"></div><div class="site-toc-body"><ul class="toc-list"><li class="toc-item" data-toc="章节指令"><div class="toc-row"><a href="#章节指令" data-target="章节指令">章节指令</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="围栏代码块"><div class="toc-row"><a href="#围栏代码块" data-target="围栏代码块">围栏代码块</a><span class="toc-caret-space"></span></div></li><li class="toc-item has-children" data-toc="语义区块"><div class="toc-row"><a href="#语义区块" data-target="语义区块">语义区块</a><button class="toc-caret" data-toc="语义区块" title="折叠/展开"><span class="arrow">&#9662;</span></button></div><ul class="toc-sublist"><li class="toc-item" data-toc="功能一"><div class="toc-row"><a href="#功能一" data-target="功能一">功能一</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="功能二"><div class="toc-row"><a href="#功能二" data-target="功能二">功能二</a><span class="toc-caret-space"></span></div></li></ul></li><li class="toc-item" data-toc="标题与目录"><div class="toc-row"><a href="#标题与目录" data-target="标题与目录">标题与目录</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="链接重写"><div class="toc-row"><a href="#链接重写" data-target="链接重写">链接重写</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="变量替换"><div class="toc-row"><a href="#变量替换" data-target="变量替换">变量替换</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="完整源码按钮"><div class="toc-row"><a href="#完整源码按钮" data-target="完整源码按钮">完整源码按钮</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="图片预览"><div class="toc-row"><a href="#图片预览" data-target="图片预览">图片预览</a><span class="toc-caret-space"></span></div></li><li class="toc-item" data-toc="python-markdown-扩展"><div class="toc-row"><a href="#python-markdown-扩展" data-target="python-markdown-扩展">Python-Markdown 扩展</a><span class="toc-caret-space"></span></div></li></ul></div></aside></div></article>
             </main>
             <footer class="site-footer">
                 <span>ZufyDocs</span>
@@ -306,12 +315,18 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 
 会生成一个半强调色按钮，跳转到当前语言 variant 的 `source.md`。冒号后的文字可自定义；不写时使用 `full_source.label`。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。
 
+## 图片预览
+
+正文中的标准 Markdown 图片会自动获得灯箱预览：点击图片或聚焦后按 Enter/空格打开；支持上一张/下一张、`+`/`-`/滚轮缩放、`0` 复位、放大后拖拽平移，以及 Esc、遮罩或关闭按钮退出。图片说明取自 Markdown 的 `alt` 文本。
+
+不想启用预览的图片可附加 `data-no-preview` 属性（例如 `attr_list` 扩展后的 `![说明](image.png){ data-no-preview }`）。
+
 ## Python-Markdown 扩展
 
 `tables` 始终启用。其他扩展在 `markdown.extensions` 中声明，例如 `footnotes`、`def_list`、`attr_list`。扩展参数写入 `markdown.configs`。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。
 
 </pre>
-    <script>window.ZUFYDOCS_SEARCH_META_URL="../../search/meta-5f0c6513ce.js";</script>
-    <script src="../../assets/zufydocs/runtime-f4ad99b479.js"></script>
+    <script>window.ZUFYDOCS_SEARCH_META_URL="../../search/meta-13e9626acc.js";</script>
+    <script src="../../assets/zufydocs/runtime-e96a541dba.js"></script>
 </body>
 </html>
