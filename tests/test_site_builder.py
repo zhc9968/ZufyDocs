@@ -411,6 +411,13 @@ class SiteBuilderTests(unittest.TestCase):
                       if name.startswith("shard-") and name.endswith(".js")]
             self.assertGreater(len(shards), 1)
             self.assertTrue(os.path.isfile(os.path.join(out, ".zufydocs-manifest.json")))
+            runtime_dir = os.path.join(out, "assets", "zufydocs")
+            runtime_css = next(name for name in os.listdir(runtime_dir) if name.endswith(".css"))
+            runtime_js = next(name for name in os.listdir(runtime_dir) if name.endswith(".js"))
+            with open(os.path.join(runtime_dir, runtime_css), encoding="utf-8") as f:
+                self.assertIn(".site-image-lightbox", f.read())
+            with open(os.path.join(runtime_dir, runtime_js), encoding="utf-8") as f:
+                self.assertIn("site-image-lightbox", f.read())
 
     def test_cleanup_uses_manifest_and_strict_link_check_fails(self):
         with tempfile.TemporaryDirectory() as tmp:

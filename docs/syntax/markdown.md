@@ -73,6 +73,12 @@ Markdown 和配置字符串里的 `{{VERSION}}`、`{{PRODUCT}}` 等由 `--var` �
 
 会生成一个半强调色按钮，跳转到当前语言 variant 的 `source.md`。冒号后的文字可自定义；不写时使用 `full_source.label`。它与侧栏左下角默认按钮共用同一个完整 Markdown 目标。
 
+## 图片预览
+
+正文中的标准 Markdown 图片会自动获得灯箱预览：点击图片或聚焦后按 Enter/空格打开；支持上一张/下一张、`+`/`-`/滚轮缩放、`0` 复位、放大后拖拽平移，以及 Esc、遮罩或关闭按钮退出。图片说明取自 Markdown 的 `alt` 文本。
+
+不想启用预览的图片可附加 `data-no-preview` 属性（例如 `attr_list` 扩展后的 `![说明](image.png){ data-no-preview }`）。
+
 ## Python-Markdown 扩展
 
 `tables` 始终启用。其他扩展在 `markdown.extensions` 中声明，例如 `footnotes`、`def_list`、`attr_list`。扩展参数写入 `markdown.configs`。自定义区块先处理，剩余 Markdown 再统一交给 Python-Markdown。
